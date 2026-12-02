@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-02T17:14:00+08:00",
+    "updatedAt": "2026-12-02T10:45:00+01:00",
     "status": "ONLINE"
   },
   "stations": [
@@ -53,20 +53,52 @@
       "name": "Sunny",
       "role": "主控调度 / X 双号运营 / 看板同步",
       "status": "RUNNING",
-      "task": "搭建 studio.sdkpod.com 实时看板",
+      "task": "重构 studio 看板 UI（精简层级）",
       "stage": "调度",
-      "progress": 60,
-      "updatedAt": "2026-12-02T17:12:00+08:00"
+      "progress": 70,
+      "updatedAt": "2026-12-02T10:44:00+01:00"
+    },
+    {
+      "id": "bot2",
+      "name": "Bot 2",
+      "role": "跨账号协作 Bot（ep05 内容生产）",
+      "status": "RUNNING",
+      "task": "ep05 选题与脚本分镜包开发",
+      "stage": "脚本",
+      "progress": 15,
+      "updatedAt": "2026-12-02T10:42:00+01:00",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/12"
     },
     {
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "WAITING",
-      "task": "ep03 等待人工验收发布，ep04 质检归档",
+      "task": "ep03 待你确认关键帧并上传 YouTube；ep04 质检归档中",
       "stage": "人工验收",
       "progress": 85,
-      "updatedAt": "2026-12-02T16:40:00+08:00"
+      "updatedAt": "2026-12-02T10:35:00+01:00"
+    },
+    {
+      "id": "mac-agy",
+      "name": "Mac · agy",
+      "role": "本地代码与流水线自动化",
+      "status": "RUNNING",
+      "task": "重构看板 UI (sdkpod-studio)",
+      "stage": "编码",
+      "progress": 60,
+      "updatedAt": "2026-12-02T10:45:00+01:00"
+    },
+    {
+      "id": "cloud-agents",
+      "name": "Cloud Agents",
+      "role": "GitHub PR 云端开发",
+      "status": "IDLE",
+      "task": "待命（PR #9 agy 流水线已合并）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T10:20:00+01:00",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/9"
     },
     {
       "id": "game-dev",
@@ -76,28 +108,20 @@
       "task": "待命",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-02T14:00:00+08:00",
+      "updatedAt": "2026-12-02T09:15:00+01:00",
       "link": "https://sdkpod.com"
-    },
+    }
+  ],
+  "actions": [
     {
-      "id": "mac-agy",
-      "name": "Mac · agy",
-      "role": "本地代码与流水线自动化",
-      "status": "RUNNING",
-      "task": "开发 studio 看板 (sdkpod-studio)",
-      "stage": "编码",
-      "progress": 50,
-      "updatedAt": "2026-12-02T17:14:00+08:00"
-    },
-    {
-      "id": "cloud-agents",
-      "name": "Cloud Agents",
-      "role": "GitHub PR 云端开发",
-      "status": "RUNNING",
-      "task": "pipeline/ 切换 agy + 一键出片入口",
-      "stage": "PR 开发",
-      "progress": 40,
-      "updatedAt": "2026-12-02T17:05:00+08:00"
+      "id": "ep03-confirm",
+      "title": "ep03 关键帧确认 + 上传 YouTube",
+      "detail": "5 位计数器已修复并重渲染 (31cc37d)，确认后发布",
+      "link": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy",
+      "linkLabel": "打开 Drive 验收",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-02T10:05:00+01:00"
     }
   ],
   "episodes": [
@@ -120,7 +144,7 @@
       "id": "ep02",
       "title": "Why Does Cash Quietly Lose Value?",
       "status": "published",
-      "statusLabel": "已发布 (YouTube + Calculator)",
+      "statusLabel": "已发布 · YouTube + Calculator",
       "stage": "published",
       "links": [
         {
@@ -133,7 +157,7 @@
       "id": "ep03",
       "title": "Why Can You Earn 5% Interest and Still Get Poorer?",
       "status": "review",
-      "statusLabel": "待人工验收发布",
+      "statusLabel": "待验收",
       "stage": "review",
       "words": 839,
       "shots": 44,
@@ -168,44 +192,69 @@
           "url": "https://ledger.sdkpod.com/?tool=compound"
         }
       ]
+    },
+    {
+      "id": "ep05",
+      "title": "ep05 · 选题与脚本分镜包（Bot 2）",
+      "status": "in_progress",
+      "statusLabel": "Bot 2 脚本包进行中",
+      "stage": "script",
+      "links": [
+        {
+          "label": "Issue",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/12"
+        }
+      ]
     }
   ],
   "events": [
     {
-      "ts": "2026-12-02T17:12:00+08:00",
+      "ts": "2026-12-02T10:45:00+01:00",
       "agent": "mac-agy",
       "level": "info",
-      "message": "启动 studio.sdkpod.com 实时看板开发，构建零构建静态遥测架构"
+      "message": "看板 UI 重构开始：精简三层信息架构，突出待确认与在跑任务"
     },
     {
-      "ts": "2026-12-02T16:58:00+08:00",
-      "agent": "cloud-agents",
-      "level": "info",
-      "message": "云端 PR 启动：pipeline/ 切换 agy 引擎并接入一键出片入口"
-    },
-    {
-      "ts": "2026-12-02T16:35:00+08:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep04 Remotion v2 模板渲染完成（715 词 / 43 镜 / 4,137 credits），转入三端归档"
-    },
-    {
-      "ts": "2026-12-02T15:50:00+08:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep03 成片与归档包已同步至 Google Drive，进入人工验收发布队列"
-    },
-    {
-      "ts": "2026-12-02T15:18:00+08:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep03 5 位计数器已修复并完成重渲染（commit 31cc37d）"
-    },
-    {
-      "ts": "2026-12-02T14:25:00+08:00",
+      "ts": "2026-12-02T10:40:00+01:00",
       "agent": "sunny",
       "level": "info",
-      "message": "完成主控调度同步：锁定 ep03 验收节点，下发 studio.sdkpod.com 看板搭建任务"
+      "message": "ep05 已派单给 Bot 2 (issue #12)，启动选题与脚本分镜包开发"
+    },
+    {
+      "ts": "2026-12-02T10:32:00+01:00",
+      "agent": "bot2",
+      "level": "success",
+      "message": "Bot 2 跨账号连通测试通过 (#10/#11 已关闭)"
+    },
+    {
+      "ts": "2026-12-02T10:20:00+01:00",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #9 agy 流水线已合并，云端 Agent 切回待命"
+    },
+    {
+      "ts": "2026-12-02T10:12:00+01:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep04 v2 模板渲染完成（715 词 / 43 镜 / 4,137 cr），进入质检与归档"
+    },
+    {
+      "ts": "2026-12-02T10:02:00+01:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep03 成片与归档包已上传 Google Drive，等待人工验收"
+    },
+    {
+      "ts": "2026-12-02T09:50:00+01:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep03 5 位计数器已修复并重渲染 (commit 31cc37d)"
+    },
+    {
+      "ts": "2026-12-02T09:30:00+01:00",
+      "agent": "sunny",
+      "level": "success",
+      "message": "看板上线 studio.sdkpod.com"
     }
   ],
   "links": [
@@ -230,9 +279,9 @@
       "desc": "选题库、脚本文档与内容排期总控台"
     },
     {
-      "label": "YouTube · ep01-v2",
-      "url": "https://www.youtube.com/watch?v=Q32RS_cElmM",
-      "desc": "Why Gold Rises When the World Gets Scared"
+      "label": "sdkpod-studio",
+      "url": "https://github.com/txwmemoria/sdkpod-studio",
+      "desc": "studio.sdkpod.com 零构建静态看板源码仓库"
     }
   ]
 }

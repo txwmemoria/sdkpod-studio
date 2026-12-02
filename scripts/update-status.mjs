@@ -10,12 +10,13 @@ const DEFAULT_FILE = path.resolve(__dirname, '..', 'data', 'status.json');
 const VALID_AGENT_STATUSES = new Set(['RUNNING', 'IDLE', 'WAITING', 'PAUSED']);
 const VALID_EPISODE_STATUSES = new Set(['published', 'in_progress', 'review']);
 const VALID_EVENT_LEVELS = new Set(['info', 'success', 'warn', 'error']);
+const VALID_ACTION_PRIORITIES = new Set(['high', 'normal']);
 const MAX_EVENTS = 100;
 
 const DEFAULT_EPISODE_STATUS_LABELS = {
   published: '已发布',
   in_progress: '生产中',
-  review: '待人工验收发布',
+  review: '待验收',
 };
 
 const DEFAULT_EPISODE_STAGES = {
@@ -31,6 +32,8 @@ Usage:
   node scripts/update-status.mjs agent <id> [options]
   node scripts/update-status.mjs episode <id> [options]
   node scripts/update-status.mjs event [options]
+  node scripts/update-status.mjs action add <id> [options]
+  node scripts/update-status.mjs action done <id> [options]
 
 Global options:
   --file <path>          Override status.json path (default: data/status.json)
@@ -47,10 +50,10 @@ Subcommand: agent <id>
   --role <text>          Role description
 
 Subcommand: episode <id>
-  Creates the episode if missing or updates fields.
+  Creates the episode if missing (supports --title) or updates fields.
   --status <status>      published | in_progress | review
   --statusLabel <text>   Human-readable status label
-  --stage <stationId>    Pipeline station id (e.g. script, render, archive, review, published)
+  --stage <stationId>    Pipeline station id (e.g. script, voice, subtitles, art, render, archive, review, published)
   --title <text>         Episode title
   --words <N>            Word count (non-negative integer)
   --shots <N>            Shot count (non-negative integer)
@@ -65,10 +68,25 @@ Subcommand: event
   --level <level>        info | success | warn | error (default: info)
   --message <text>       Event message (required)
 
+Subcommand: action add <id> | action done <id>
+  Manages items waiting for owner confirmation in data.actions.
+  action add <id>:
+    --title <text>       Action title (required when creating)
+    --detail <text>      Optional short detail (pass "" to clear)
+    --link <url>         Optional primary link (http/https; pass "" to clear)
+    --linkLabel <text>   Optional button/link label (pass "" to clear)
+    --agent <id>         Optional related agent id (pass "" to clear)
+    --priority <level>   high | normal (default: normal)
+    --due <text>         Optional due label (pass "" to clear)
+  action done <id>:
+    Removes action <id> and prepends a success event to data.events.
+
 Examples:
   node scripts/update-status.mjs agent mac-agy --status RUNNING --progress 80 --task "验证看板渲染"
-  node scripts/update-status.mjs episode ep04 --status review --statusLabel "待人工验收发布" --stage review
+  node scripts/update-status.mjs episode ep05 --title "ep05 · 选题与脚本" --stage script --status in_progress
   node scripts/update-status.mjs event --agent sunny --level success --message "studio.sdkpod.com 已上线"
+  node scripts/update-status.mjs action add ep03-confirm --title "ep03 关键帧确认" --priority high --link "https://drive.google.com/" --linkLabel "打开 Drive"
+  node scripts/update-status.mjs action done ep03-confirm
 `;
   process.stdout.write(help);
 }
@@ -232,6 +250,14 @@ function writeStatusAtomic(filePath, data) {
   }
 }
 
+function prependEvent(data, { ts, agent, level, message }) {
+  if (!Array.isArray(data.events)) data.events = [];
+  data.events.unshift({ ts, agent, level, message });
+  if (data.events.length > MAX_EVENTS) {
+    data.events = data.events.slice(0, MAX_EVENTS);
+  }
+}
+
 function handleAgent(data, id, flags, multiFlags, now) {
   if (!id || !id.trim()) {
     fail('Subcommand "agent" requires an <id> argument.');
@@ -333,6 +359,12 @@ function handleEpisode(data, id, flags, multiFlags, now) {
   if (flags.has('stage')) {
     const stage = String(flags.get('stage')).trim();
     if (!stage) fail('--stage cannot be empty');
+    if (Array.isArray(data.stations) && data.stations.length > 0) {
+      const stationIds = new Set(data.stations.map((s) => s?.id).filter(Boolean));
+      if (stationIds.size > 0 && !stationIds.has(stage)) {
+        fail(`Invalid episode --stage "${stage}". Allowed station ids: ${[...stationIds].join(', ')}`);
+      }
+    }
     patch.stage = stage;
   }
   if (flags.has('title')) {
@@ -434,17 +466,112 @@ function handleEvent(data, flags, multiFlags, now) {
     fail(`Invalid event --level "${flags.get('level')}". Allowed: ${[...VALID_EVENT_LEVELS].join(', ')}`);
   }
 
-  data.events.unshift({
-    ts: now,
-    agent,
-    level,
-    message,
-  });
-  if (data.events.length > MAX_EVENTS) {
-    data.events = data.events.slice(0, MAX_EVENTS);
+  prependEvent(data, { ts: now, agent, level, message });
+  return `Recorded event [${level}] from "${agent}" (${data.events.length} total)`;
+}
+
+function handleAction(data, subcmd, id, flags, multiFlags, now) {
+  if (!subcmd || (subcmd !== 'add' && subcmd !== 'done')) {
+    fail('Subcommand "action" requires "add <id>" or "done <id>". Use --help for usage.');
+  }
+  if (!id || !id.trim()) {
+    fail(`Subcommand "action ${subcmd}" requires an <id> argument.`);
+  }
+  if (!Array.isArray(data.actions)) {
+    data.actions = [];
   }
 
-  return `Recorded event [${level}] from "${agent}" (${data.events.length} total)`;
+  if (subcmd === 'add') {
+    const allowed = new Set(['file', 'title', 'detail', 'link', 'linkLabel', 'agent', 'priority', 'due']);
+    assertAllowedFlags(flags, multiFlags, allowed);
+
+    const patch = {};
+    if (flags.has('title')) {
+      const title = String(flags.get('title')).trim();
+      if (!title) fail('--title cannot be empty');
+      patch.title = title;
+    }
+    if (flags.has('detail')) {
+      const detail = String(flags.get('detail')).trim();
+      patch.detail = detail === '' ? null : detail;
+    }
+    if (flags.has('link')) {
+      const linkVal = String(flags.get('link')).trim();
+      patch.link = linkVal === '' ? null : validateHttpUrl(linkVal, '--link');
+    }
+    if (flags.has('linkLabel')) {
+      const linkLabel = String(flags.get('linkLabel')).trim();
+      patch.linkLabel = linkLabel === '' ? null : linkLabel;
+    }
+    if (flags.has('agent')) {
+      const agent = String(flags.get('agent')).trim();
+      patch.agent = agent === '' ? null : agent;
+    }
+    if (flags.has('priority')) {
+      const priority = String(flags.get('priority')).toLowerCase();
+      if (!VALID_ACTION_PRIORITIES.has(priority)) {
+        fail(`Invalid action --priority "${flags.get('priority')}". Allowed: ${[...VALID_ACTION_PRIORITIES].join(', ')}`);
+      }
+      patch.priority = priority;
+    }
+    if (flags.has('due')) {
+      const due = String(flags.get('due')).trim();
+      patch.due = due === '' ? null : due;
+    }
+
+    let action = data.actions.find((a) => a.id === id);
+    const isNew = !action;
+    if (isNew) {
+      if (!patch.title) {
+        fail('Subcommand "action add" requires --title "<text>" when creating a new action.');
+      }
+      action = {
+        id,
+        title: patch.title,
+        priority: patch.priority ?? 'normal',
+        createdAt: now,
+      };
+      if (patch.detail) action.detail = patch.detail;
+      if (patch.link) action.link = patch.link;
+      if (patch.linkLabel) action.linkLabel = patch.linkLabel;
+      if (patch.agent) action.agent = patch.agent;
+      if (patch.due) action.due = patch.due;
+      data.actions.push(action);
+    } else {
+      if (patch.title !== undefined) action.title = patch.title;
+      if (patch.priority !== undefined) action.priority = patch.priority;
+      if (patch.detail === null) delete action.detail;
+      else if (patch.detail !== undefined) action.detail = patch.detail;
+      if (patch.link === null) delete action.link;
+      else if (patch.link !== undefined) action.link = patch.link;
+      if (patch.linkLabel === null) delete action.linkLabel;
+      else if (patch.linkLabel !== undefined) action.linkLabel = patch.linkLabel;
+      if (patch.agent === null) delete action.agent;
+      else if (patch.agent !== undefined) action.agent = patch.agent;
+      if (patch.due === null) delete action.due;
+      else if (patch.due !== undefined) action.due = patch.due;
+    }
+
+    return `${isNew ? 'Added' : 'Updated'} action "${id}" (priority=${action.priority})`;
+  }
+
+  // subcmd === 'done'
+  const allowed = new Set(['file']);
+  assertAllowedFlags(flags, multiFlags, allowed);
+
+  const idx = data.actions.findIndex((a) => a.id === id);
+  if (idx === -1) {
+    fail(`Action "${id}" not found.`);
+  }
+  const [removed] = data.actions.splice(idx, 1);
+  prependEvent(data, {
+    ts: now,
+    agent: removed.agent || 'system',
+    level: 'success',
+    message: `已完成待确认事项：${removed.title} (${id})`,
+  });
+
+  return `Completed action "${id}" (remaining: ${data.actions.length})`;
 }
 
 function main() {
@@ -480,8 +607,14 @@ function main() {
       }
       summary = handleEvent(data, flags, multiFlags, now);
       break;
+    case 'action':
+      if (positionals.length > 3) {
+        fail(`Unexpected extra arguments for "action": ${positionals.slice(3).join(' ')}`);
+      }
+      summary = handleAction(data, positionals[1], positionals[2], flags, multiFlags, now);
+      break;
     default:
-      fail(`Unknown subcommand "${command}". Expected: agent, episode, or event. Use --help for usage.`);
+      fail(`Unknown subcommand "${command}". Expected: agent, episode, event, or action. Use --help for usage.`);
   }
 
   data.factory.updatedAt = now;

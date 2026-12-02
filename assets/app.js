@@ -1,13 +1,14 @@
 /**
  * SDK PODS · AI FACTORY — studio.sdkpod.com
- * Zero-build vanilla ES module dashboard controller.
+ * Zero-build vanilla ES module command center controller.
  * Polls ./data/status.json every 20s with cache: 'no-store'.
  */
 
 const POLL_INTERVAL_SEC = 20;
 const STALE_THRESHOLD_MS = 30 * 60 * 1000;
 const MAX_FEED_ITEMS = 30;
-const CLOCK_TZ = 'Asia/Shanghai';
+
+const STEPPER_STEPS = ['脚本', '配音', '插画', '渲染', '归档', '发布'];
 
 const state = {
   data: null,
@@ -17,62 +18,111 @@ const state = {
   isFetching: false,
   countdown: POLL_INTERVAL_SEC,
   filter: 'all',
-  search: '',
-  highlightedEpId: null,
+  secondaryOpen: false,
+  secondaryTab: 'activity',
 };
 
 const dom = {
   factoryTitle: document.getElementById('factory-title'),
-  factoryBeacon: document.getElementById('factory-beacon'),
-  factoryBeaconText: document.getElementById('factory-beacon-text'),
-  activeAgentsCount: document.getElementById('active-agents-count'),
-  totalAgentsCount: document.getElementById('total-agents-count'),
-  liveClock: document.getElementById('live-clock'),
-  lastSync: document.getElementById('last-sync'),
+  liveStatus: document.getElementById('live-status'),
+  liveStatusText: document.getElementById('live-status-text'),
   pollCountdown: document.getElementById('poll-countdown'),
-  pollBar: document.getElementById('poll-bar'),
   refreshBtn: document.getElementById('refresh-btn'),
+  liveClock: document.getElementById('live-clock'),
+  kpiRunning: document.getElementById('kpi-running'),
+  kpiActionsPill: document.getElementById('kpi-actions-pill'),
+  kpiActions: document.getElementById('kpi-actions'),
+  kpiPublished: document.getElementById('kpi-published'),
   signalBanner: document.getElementById('signal-banner'),
   signalDetail: document.getElementById('signal-detail'),
   signalRetry: document.getElementById('signal-retry'),
-  agentsSummary: document.getElementById('agents-summary'),
-  agentsGrid: document.getElementById('agents-grid'),
-  pipelineTrack: document.getElementById('pipeline-track'),
-  episodesCreditsSummary: document.getElementById('episodes-credits-summary'),
-  filterButtons: Array.from(document.querySelectorAll('.filter-btn')),
-  searchInput: document.getElementById('episode-search'),
-  searchClear: document.getElementById('search-clear'),
-  episodesTbody: document.getElementById('episodes-tbody'),
-  totalsScope: document.getElementById('totals-scope'),
-  totalsCredits: document.getElementById('totals-credits'),
-  totalsCount: document.getElementById('totals-count'),
-  eventsCount: document.getElementById('events-count'),
-  activityFeed: document.getElementById('activity-feed'),
-  quickOpsList: document.getElementById('quick-ops-list'),
-  factoryUpdated: document.getElementById('factory-updated'),
-  schemaVersion: document.getElementById('schema-version'),
+  agentsMeta: document.getElementById('agents-meta'),
+  activeAgentsGrid: document.getElementById('active-agents-grid'),
+  standbyGroup: document.getElementById('standby-group'),
+  standbyLabel: document.getElementById('standby-label'),
+  standbyPreview: document.getElementById('standby-preview'),
+  standbyList: document.getElementById('standby-list'),
+  actionsPanel: document.getElementById('actions-panel'),
+  actionsCountBadge: document.getElementById('actions-count-badge'),
+  actionsList: document.getElementById('actions-list'),
+  filterButtons: Array.from(document.querySelectorAll('.seg-btn')),
+  totalsText: document.getElementById('totals-text'),
+  episodesGrid: document.getElementById('episodes-grid'),
+  secondaryPanel: document.getElementById('secondary-panel'),
+  secondaryTabs: Array.from(document.querySelectorAll('.sec-tab')),
+  secondaryToggle: document.getElementById('secondary-toggle'),
+  secondaryToggleText: document.getElementById('secondary-toggle-text'),
+  secondaryBody: document.getElementById('secondary-body'),
+  panelActivity: document.getElementById('panel-activity'),
+  panelLinks: document.getElementById('panel-links'),
+  activityCount: document.getElementById('activity-count'),
+  linksCount: document.getElementById('links-count'),
+  activityList: document.getElementById('activity-list'),
+  linksGrid: document.getElementById('links-grid'),
+  footerLine: document.getElementById('footer-line'),
 };
 
-const clockTimeFormatter = new Intl.DateTimeFormat('zh-CN', {
-  timeZone: CLOCK_TZ,
+/* ---------- Local Timezone Formatters (browser local tz, no hardcoded zone) ---------- */
+
+const localTimeSecFmt = new Intl.DateTimeFormat(undefined, {
   hour12: false,
   hour: '2-digit',
   minute: '2-digit',
   second: '2-digit',
 });
 
-const dateTimeFormatter = new Intl.DateTimeFormat('zh-CN', {
-  timeZone: CLOCK_TZ,
+const localTimeMinFmt = new Intl.DateTimeFormat(undefined, {
   hour12: false,
-  month: '2-digit',
-  day: '2-digit',
   hour: '2-digit',
   minute: '2-digit',
 });
 
-const numberFormatter = new Intl.NumberFormat('en-US');
+const localDateTimeFmt = new Intl.DateTimeFormat(undefined, {
+  hour12: false,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  timeZoneName: 'short',
+});
 
-/* ---------- Safe Helpers ---------- */
+const localTzPartFmt = new Intl.DateTimeFormat(undefined, {
+  timeZoneName: 'short',
+});
+
+const numberFmt = new Intl.NumberFormat('en-US');
+
+function getLocalShortTz(date = new Date()) {
+  try {
+    const parts = localTzPartFmt.formatToParts(date);
+    const tz = parts.find((p) => p.type === 'timeZoneName')?.value;
+    return tz || '';
+  } catch {
+    return '';
+  }
+}
+
+function formatLocalTimeSec(dateOrMs) {
+  const d = dateOrMs instanceof Date ? dateOrMs : new Date(dateOrMs);
+  if (Number.isNaN(d.getTime())) return '--:--:--';
+  return localTimeSecFmt.format(d);
+}
+
+function formatLocalTimeMin(dateOrMs) {
+  const d = dateOrMs instanceof Date ? dateOrMs : new Date(dateOrMs);
+  if (Number.isNaN(d.getTime())) return '--:--';
+  return localTimeMinFmt.format(d);
+}
+
+function formatLocalDateTime(iso) {
+  const ms = parseTimestamp(iso);
+  if (Number.isNaN(ms)) return '--';
+  return localDateTimeFmt.format(new Date(ms));
+}
+
+/* ---------- Safe DOM & Value Helpers ---------- */
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -111,34 +161,22 @@ function parseTimestamp(iso) {
   return Date.parse(iso);
 }
 
-function formatCstTime(dateOrMs) {
-  const d = dateOrMs instanceof Date ? dateOrMs : new Date(dateOrMs);
-  if (Number.isNaN(d.getTime())) return '--:--:--';
-  return clockTimeFormatter.format(d);
-}
-
-function formatCstDateTime(iso) {
-  const ms = parseTimestamp(iso);
-  if (Number.isNaN(ms)) return '--';
-  return `${dateTimeFormatter.format(new Date(ms))} CST`;
-}
-
 function formatRelativeTime(iso) {
   const ms = parseTimestamp(iso);
   if (Number.isNaN(ms)) return '未知时间';
   const diffSec = Math.floor((Date.now() - ms) / 1000);
-  if (diffSec < 0) return '刚刚';
-  if (diffSec < 45) return `${diffSec}秒前`;
+  if (diffSec < 10) return '刚刚';
+  if (diffSec < 60) return `${diffSec} 秒前`;
   const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}分钟前`;
+  if (diffMin < 60) return `${diffMin} 分钟前`;
   const diffHour = Math.floor(diffMin / 60);
-  if (diffHour < 24) return `${diffHour}小时前`;
+  if (diffHour < 24) return `${diffHour} 小时前`;
   const diffDay = Math.floor(diffHour / 24);
-  return `${diffDay}天前`;
+  return `${diffDay} 天前`;
 }
 
 function isAgentStale(agent) {
-  if (!agent || agent.status !== 'RUNNING') return false;
+  if (!agent || String(agent.status).toUpperCase() !== 'RUNNING') return false;
   const ms = parseTimestamp(agent.updatedAt);
   if (Number.isNaN(ms)) return false;
   return Date.now() - ms > STALE_THRESHOLD_MS;
@@ -156,306 +194,329 @@ function formatUsd(value) {
   return `$${n.toFixed(2)}`;
 }
 
-function createCornerBrackets(parent) {
-  for (const pos of ['tl', 'tr', 'bl', 'br']) {
-    const c = el('span', `corner ${pos}`);
-    c.setAttribute('aria-hidden', 'true');
-    parent.appendChild(c);
-  }
-}
-
-/* ---------- Rendering: Telemetry & Signal State ---------- */
+/* ---------- Header, Clock, Polling & Footer ---------- */
 
 function updateLiveClock() {
-  dom.liveClock.textContent = `${formatCstTime(new Date())} CST`;
+  const now = new Date();
+  const tz = getLocalShortTz(now);
+  const timeStr = formatLocalTimeSec(now);
+  dom.liveClock.textContent = tz ? `${timeStr} ${tz}` : timeStr;
 }
 
 function updatePollDisplay() {
   dom.pollCountdown.textContent = `${state.countdown}s`;
-  const pct = (state.countdown / POLL_INTERVAL_SEC) * 100;
-  dom.pollBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   if (state.signalLost) {
-    dom.signalRetry.textContent = `RETRY IN ${state.countdown}s`;
+    dom.signalRetry.textContent = `${state.countdown}s 后重试`;
   }
 }
 
-function renderTelemetryHeader() {
+function renderFooter() {
+  const syncStr = state.lastSyncDate ? formatLocalTimeSec(state.lastSyncDate) : '--:--:--';
+  dom.footerLine.textContent = `Zero-server · polling data/status.json every ${POLL_INTERVAL_SEC}s · last sync ${syncStr}`;
+}
+
+function renderHeader() {
   const data = state.data;
   const factory = data?.factory ?? {};
   const agents = Array.isArray(data?.agents) ? data.agents : [];
+  const actions = Array.isArray(data?.actions) ? data.actions : [];
+  const episodes = Array.isArray(data?.episodes) ? data.episodes : [];
 
   if (factory.name) {
     dom.factoryTitle.textContent = factory.name;
   }
 
-  const runningCount = agents.filter((a) => a.status === 'RUNNING').length;
-  dom.activeAgentsCount.textContent = data ? String(runningCount) : '--';
-  dom.totalAgentsCount.textContent = data ? `/ ${agents.length} RUNNING` : '/ -- RUNNING';
+  const runningCount = agents.filter((a) => String(a?.status).toUpperCase() === 'RUNNING').length;
+  const actionsCount = actions.length;
+  const publishedCount = episodes.filter((e) => e?.status === 'published').length;
 
-  dom.lastSync.textContent = state.lastSyncDate ? formatCstTime(state.lastSyncDate) : '--:--:--';
-  dom.factoryUpdated.textContent = factory.updatedAt ? formatCstDateTime(factory.updatedAt) : '--';
-  dom.schemaVersion.textContent = `SCHEMA v${data?.schemaVersion ?? 1}`;
+  dom.kpiRunning.textContent = data ? String(runningCount) : '--';
+  dom.kpiActions.textContent = data ? String(actionsCount) : '--';
+  dom.kpiPublished.textContent = data ? String(publishedCount) : '--';
+  dom.kpiActionsPill.classList.toggle('has-urgent', Boolean(data && actionsCount > 0));
 
-  dom.factoryBeacon.className = 'beacon';
   if (state.signalLost) {
-    dom.factoryBeacon.classList.add('beacon-lost');
-    dom.factoryBeaconText.textContent = 'SIGNAL LOST';
+    dom.liveStatus.className = 'live-pill is-lost';
+    dom.liveStatusText.textContent = 'SIGNAL LOST';
     dom.signalBanner.classList.remove('hidden');
     const syncHint = state.lastSyncDate
-      ? `上次成功同步 ${formatCstTime(state.lastSyncDate)} CST，当前保留已有数据并持续重试。`
+      ? `上次同步 ${formatLocalTimeSec(state.lastSyncDate)}，当前保留上次数据并自动重试。`
       : '尚未获取到有效数据，正在持续重试拉取 data/status.json。';
     dom.signalDetail.textContent = state.lastError ? `${syncHint}（${state.lastError}）` : syncHint;
   } else {
+    dom.liveStatus.className = 'live-pill is-live';
+    dom.liveStatusText.textContent = 'LIVE';
     dom.signalBanner.classList.add('hidden');
-    const status = String(factory.status || 'ONLINE').toUpperCase();
-    dom.factoryBeaconText.textContent = status;
-    if (status === 'ONLINE') {
-      dom.factoryBeacon.classList.add('beacon-online');
-    } else if (status === 'OFFLINE') {
-      dom.factoryBeacon.classList.add('beacon-offline');
-    } else {
-      dom.factoryBeacon.classList.add('beacon-degraded');
-    }
   }
+
+  renderFooter();
 }
 
-/* ---------- Rendering: Agent Workstations ---------- */
+/* ---------- Tier 1 Left: Active Workstations ---------- */
+
+function createActiveAgentCard(agent) {
+  const status = String(agent.status || 'IDLE').toUpperCase();
+  const statusLower = status.toLowerCase();
+  const stale = isAgentStale(agent);
+  const pct = clampProgress(agent.progress);
+
+  const card = el('article', `agent-card is-${statusLower}${stale ? ' is-stale' : ''}`);
+
+  // Top: Name + Role | Status badge (+ STALE tag)
+  const top = el('div', 'agent-card-top');
+  const identity = el('div', 'agent-identity');
+  identity.appendChild(el('h3', 'agent-name', agent.name || agent.id));
+  if (agent.role) {
+    const roleEl = el('p', 'agent-role', agent.role);
+    roleEl.title = agent.role;
+    identity.appendChild(roleEl);
+  }
+
+  const badges = el('div', 'agent-badges');
+  if (stale) {
+    const staleTag = el('span', 'stale-tag mono', 'STALE');
+    staleTag.title = 'RUNNING 状态超过 30 分钟未更新';
+    badges.appendChild(staleTag);
+  }
+
+  const badge = el('span', `status-badge status-${statusLower} mono`);
+  const dot = el('span', `status-dot${status === 'RUNNING' && !stale ? ' is-pulsing' : ''}`);
+  dot.setAttribute('aria-hidden', 'true');
+  badge.appendChild(dot);
+  badge.appendChild(document.createTextNode(status));
+  badges.appendChild(badge);
+
+  top.appendChild(identity);
+  top.appendChild(badges);
+  card.appendChild(top);
+
+  // One-line bold current task
+  const taskText = agent.task || '暂无任务描述';
+  const taskEl = el('p', 'agent-task', taskText);
+  taskEl.title = taskText;
+  card.appendChild(taskEl);
+
+  // Slim 3px progress bar + % in mono
+  const progress = el('div', 'agent-progress');
+  const progressRow = el('div', 'agent-progress-row');
+  progressRow.appendChild(el('span', 'agent-stage', agent.stage || '—'));
+  progressRow.appendChild(el('span', 'agent-pct mono', `${pct}%`));
+  progress.appendChild(progressRow);
+
+  const track = el('div', 'progress-track');
+  track.setAttribute('role', 'progressbar');
+  track.setAttribute('aria-valuenow', String(pct));
+  track.setAttribute('aria-valuemin', '0');
+  track.setAttribute('aria-valuemax', '100');
+  track.setAttribute('aria-label', `${agent.name || agent.id} 进度`);
+
+  const fill = el('div', `progress-fill is-${statusLower}`);
+  fill.style.width = `${pct}%`;
+  track.appendChild(fill);
+  progress.appendChild(track);
+  card.appendChild(progress);
+
+  // Footer: relative updated time (absolute in title) + optional output link
+  const foot = el('div', 'agent-foot');
+  const timeEl = el('span', 'agent-time', formatRelativeTime(agent.updatedAt));
+  if (agent.updatedAt) {
+    timeEl.title = formatLocalDateTime(agent.updatedAt);
+  }
+  foot.appendChild(timeEl);
+
+  const outLink = createExternalLink(agent.link, 'agent-link', '查看输出 ↗');
+  if (outLink) {
+    outLink.title = agent.link;
+    foot.appendChild(outLink);
+  }
+  card.appendChild(foot);
+
+  return card;
+}
+
+function createStandbyRow(agent) {
+  const status = String(agent.status || 'IDLE').toUpperCase();
+  const row = el('div', 'standby-row');
+
+  row.appendChild(el('span', 'standby-name', agent.name || agent.id));
+  row.appendChild(el('span', 'standby-status mono', status));
+
+  const summaryText = agent.task && agent.task !== '待命' ? agent.task : agent.role || '待命';
+  const taskEl = el('span', 'standby-task', summaryText);
+  taskEl.title = summaryText;
+  row.appendChild(taskEl);
+
+  const right = el('div', 'standby-right');
+  const linkEl = createExternalLink(agent.link, 'agent-link', '链接 ↗');
+  if (linkEl) {
+    linkEl.title = agent.link;
+    right.appendChild(linkEl);
+  }
+
+  const timeEl = el('span', 'agent-time', formatRelativeTime(agent.updatedAt));
+  if (agent.updatedAt) {
+    timeEl.title = formatLocalDateTime(agent.updatedAt);
+  }
+  right.appendChild(timeEl);
+  row.appendChild(right);
+
+  return row;
+}
 
 function renderAgents() {
   const agents = Array.isArray(state.data?.agents) ? state.data.agents : [];
-  dom.agentsGrid.replaceChildren();
 
-  const counts = { RUNNING: 0, WAITING: 0, IDLE: 0, PAUSED: 0 };
+  const running = [];
+  const waiting = [];
+  const standby = [];
+
   for (const agent of agents) {
-    const st = String(agent.status || 'IDLE').toUpperCase();
-    if (st in counts) counts[st] += 1;
-  }
-  dom.agentsSummary.textContent = `${counts.RUNNING} RUNNING · ${counts.WAITING} WAITING · ${counts.IDLE} IDLE${
-    counts.PAUSED > 0 ? ` · ${counts.PAUSED} PAUSED` : ''
-  }`;
-
-  if (agents.length === 0) {
-    const empty = el('div', 'panel agent-card', '暂无 Agent 状态数据');
-    dom.agentsGrid.appendChild(empty);
-    return;
+    const st = String(agent?.status || 'IDLE').toUpperCase();
+    if (st === 'RUNNING') running.push(agent);
+    else if (st === 'WAITING') waiting.push(agent);
+    else standby.push(agent);
   }
 
-  const fragment = document.createDocumentFragment();
-  for (const agent of agents) {
-    const status = String(agent.status || 'IDLE').toUpperCase();
-    const statusLower = status.toLowerCase();
-    const stale = isAgentStale(agent);
-    const pct = clampProgress(agent.progress);
+  const active = [...running, ...waiting];
+  dom.agentsMeta.textContent = `${running.length} 运行中 · ${waiting.length} 等待确认 · ${standby.length} 待命`;
 
-    const card = el('article', `agent-card is-${statusLower}${stale ? ' is-stale' : ''}`);
-    createCornerBrackets(card);
-
-    // Header row
-    const top = el('div', 'agent-top');
-    const identity = el('div', 'agent-identity');
-    identity.appendChild(el('h3', 'agent-name', agent.name || agent.id));
-    identity.appendChild(el('p', 'agent-role', agent.role || '—'));
-
-    const badges = el('div', 'agent-badges');
-    const pill = el('span', `status-pill status-${statusLower}`);
-    const dot = el('span', `status-dot${status === 'RUNNING' && !stale ? ' is-pulsing' : ''}`);
-    dot.setAttribute('aria-hidden', 'true');
-    pill.appendChild(dot);
-    pill.appendChild(document.createTextNode(status));
-    badges.appendChild(pill);
-
-    if (stale) {
-      const staleTag = el('span', 'stale-tag', 'STALE');
-      staleTag.title = 'RUNNING 状态已超过 30 分钟未更新';
-      badges.appendChild(staleTag);
+  dom.activeAgentsGrid.replaceChildren();
+  if (active.length === 0) {
+    dom.activeAgentsGrid.appendChild(el('div', 'empty-workstations', '当前没有运行中或等待中的 Agent'));
+  } else {
+    const frag = document.createDocumentFragment();
+    for (const agent of active) {
+      frag.appendChild(createActiveAgentCard(agent));
     }
-
-    top.appendChild(identity);
-    top.appendChild(badges);
-    card.appendChild(top);
-
-    // Current task
-    card.appendChild(el('p', 'agent-task', agent.task || '待命中'));
-
-    // Stage + progress bar
-    const progressBlock = el('div', 'agent-progress-block');
-    const progressMeta = el('div', 'agent-progress-meta');
-    progressMeta.appendChild(el('span', 'stage-pill', agent.stage || '—'));
-    progressMeta.appendChild(el('span', 'progress-pct mono', `${pct}%`));
-    progressBlock.appendChild(progressMeta);
-
-    const track = el('div', 'progress-track');
-    track.setAttribute('role', 'progressbar');
-    track.setAttribute('aria-valuenow', String(pct));
-    track.setAttribute('aria-valuemin', '0');
-    track.setAttribute('aria-valuemax', '100');
-    track.setAttribute('aria-label', `${agent.name || agent.id} 进度`);
-
-    const fill = el('div', `progress-fill fill-${statusLower}`);
-    fill.style.width = `${pct}%`;
-    track.appendChild(fill);
-    progressBlock.appendChild(track);
-    card.appendChild(progressBlock);
-
-    // Footer: updatedAt (relative + absolute) + optional output link
-    const footer = el('div', 'agent-footer');
-    const updatedWrap = el('div', 'agent-updated');
-    updatedWrap.appendChild(el('span', 'updated-rel', formatRelativeTime(agent.updatedAt)));
-    updatedWrap.appendChild(el('span', 'updated-abs mono', formatCstDateTime(agent.updatedAt)));
-    footer.appendChild(updatedWrap);
-
-    const outLink = createExternalLink(agent.link, 'agent-link', 'OUTPUT ↗');
-    if (outLink) {
-      outLink.title = agent.link;
-      footer.appendChild(outLink);
-    }
-
-    card.appendChild(footer);
-    fragment.appendChild(card);
+    dom.activeAgentsGrid.appendChild(frag);
   }
 
-  dom.agentsGrid.appendChild(fragment);
-}
+  if (standby.length === 0) {
+    dom.standbyGroup.classList.add('hidden');
+    dom.standbyList.replaceChildren();
+  } else {
+    dom.standbyGroup.classList.remove('hidden');
+    dom.standbyLabel.textContent = `待命 ${standby.length}`;
+    dom.standbyPreview.textContent = standby.map((a) => a.name || a.id).join(' · ');
 
-/* ---------- Rendering: Assembly Line Pipeline ---------- */
-
-function createPipelineConnector(isHot) {
-  const wrap = el('div', `pipeline-connector${isHot ? ' is-hot' : ''}`);
-  wrap.setAttribute('aria-hidden', 'true');
-
-  const svgNS = 'http://www.w3.org/2000/svg';
-
-  // Horizontal connector (desktop)
-  const svgH = document.createElementNS(svgNS, 'svg');
-  svgH.setAttribute('class', 'connector-h');
-  svgH.setAttribute('viewBox', '0 0 26 24');
-  const lineH = document.createElementNS(svgNS, 'line');
-  lineH.setAttribute('class', 'flow-line');
-  lineH.setAttribute('x1', '0');
-  lineH.setAttribute('y1', '12');
-  lineH.setAttribute('x2', '20');
-  lineH.setAttribute('y2', '12');
-  const arrowH = document.createElementNS(svgNS, 'polygon');
-  arrowH.setAttribute('class', 'flow-arrow');
-  arrowH.setAttribute('points', '18,8 25,12 18,16');
-  svgH.appendChild(lineH);
-  svgH.appendChild(arrowH);
-  wrap.appendChild(svgH);
-
-  // Vertical connector (mobile)
-  const svgV = document.createElementNS(svgNS, 'svg');
-  svgV.setAttribute('class', 'connector-v');
-  svgV.setAttribute('viewBox', '0 0 24 28');
-  const lineV = document.createElementNS(svgNS, 'line');
-  lineV.setAttribute('class', 'flow-line');
-  lineV.setAttribute('x1', '12');
-  lineV.setAttribute('y1', '0');
-  lineV.setAttribute('x2', '12');
-  lineV.setAttribute('y2', '21');
-  const arrowV = document.createElementNS(svgNS, 'polygon');
-  arrowV.setAttribute('class', 'flow-arrow');
-  arrowV.setAttribute('points', '8,19 12,27 16,19');
-  svgV.appendChild(lineV);
-  svgV.appendChild(arrowV);
-  wrap.appendChild(svgV);
-
-  return wrap;
-}
-
-function focusEpisodeInMatrix(epId) {
-  state.filter = 'all';
-  state.search = '';
-  state.highlightedEpId = epId;
-  dom.searchInput.value = '';
-  dom.searchClear.classList.add('hidden');
-  syncFilterButtons();
-  renderEpisodes();
-
-  const row = dom.episodesTbody.querySelector(`tr[data-ep-id="${CSS.escape(epId)}"]`);
-  if (row) {
-    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const frag = document.createDocumentFragment();
+    for (const agent of standby) {
+      frag.appendChild(createStandbyRow(agent));
+    }
+    dom.standbyList.replaceChildren(frag);
   }
 }
 
-function renderPipeline() {
-  const stations = Array.isArray(state.data?.stations) ? state.data.stations : [];
-  const episodes = Array.isArray(state.data?.episodes) ? state.data.episodes : [];
-  dom.pipelineTrack.replaceChildren();
+/* ---------- Tier 1 Right: Action Required Spotlight ---------- */
 
-  if (stations.length === 0) {
-    dom.pipelineTrack.appendChild(el('div', 'station-empty mono', 'NO STATIONS DEFINED'));
-    return;
-  }
-
-  const byStage = new Map();
-  for (const ep of episodes) {
-    const key = ep.stage || '';
-    if (!byStage.has(key)) byStage.set(key, []);
-    byStage.get(key).push(ep);
-  }
-
-  const fragment = document.createDocumentFragment();
-  stations.forEach((station, idx) => {
-    const eps = byStage.get(station.id) ?? [];
-    const active = eps.length > 0;
-    let tone = '';
-    if (station.id === 'review') tone = 'tone-review';
-    else if (station.id === 'published') tone = 'tone-published';
-
-    const node = el('div', `station-node${active ? ' is-active' : ''}${tone ? ` ${tone}` : ''}`);
-    node.dataset.stationId = station.id;
-
-    const head = el('div', 'station-head');
-    head.appendChild(el('span', 'station-num mono', String(idx + 1).padStart(2, '0')));
-    head.appendChild(el('span', 'station-count mono', String(eps.length)));
-    node.appendChild(head);
-
-    node.appendChild(el('div', 'station-label', station.label));
-    node.appendChild(el('div', 'station-en mono', station.labelEn));
-
-    const chipsWrap = el('div', 'station-chips');
-    if (eps.length === 0) {
-      chipsWrap.appendChild(el('span', 'station-empty mono', 'IDLE'));
-    } else {
-      for (const ep of eps) {
-        const chip = el('button', `ep-chip chip-${ep.status || 'in_progress'}`);
-        chip.type = 'button';
-        chip.title = `${ep.id}: ${ep.title} (${ep.statusLabel || ep.status})`;
-        chip.appendChild(el('span', '', ep.id));
-        const dot = el('span', 'ep-chip-dot');
-        dot.setAttribute('aria-hidden', 'true');
-        chip.appendChild(dot);
-        chip.addEventListener('click', () => focusEpisodeInMatrix(ep.id));
-        chipsWrap.appendChild(chip);
-      }
-    }
-    node.appendChild(chipsWrap);
-    fragment.appendChild(node);
-
-    if (idx < stations.length - 1) {
-      const nextStation = stations[idx + 1];
-      const nextHasEps = (byStage.get(nextStation.id) ?? []).length > 0;
-      fragment.appendChild(createPipelineConnector(active || nextHasEps));
-    }
+function renderActions() {
+  const rawActions = Array.isArray(state.data?.actions) ? [...state.data.actions] : [];
+  // Sort high priority first
+  rawActions.sort((a, b) => {
+    const pa = a?.priority === 'high' ? 0 : 1;
+    const pb = b?.priority === 'high' ? 0 : 1;
+    return pa - pb;
   });
 
-  dom.pipelineTrack.appendChild(fragment);
-}
+  const hasItems = rawActions.length > 0;
+  dom.actionsPanel.classList.toggle('has-items', hasItems);
+  dom.actionsCountBadge.textContent = String(rawActions.length);
+  dom.actionsList.replaceChildren();
 
-/* ---------- Rendering: Episode Matrix ---------- */
-
-function getStationLabelMap() {
-  const map = new Map();
-  for (const st of state.data?.stations ?? []) {
-    map.set(st.id, st);
+  if (!hasItems) {
+    const empty = el('div', 'actions-empty');
+    empty.appendChild(el('div', 'actions-empty-title', '全部清零 ✓'));
+    empty.appendChild(el('div', 'actions-empty-sub', '没有需要你处理的事项'));
+    dom.actionsList.appendChild(empty);
+    return;
   }
-  return map;
+
+  const frag = document.createDocumentFragment();
+  for (const item of rawActions) {
+    const card = el('div', 'action-item');
+
+    const top = el('div', 'action-item-top');
+    top.appendChild(el('h3', 'action-title', item.title || item.id));
+    if (item.priority === 'high') {
+      top.appendChild(el('span', 'action-priority mono', 'HIGH'));
+    }
+    card.appendChild(top);
+
+    if (item.detail) {
+      card.appendChild(el('p', 'action-detail', item.detail));
+    }
+
+    const metaBits = [];
+    if (item.agent) metaBits.push(`来自 ${item.agent}`);
+    if (item.due) metaBits.push(`截止 ${item.due}`);
+    if (item.createdAt) metaBits.push(formatRelativeTime(item.createdAt));
+
+    if (metaBits.length > 0) {
+      const meta = el('div', 'action-meta', metaBits.join(' · '));
+      if (item.createdAt) {
+        meta.title = formatLocalDateTime(item.createdAt);
+      }
+      card.appendChild(meta);
+    }
+
+    const ctaText = item.linkLabel ? `${item.linkLabel} →` : '去确认 →';
+    const cta = createExternalLink(item.link, 'action-cta', ctaText);
+    if (cta) {
+      card.appendChild(cta);
+    }
+
+    frag.appendChild(card);
+  }
+
+  dom.actionsList.appendChild(frag);
 }
 
-function getEpisodeStatusCode(status) {
-  if (status === 'published') return 'LIVE';
-  if (status === 'review') return 'QA';
-  return 'WIP';
+/* ---------- Tier 2: Episode Production Board ---------- */
+
+function resolveStepperState(ep) {
+  const status = ep?.status || 'in_progress';
+  const stage = ep?.stage || '';
+
+  if (status === 'published' || stage === 'published') {
+    return { doneCount: 6, currentIndex: -1, isReview: false };
+  }
+  if (status === 'review' || stage === 'review') {
+    return { doneCount: 5, currentIndex: 5, isReview: true };
+  }
+
+  const stageToIndex = {
+    script: 0,
+    voice: 1,
+    subtitles: 1,
+    art: 2,
+    render: 3,
+    archive: 4,
+  };
+  const idx = stage in stageToIndex ? stageToIndex[stage] : 0;
+  return { doneCount: idx, currentIndex: idx, isReview: false };
+}
+
+function createStepper(ep) {
+  const { doneCount, currentIndex, isReview } = resolveStepperState(ep);
+  const stepper = el('div', 'stepper');
+  stepper.setAttribute('aria-label', '生产阶段进度');
+
+  STEPPER_STEPS.forEach((label, idx) => {
+    const isDone = idx < doneCount;
+    const isCurrent = idx === currentIndex;
+    let cls = 'step';
+    if (isDone) cls += ' is-done';
+    if (isCurrent) cls += isReview ? ' is-current is-review-step' : ' is-current';
+
+    const step = el('div', cls);
+    const dot = el('span', 'step-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    step.appendChild(dot);
+    step.appendChild(el('span', 'step-label', label));
+    stepper.appendChild(step);
+  });
+
+  return stepper;
 }
 
 function syncFilterButtons() {
@@ -468,162 +529,126 @@ function syncFilterButtons() {
 
 function renderEpisodes() {
   const episodes = Array.isArray(state.data?.episodes) ? state.data.episodes : [];
-  const stationMap = getStationLabelMap();
 
-  // Filter counts & global totals
-  const counts = { all: episodes.length, published: 0, in_progress: 0, review: 0 };
-  let allCredits = 0;
-  let allUsd = 0;
+  const published = episodes.filter((ep) => ep?.status === 'published');
+  const inProgress = episodes.filter((ep) => ep?.status !== 'published');
 
-  for (const ep of episodes) {
-    if (ep.status in counts) counts[ep.status] += 1;
-    if (typeof ep.credits === 'number' && Number.isFinite(ep.credits)) allCredits += ep.credits;
-    if (typeof ep.usd === 'number' && Number.isFinite(ep.usd)) allUsd += ep.usd;
-  }
-
+  const counts = {
+    all: episodes.length,
+    in_progress: inProgress.length,
+    published: published.length,
+  };
   for (const [key, val] of Object.entries(counts)) {
     const badge = document.querySelector(`[data-count-for="${key}"]`);
     if (badge) badge.textContent = String(val);
   }
 
-  dom.episodesCreditsSummary.textContent = `ELEVENLABS TOTAL: ${numberFormatter.format(allCredits)} credits (~$${allUsd.toFixed(2)})`;
-
-  const query = state.search.trim().toLowerCase();
-  const filtered = episodes.filter((ep) => {
-    if (state.filter !== 'all' && ep.status !== state.filter) return false;
-    if (!query) return true;
-    const st = stationMap.get(ep.stage);
-    const haystack = [
-      ep.id,
-      ep.title,
-      ep.status,
-      ep.statusLabel,
-      ep.stage,
-      st?.label,
-      st?.labelEn,
-      ep.notes,
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return haystack.includes(query);
-  });
-
-  dom.episodesTbody.replaceChildren();
+  let filtered = episodes;
+  if (state.filter === 'published') filtered = published;
+  else if (state.filter === 'in_progress') filtered = inProgress;
 
   let shownCredits = 0;
   let shownUsd = 0;
-
-  if (filtered.length === 0) {
-    const tr = el('tr', 'empty-row');
-    const td = el('td', '', 'NO MATCHING EPISODES · 无匹配分集');
-    td.colSpan = 7;
-    tr.appendChild(td);
-    dom.episodesTbody.appendChild(tr);
-  } else {
-    const fragment = document.createDocumentFragment();
-    for (const ep of filtered) {
-      if (typeof ep.credits === 'number' && Number.isFinite(ep.credits)) shownCredits += ep.credits;
-      if (typeof ep.usd === 'number' && Number.isFinite(ep.usd)) shownUsd += ep.usd;
-
-      const tr = el('tr', state.highlightedEpId === ep.id ? 'is-highlighted' : '');
-      tr.dataset.epId = ep.id;
-
-      // 1. EP ID
-      const tdId = el('td');
-      tdId.appendChild(el('span', 'ep-id-badge mono', ep.id));
-      tr.appendChild(tdId);
-
-      // 2. Title & Notes
-      const tdTitle = el('td');
-      tdTitle.appendChild(el('div', 'ep-title-text', ep.title));
-      if (ep.notes) {
-        tdTitle.appendChild(el('div', 'ep-notes', ep.notes));
-      }
-      tr.appendChild(tdTitle);
-
-      // 3. Status pill
-      const tdStatus = el('td');
-      const statusPill = el('span', `ep-status-pill ep-status-${ep.status || 'in_progress'}`);
-      statusPill.appendChild(el('span', 'ep-status-code mono', getEpisodeStatusCode(ep.status)));
-      statusPill.appendChild(el('span', '', ep.statusLabel || ep.status));
-      tdStatus.appendChild(statusPill);
-      tr.appendChild(tdStatus);
-
-      // 4. Stage
-      const tdStage = el('td');
-      const stInfo = stationMap.get(ep.stage);
-      const stageWrap = el('div', 'ep-stage-cell');
-      stageWrap.appendChild(el('span', 'ep-stage-zh', stInfo?.label || ep.stage));
-      stageWrap.appendChild(el('span', 'ep-stage-id mono', stInfo?.labelEn || ep.stage));
-      tdStage.appendChild(stageWrap);
-      tr.appendChild(tdStage);
-
-      // 5. Words / Shots
-      const tdMetrics = el('td', 'mono');
-      const hasWords = typeof ep.words === 'number' && Number.isFinite(ep.words);
-      const hasShots = typeof ep.shots === 'number' && Number.isFinite(ep.shots);
-      if (hasWords || hasShots) {
-        const pair = el('div', 'metric-pair');
-        pair.textContent = `${hasWords ? `${numberFormatter.format(ep.words)} 词` : '—'} / ${
-          hasShots ? `${numberFormatter.format(ep.shots)} 镜` : '—'
-        }`;
-        tdMetrics.appendChild(pair);
-      } else {
-        tdMetrics.appendChild(el('span', 'metric-empty', '—'));
-      }
-      tr.appendChild(tdMetrics);
-
-      // 6. ElevenLabs Credits (~$)
-      const tdCredits = el('td', 'mono');
-      const hasCredits = typeof ep.credits === 'number' && Number.isFinite(ep.credits);
-      const usdFormatted = formatUsd(ep.usd);
-      if (hasCredits || usdFormatted) {
-        tdCredits.appendChild(
-          el('span', 'metric-pair', hasCredits ? `${numberFormatter.format(ep.credits)} cr` : '—')
-        );
-        if (usdFormatted) {
-          tdCredits.appendChild(el('span', 'metric-sub', `~${usdFormatted}`));
-        }
-      } else {
-        tdCredits.appendChild(el('span', 'metric-empty', '—'));
-      }
-      tr.appendChild(tdCredits);
-
-      // 7. Links
-      const tdLinks = el('td');
-      const linksWrap = el('div', 'ep-links');
-      const links = Array.isArray(ep.links) ? ep.links : [];
-      let validCount = 0;
-      for (const item of links) {
-        const a = createExternalLink(item?.url, 'ext-link-pill', `${item?.label || 'Link'} ↗`);
-        if (a) {
-          linksWrap.appendChild(a);
-          validCount += 1;
-        }
-      }
-      if (validCount === 0) {
-        linksWrap.appendChild(el('span', 'metric-empty mono', '—'));
-      }
-      tdLinks.appendChild(linksWrap);
-      tr.appendChild(tdLinks);
-
-      fragment.appendChild(tr);
-    }
-    dom.episodesTbody.appendChild(fragment);
+  for (const ep of filtered) {
+    if (typeof ep?.credits === 'number' && Number.isFinite(ep.credits)) shownCredits += ep.credits;
+    if (typeof ep?.usd === 'number' && Number.isFinite(ep.usd)) shownUsd += ep.usd;
   }
 
-  const isFiltered = state.filter !== 'all' || query.length > 0;
-  dom.totalsScope.textContent = isFiltered ? `筛选合计（全部 ${numberFormatter.format(allCredits)} cr / ~$${allUsd.toFixed(2)}）` : '全部分集合计';
-  dom.totalsCredits.textContent = `${numberFormatter.format(shownCredits)} credits (~$${shownUsd.toFixed(2)})`;
-  dom.totalsCount.textContent = `${filtered.length} / ${episodes.length} EPISODES`;
+  const scopeLabel = state.filter === 'all' ? '全部' : state.filter === 'in_progress' ? '进行中' : '已发布';
+  dom.totalsText.replaceChildren();
+  dom.totalsText.appendChild(document.createTextNode(`${scopeLabel} ${filtered.length} 集 · 配音额度合计 `));
+  dom.totalsText.appendChild(
+    el('span', 'mono', `${numberFmt.format(shownCredits)} cr · ~$${shownUsd.toFixed(2)}`)
+  );
+
+  dom.episodesGrid.replaceChildren();
+
+  if (filtered.length === 0) {
+    dom.episodesGrid.appendChild(el('div', 'ep-empty', '当前筛选下暂无剧集'));
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const ep of filtered) {
+    const status = ep.status || 'in_progress';
+    const isReview = status === 'review' || ep.stage === 'review';
+    const isPublished = status === 'published';
+
+    const card = el('article', `ep-card${isPublished ? ' is-published' : ''}`);
+
+    // Top row: ep id (mono) + status pill
+    const top = el('div', 'ep-top');
+    top.appendChild(el('span', 'ep-id mono', ep.id));
+
+    const pillTone = isPublished ? 'is-published' : isReview ? 'is-review' : 'is-in-progress';
+    const pillText = isReview ? '待验收' : ep.statusLabel || (isPublished ? '已发布' : '进行中');
+    const pill = el('span', `ep-pill ${pillTone}`, pillText);
+    pill.title = ep.statusLabel || pillText;
+    top.appendChild(pill);
+    card.appendChild(top);
+
+    // Title (2-line clamp)
+    const titleEl = el('h3', 'ep-title', ep.title || ep.id);
+    titleEl.title = ep.title || ep.id;
+    card.appendChild(titleEl);
+
+    // 6-step stage stepper
+    card.appendChild(createStepper(ep));
+
+    // Credit cost badge when available
+    const hasCredits = typeof ep.credits === 'number' && Number.isFinite(ep.credits);
+    const usdStr = formatUsd(ep.usd);
+    if (hasCredits || usdStr) {
+      const metaRow = el('div', 'ep-meta-row');
+      const parts = [];
+      if (hasCredits) parts.push(`${numberFmt.format(ep.credits)} cr`);
+      if (usdStr) parts.push(`~${usdStr}`);
+      metaRow.appendChild(el('span', 'ep-cost mono', parts.join(' · ')));
+      card.appendChild(metaRow);
+    }
+
+    // Quick links row
+    const links = Array.isArray(ep.links) ? ep.links : [];
+    const validLinks = [];
+    for (const item of links) {
+      const a = createExternalLink(item?.url, 'ep-link', `${item?.label || 'Link'} ↗`);
+      if (a) validLinks.push(a);
+    }
+    if (validLinks.length > 0) {
+      const linksRow = el('div', 'ep-links');
+      for (const a of validLinks) {
+        linksRow.appendChild(a);
+      }
+      card.appendChild(linksRow);
+    }
+
+    frag.appendChild(card);
+  }
+
+  dom.episodesGrid.appendChild(frag);
 }
 
-/* ---------- Rendering: Activity Feed & Quick Ops ---------- */
+/* ---------- Tier 3: Secondary (Activity & Links, collapsed by default) ---------- */
+
+function syncSecondaryView() {
+  dom.secondaryPanel.classList.toggle('is-open', state.secondaryOpen);
+  dom.secondaryBody.classList.toggle('hidden', !state.secondaryOpen);
+  dom.secondaryToggle.setAttribute('aria-expanded', state.secondaryOpen ? 'true' : 'false');
+  dom.secondaryToggleText.textContent = state.secondaryOpen ? '收起' : '展开';
+
+  for (const tab of dom.secondaryTabs) {
+    const isActive = state.secondaryOpen && tab.dataset.tab === state.secondaryTab;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  }
+
+  dom.panelActivity.classList.toggle('hidden', state.secondaryTab !== 'activity');
+  dom.panelLinks.classList.toggle('hidden', state.secondaryTab !== 'links');
+}
 
 function renderEvents() {
-  const rawEvents = Array.isArray(state.data?.events) ? [...state.data.events] : [];
-  rawEvents.sort((a, b) => {
+  const raw = Array.isArray(state.data?.events) ? [...state.data.events] : [];
+  raw.sort((a, b) => {
     const tb = parseTimestamp(b?.ts);
     const ta = parseTimestamp(a?.ts);
     if (Number.isNaN(tb) && Number.isNaN(ta)) return 0;
@@ -632,81 +657,89 @@ function renderEvents() {
     return tb - ta;
   });
 
-  const events = rawEvents.slice(0, MAX_FEED_ITEMS);
-  dom.eventsCount.textContent = `SHOWING ${events.length} / MAX ${MAX_FEED_ITEMS}`;
-  dom.activityFeed.replaceChildren();
+  const events = raw.slice(0, MAX_FEED_ITEMS);
+  dom.activityCount.textContent = String(events.length);
+  dom.activityList.replaceChildren();
 
   if (events.length === 0) {
-    dom.activityFeed.appendChild(el('li', 'activity-item mono', 'NO EVENTS LOGGED'));
+    dom.activityList.appendChild(el('li', 'activity-msg', '暂无日志记录'));
     return;
   }
 
-  const fragment = document.createDocumentFragment();
+  const frag = document.createDocumentFragment();
   for (const ev of events) {
     const level = ['info', 'success', 'warn', 'error'].includes(ev?.level) ? ev.level : 'info';
-    const li = el('li', `activity-item level-${level}`);
+    const li = el('li', 'activity-row');
+
+    const dot = el('span', `level-dot level-${level}`);
+    dot.setAttribute('aria-hidden', 'true');
+    dot.title = level;
+    li.appendChild(dot);
 
     const ms = parseTimestamp(ev?.ts);
-    const timeText = Number.isNaN(ms) ? '--:--:--' : formatCstTime(ms);
-    const timeEl = el('time', 'event-ts mono', timeText);
+    const timeEl = el('time', 'activity-time mono', Number.isNaN(ms) ? '--:--' : formatLocalTimeMin(ms));
     if (ev?.ts) {
       timeEl.dateTime = ev.ts;
-      timeEl.title = formatCstDateTime(ev.ts);
+      timeEl.title = formatLocalDateTime(ev.ts);
     }
-
     li.appendChild(timeEl);
-    li.appendChild(el('span', `event-level event-level-${level} mono`, level));
-    li.appendChild(el('span', 'event-agent mono', ev?.agent || 'system'));
-    li.appendChild(el('span', 'event-msg', ev?.message || ''));
 
-    fragment.appendChild(li);
+    const agentEl = el('span', 'activity-agent mono', ev?.agent || 'system');
+    agentEl.title = ev?.agent || 'system';
+    li.appendChild(agentEl);
+
+    li.appendChild(el('span', 'activity-msg', ev?.message || ''));
+    frag.appendChild(li);
   }
 
-  dom.activityFeed.appendChild(fragment);
+  dom.activityList.appendChild(frag);
 }
 
-function renderQuickOps() {
+function renderLinks() {
   const links = Array.isArray(state.data?.links) ? state.data.links : [];
-  dom.quickOpsList.replaceChildren();
+  dom.linksGrid.replaceChildren();
 
-  if (links.length === 0) {
-    dom.quickOpsList.appendChild(el('li', 'ops-desc mono', 'NO QUICK LINKS'));
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
+  let count = 0;
+  const frag = document.createDocumentFragment();
   for (const item of links) {
-    const li = el('li');
-    const a = createExternalLink(item?.url, 'ops-card');
+    const a = createExternalLink(item?.url, 'link-card');
     if (!a) continue;
+    count += 1;
 
-    const head = el('div', 'ops-card-head');
-    head.appendChild(el('span', 'ops-label', item.label || item.url));
-    head.appendChild(el('span', 'ops-arrow', '↗'));
+    const head = el('div', 'link-card-head');
+    head.appendChild(el('span', 'link-card-title', item.label || item.url));
+    head.appendChild(el('span', 'link-card-arrow', '↗'));
     a.appendChild(head);
 
     if (item.desc) {
-      a.appendChild(el('span', 'ops-desc', item.desc));
+      a.appendChild(el('span', 'link-card-desc', item.desc));
     }
+
+    const li = el('li');
     li.appendChild(a);
-    fragment.appendChild(li);
+    frag.appendChild(li);
   }
 
-  dom.quickOpsList.appendChild(fragment);
+  dom.linksCount.textContent = String(count);
+  if (count === 0) {
+    dom.linksGrid.appendChild(el('li', 'activity-msg', '暂无常用入口'));
+    return;
+  }
+  dom.linksGrid.appendChild(frag);
 }
 
 function renderAll() {
-  renderTelemetryHeader();
+  renderHeader();
   if (state.data) {
     renderAgents();
-    renderPipeline();
+    renderActions();
     renderEpisodes();
     renderEvents();
-    renderQuickOps();
+    renderLinks();
   }
 }
 
-/* ---------- Data Fetching & Polling Loop ---------- */
+/* ---------- Data Fetching & 20s Polling ---------- */
 
 async function fetchStatus() {
   if (state.isFetching) return;
@@ -732,7 +765,7 @@ async function fetchStatus() {
   } catch (err) {
     state.signalLost = true;
     state.lastError = err instanceof Error ? err.message : 'Network error';
-    renderTelemetryHeader();
+    renderHeader();
   } finally {
     state.isFetching = false;
     state.countdown = POLL_INTERVAL_SEC;
@@ -741,7 +774,7 @@ async function fetchStatus() {
   }
 }
 
-/* ---------- Event Listeners & Init ---------- */
+/* ---------- Events & Init ---------- */
 
 function bindEvents() {
   dom.refreshBtn.addEventListener('click', () => {
@@ -751,38 +784,43 @@ function bindEvents() {
   for (const btn of dom.filterButtons) {
     btn.addEventListener('click', () => {
       state.filter = btn.dataset.filter || 'all';
-      state.highlightedEpId = null;
       syncFilterButtons();
       renderEpisodes();
     });
   }
 
-  dom.searchInput.addEventListener('input', () => {
-    state.search = dom.searchInput.value;
-    state.highlightedEpId = null;
-    dom.searchClear.classList.toggle('hidden', state.search.length === 0);
-    renderEpisodes();
-  });
+  for (const tab of dom.secondaryTabs) {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab || 'activity';
+      if (state.secondaryOpen && state.secondaryTab === target) {
+        state.secondaryOpen = false;
+      } else {
+        state.secondaryTab = target;
+        state.secondaryOpen = true;
+      }
+      syncSecondaryView();
+    });
+  }
 
-  dom.searchClear.addEventListener('click', () => {
-    state.search = '';
-    dom.searchInput.value = '';
-    dom.searchClear.classList.add('hidden');
-    dom.searchInput.focus();
-    renderEpisodes();
+  dom.secondaryToggle.addEventListener('click', () => {
+    state.secondaryOpen = !state.secondaryOpen;
+    syncSecondaryView();
   });
 }
 
 function init() {
   bindEvents();
+  syncFilterButtons();
+  syncSecondaryView();
   updateLiveClock();
   updatePollDisplay();
+  renderFooter();
   fetchStatus();
 
-  let tickCounter = 0;
+  let ticks = 0;
   window.setInterval(() => {
     updateLiveClock();
-    tickCounter += 1;
+    ticks += 1;
 
     if (!state.isFetching) {
       state.countdown -= 1;
@@ -793,9 +831,10 @@ function init() {
       }
     }
 
-    // Periodically refresh relative timestamps & STALE indicators
-    if (tickCounter % 15 === 0 && state.data) {
+    // Refresh relative timestamps & STALE markers every 15s
+    if (ticks % 15 === 0 && state.data) {
       renderAgents();
+      renderActions();
     }
   }, 1000);
 }

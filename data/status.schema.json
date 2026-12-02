@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://studio.sdkpod.com/data/status.schema.json",
   "title": "SDK PODS AI Factory Status",
-  "description": "Single source of truth for the studio.sdkpod.com real-time mission control dashboard.",
+  "description": "Single source of truth for the studio.sdkpod.com real-time command center.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -110,6 +110,52 @@
           "link": {
             "type": "string",
             "format": "uri"
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "description": "Optional list of pending human action / confirmation items.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "priority", "createdAt"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string",
+            "format": "uri"
+          },
+          "linkLabel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "normal"]
+          },
+          "due": {
+            "type": "string",
+            "minLength": 1
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
