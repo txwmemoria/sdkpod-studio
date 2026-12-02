@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-02T14:31:56.243Z",
+    "updatedAt": "2026-12-02T14:34:08.005Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-02T14:31:28Z"
+      "updatedAt": "2026-12-02T14:34:04Z"
     },
     {
       "id": "bot2",
@@ -64,8 +64,8 @@
       "role": "跨账号协作 Bot（ep05 内容生产）",
       "status": "RUNNING",
       "task": "[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器",
-      "stage": "人工验收",
-      "progress": 88,
+      "stage": "归档",
+      "progress": 75,
       "updatedAt": "2026-12-02T14:31:20Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/16"
     },
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 4 集；ep05 待验收",
-      "stage": "人工验收",
-      "progress": 88,
-      "updatedAt": "2026-12-02T14:31:28Z",
+      "task": "已发布 4 集；ep05 制作中",
+      "stage": "归档",
+      "progress": 75,
+      "updatedAt": "2026-12-02T14:34:04Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -114,28 +114,7 @@
       "link": "https://sdkpod.com"
     }
   ],
-  "actions": [
-    {
-      "id": "issue-26",
-      "title": "[bot2][report] ep05 成片交付（Unlisted 待审）",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/26",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-02T14:31:28Z",
-      "detail": "关联 #16 / PR #25"
-    },
-    {
-      "id": "pr-25",
-      "title": "PR #25: [bot2] ep05 production: 45 official stills, voice timeline, captions, YouTube meta",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/25",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-02T14:22:56Z",
-      "detail": "Issue #16 Task B: ep05 (4% Rule / FIRE) production on top of the script (#15) and calculator (#17)."
-    }
-  ],
+  "actions": [],
   "episodes": [
     {
       "id": "ep01-v2",
@@ -235,19 +214,17 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "in_progress",
+      "statusLabel": "归档中",
+      "stage": "archive",
       "words": 734,
       "shots": 45,
+      "credits": 4414,
+      "usd": 0.3,
       "links": [
         {
-          "label": "Issue #26",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/26"
-        },
-        {
-          "label": "PR #25",
-          "url": "https://github.com/txwmemoria/stick-ledger/pull/25"
+          "label": "Issue #16",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
         },
         {
           "label": "Calculator",
@@ -257,6 +234,18 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-02T14:34:04Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #26 已关闭：[bot2][report] ep05 成片交付（Unlisted 待审）"
+    },
+    {
+      "ts": "2026-12-02T14:33:42Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #25 已合并：[bot2] ep05 production: 45 official stills, voice timeline, captions, YouTube meta"
+    },
     {
       "ts": "2026-12-02T12:43:42Z",
       "agent": "bot2",
@@ -484,12 +473,6 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep02 已发布到 YouTube：Why Does Cash Quietly Lose Value?"
-    },
-    {
-      "ts": "2026-12-01T03:22:56+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep01 已发布到 YouTube：Why Does Gold Rise Every Time the World Gets Scared?"
     }
   ],
   "links": [
