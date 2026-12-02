@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-02T12:44:03.263Z",
+    "updatedAt": "2026-12-02T14:23:25.680Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-02T12:43:42Z"
+      "updatedAt": "2026-12-02T14:22:56Z"
     },
     {
       "id": "bot2",
@@ -64,8 +64,8 @@
       "role": "跨账号协作 Bot（ep05 内容生产）",
       "status": "RUNNING",
       "task": "[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器",
-      "stage": "配音",
-      "progress": 25,
+      "stage": "人工验收",
+      "progress": 88,
       "updatedAt": "2026-12-02T10:44:32Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/16"
     },
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 4 集；ep05 制作中",
-      "stage": "配音",
-      "progress": 25,
-      "updatedAt": "2026-12-02T12:43:42Z",
+      "task": "已发布 4 集；ep05 待验收",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-02T14:22:56Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -114,7 +114,18 @@
       "link": "https://sdkpod.com"
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "id": "pr-25",
+      "title": "PR #25: [bot2] ep05 production: 45 official stills, voice timeline, captions, YouTube meta",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/25",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-02T14:22:56Z",
+      "detail": "Issue #16 Task B: ep05 (4% Rule / FIRE) production on top of the script (#15) and calculator (#17)."
+    }
+  ],
   "episodes": [
     {
       "id": "ep01-v2",
@@ -214,15 +225,21 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "in_progress",
-      "statusLabel": "配音中",
-      "stage": "voice",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 734,
       "shots": 45,
+      "credits": 4414,
+      "usd": 0.3,
       "links": [
         {
           "label": "Issue #16",
           "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
+        },
+        {
+          "label": "PR #25",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/25"
         },
         {
           "label": "Calculator",
