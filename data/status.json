@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-02T10:45:00+01:00",
+    "updatedAt": "2026-12-02T12:04:35.040Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -51,54 +51,56 @@
     {
       "id": "sunny",
       "name": "Sunny",
-      "role": "主控调度 / X 双号运营 / 看板同步",
-      "status": "RUNNING",
-      "task": "重构 studio 看板 UI（精简层级）",
-      "stage": "调度",
-      "progress": 70,
-      "updatedAt": "2026-12-02T10:44:00+01:00"
+      "role": "主控调度 / 看板同步",
+      "status": "IDLE",
+      "task": "待命（GitHub Actions 自动同步看板）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T12:04:07Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（ep05 内容生产）",
       "status": "RUNNING",
-      "task": "ep05 选题与脚本分镜包开发",
-      "stage": "脚本",
-      "progress": 15,
-      "updatedAt": "2026-12-02T10:42:00+01:00",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/12"
+      "task": "[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器",
+      "stage": "配音",
+      "progress": 25,
+      "updatedAt": "2026-12-02T10:44:32Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/16"
     },
     {
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
-      "status": "WAITING",
-      "task": "ep03 待你确认关键帧并上传 YouTube；ep04 质检归档中",
-      "stage": "人工验收",
-      "progress": 85,
-      "updatedAt": "2026-12-02T10:35:00+01:00"
+      "status": "RUNNING",
+      "task": "已发布 4 集；ep05 制作中",
+      "stage": "配音",
+      "progress": 25,
+      "updatedAt": "2026-12-02T12:04:07Z",
+      "link": "https://www.youtube.com/@stickledger"
     },
     {
       "id": "mac-agy",
       "name": "Mac · agy",
       "role": "本地代码与流水线自动化",
-      "status": "RUNNING",
-      "task": "重构看板 UI (sdkpod-studio)",
-      "stage": "编码",
-      "progress": 60,
-      "updatedAt": "2026-12-02T10:45:00+01:00"
+      "status": "IDLE",
+      "task": "待命（PR #21 已合并）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T12:04:07Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/21"
     },
     {
       "id": "cloud-agents",
       "name": "Cloud Agents",
       "role": "GitHub PR 云端开发",
       "status": "IDLE",
-      "task": "待命（PR #9 agy 流水线已合并）",
+      "task": "待命（PR #17 已合并）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-02T10:20:00+01:00",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/9"
+      "updatedAt": "2026-12-02T10:46:21Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/17"
     },
     {
       "id": "game-dev",
@@ -112,27 +114,18 @@
       "link": "https://sdkpod.com"
     }
   ],
-  "actions": [
-    {
-      "id": "ep03-confirm",
-      "title": "ep03 关键帧确认 + 上传 YouTube",
-      "detail": "5 位计数器已修复并重渲染 (31cc37d)，确认后发布",
-      "link": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy",
-      "linkLabel": "打开 Drive 验收",
-      "agent": "stick-ledger",
-      "priority": "high",
-      "createdAt": "2026-12-02T10:05:00+01:00"
-    }
-  ],
+  "actions": [],
   "episodes": [
     {
       "id": "ep01-v2",
-      "title": "Why Gold Rises When the World Gets Scared",
+      "title": "Why Does Gold Rise Every Time the World Gets Scared?",
       "status": "published",
       "statusLabel": "已发布",
       "stage": "published",
+      "words": 519,
+      "shots": 31,
       "credits": 2857,
-      "usd": 0.19,
+      "notes": "YouTube 已发布 (2026-12-01)",
       "links": [
         {
           "label": "YouTube",
@@ -144,117 +137,286 @@
       "id": "ep02",
       "title": "Why Does Cash Quietly Lose Value?",
       "status": "published",
-      "statusLabel": "已发布 · YouTube + Calculator",
+      "statusLabel": "已发布",
       "stage": "published",
+      "words": 569,
+      "shots": 32,
+      "credits": 3127,
+      "usd": 0.21,
+      "notes": "YouTube 已发布 (2026-12-01) · 含 Short",
       "links": [
         {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=HUNP7Pngw-s"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/Ck2ek-wsQHg"
+        },
+        {
           "label": "Calculator",
-          "url": "https://ledger.sdkpod.com/"
+          "url": "https://ledger.sdkpod.com/cash-purchasing-power/"
         }
       ]
     },
     {
       "id": "ep03",
       "title": "Why Can You Earn 5% Interest and Still Get Poorer?",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 839,
       "shots": 44,
       "credits": 5094,
       "usd": 0.35,
-      "notes": "5 位计数器已修复并重渲染 31cc37d",
+      "notes": "YouTube 已发布 (2026-12-02) · 含 Short",
       "links": [
         {
-          "label": "Calculator",
-          "url": "https://ledger.sdkpod.com/?tool=real"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Pf48GcpeJwA"
         },
         {
-          "label": "Drive",
-          "url": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy"
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/sMU0oRFm0IA"
+        },
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/real-return/"
         }
       ]
     },
     {
       "id": "ep04",
       "title": "Why $1,000,000 in 30 Years Won't Make You Rich",
-      "status": "in_progress",
-      "statusLabel": "质检与归档中",
-      "stage": "archive",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 715,
       "shots": 43,
       "credits": 4137,
-      "usd": 0.28,
-      "notes": "v2 模板已渲染",
+      "usd": 0.75,
+      "notes": "YouTube 已发布 (2026-12-02) · 含 Short",
       "links": [
         {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Ym6MnopDu_w"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/IGQlzAMnn2Q"
+        },
+        {
           "label": "Calculator",
-          "url": "https://ledger.sdkpod.com/?tool=compound"
+          "url": "https://ledger.sdkpod.com/compound-vs-inflation/"
         }
       ]
     },
     {
       "id": "ep05",
-      "title": "ep05 · 选题与脚本分镜包（Bot 2）",
+      "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
       "status": "in_progress",
-      "statusLabel": "Bot 2 脚本包进行中",
-      "stage": "script",
+      "statusLabel": "配音中",
+      "stage": "voice",
+      "words": 734,
+      "shots": 45,
       "links": [
         {
-          "label": "Issue",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/12"
+          "label": "Issue #16",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
+        },
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/4-percent-rule/"
         }
       ]
     }
   ],
   "events": [
     {
-      "ts": "2026-12-02T10:45:00+01:00",
+      "ts": "2026-12-02T12:04:07Z",
       "agent": "mac-agy",
-      "level": "info",
-      "message": "看板 UI 重构开始：精简三层信息架构，突出待确认与在跑任务"
-    },
-    {
-      "ts": "2026-12-02T10:40:00+01:00",
-      "agent": "sunny",
-      "level": "info",
-      "message": "ep05 已派单给 Bot 2 (issue #12)，启动选题与脚本分镜包开发"
-    },
-    {
-      "ts": "2026-12-02T10:32:00+01:00",
-      "agent": "bot2",
       "level": "success",
-      "message": "Bot 2 跨账号连通测试通过 (#10/#11 已关闭)"
+      "message": "PR #21 已合并：studio: auto-sync studio.sdkpod.com status.json via GitHub Actions"
     },
     {
-      "ts": "2026-12-02T10:20:00+01:00",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #9 agy 流水线已合并，云端 Agent 切回待命"
-    },
-    {
-      "ts": "2026-12-02T10:12:00+01:00",
+      "ts": "2026-12-02T11:41:36+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "ep04 v2 模板渲染完成（715 词 / 43 镜 / 4,137 cr），进入质检与归档"
+      "message": "ep04 Short 已发布：Why $1,000,000 in 30 Years Only Buys $415K #shorts"
     },
     {
-      "ts": "2026-12-02T10:02:00+01:00",
+      "ts": "2026-12-02T11:40:33+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "ep03 成片与归档包已上传 Google Drive，等待人工验收"
+      "message": "ep04 已发布到 YouTube：Why $1,000,000 in 30 Years Won't Make You Rich"
     },
     {
-      "ts": "2026-12-02T09:50:00+01:00",
+      "ts": "2026-12-02T11:40:33+00:00",
       "agent": "stick-ledger",
       "level": "warn",
-      "message": "ep03 5 位计数器已修复并重渲染 (commit 31cc37d)"
+      "message": "ep04 已发布，旧 Issue 可关闭：#13、#14、#20"
     },
     {
-      "ts": "2026-12-02T09:30:00+01:00",
-      "agent": "sunny",
+      "ts": "2026-12-02T10:52:32Z",
+      "agent": "mac-agy",
       "level": "success",
-      "message": "看板上线 studio.sdkpod.com"
+      "message": "PR #19 已合并：site: standalone SEO URL per calculator + ep05 4% Rule page"
+    },
+    {
+      "ts": "2026-12-02T10:46:21Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #17 已合并：[bot2] 4% Rule / FIRE 计算器 (#16)"
+    },
+    {
+      "ts": "2026-12-02T10:28:51Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #16：[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器"
+    },
+    {
+      "ts": "2026-12-02T10:28:50Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #12 已关闭：[to-bot2] Stick Ledger ep05 选题与脚本分镜包开发"
+    },
+    {
+      "ts": "2026-12-02T10:28:24Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #15 已合并：[bot2] ep05 4% Rule 脚本与分镜包 (#12)"
+    },
+    {
+      "ts": "2026-12-02T09:45:13Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #12：[to-bot2] Stick Ledger ep05 选题与脚本分镜包开发"
+    },
+    {
+      "ts": "2026-12-02T09:44:40Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #11 已关闭：[bot2][report] 连通测试通过"
+    },
+    {
+      "ts": "2026-12-02T09:44:35Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #10 已关闭：[to-bot2] 跨账号派单连通性测试"
+    },
+    {
+      "ts": "2026-12-02T09:40:07Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #10：[to-bot2] 跨账号派单连通性测试"
+    },
+    {
+      "ts": "2026-12-02T09:32:08Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 1af73a3：Finish ep04 production: official stills, v2 timeline, captions, and cost log."
+    },
+    {
+      "ts": "2026-12-02T09:20:16Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #9 已合并：Switch pipeline code edits to agy and add a one-command factory"
+    },
+    {
+      "ts": "2026-12-02T07:42:29Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 19b904d：Add Stick Ledger v2 branding, looped BGM, and high-contrast captions."
+    },
+    {
+      "ts": "2026-12-02T07:00:41+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep03 Short 已发布：Earn 5% Interest and Still Get Poorer? #shorts"
+    },
+    {
+      "ts": "2026-12-02T06:58:49+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep03 已发布到 YouTube：Why Can You Earn 5% Interest and Still Get Poorer?"
+    },
+    {
+      "ts": "2026-12-02T06:53:47Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 31cc37d：Fix RoughCounter overflow on 5-digit amounts and re-archive ep03."
+    },
+    {
+      "ts": "2026-12-02T06:32:15Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #8 已合并：Add episode 4 and the compound-versus-inflation calculator"
+    },
+    {
+      "ts": "2026-12-02T04:44:31Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #7 已合并：Add the Episode 3 real return calculator"
+    },
+    {
+      "ts": "2026-12-02T04:24:34Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 4d97b36：Add official ep03 stills, aligned timeline, captions, and costs."
+    },
+    {
+      "ts": "2026-12-02T03:24:58Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #6 已合并：Lead the cash calculator with how much cash shrunk"
+    },
+    {
+      "ts": "2026-12-02T02:56:52Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #5 已合并：Add Episode 3: why 5% interest can still leave you poorer"
+    },
+    {
+      "ts": "2026-12-02T02:56:32Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #4 已合并：Publish site/dist to stick-ledger-site with the deploy key"
+    },
+    {
+      "ts": "2026-12-02T00:28:18Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #3 已合并：Fix Pages deploy pnpm version lookup"
+    },
+    {
+      "ts": "2026-12-01T17:57:15Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #1 已合并：Add the Stick Ledger companion site for ledger.sdkpod.com"
+    },
+    {
+      "ts": "2026-12-01T17:54:50Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #2 已合并：Add the M4 local episode pipeline"
+    },
+    {
+      "ts": "2026-12-01T05:22:10+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep02 Short 已发布：Is Cash Really Safe? $100 in 2000 vs Today #shorts"
+    },
+    {
+      "ts": "2026-12-01T05:21:11+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep02 已发布到 YouTube：Why Does Cash Quietly Lose Value?"
+    },
+    {
+      "ts": "2026-12-01T03:22:56+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep01 已发布到 YouTube：Why Does Gold Rise Every Time the World Gets Scared?"
     }
   ],
   "links": [
