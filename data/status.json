@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "factory": {
+    "name": "SDK PODS · AI FACTORY",
+    "updatedAt": "2026-12-02T17:14:00+08:00",
+    "status": "ONLINE"
+  },
+  "stations": [
+    {
+      "id": "script",
+      "label": "选题脚本",
+      "labelEn": "SCRIPT"
+    },
+    {
+      "id": "voice",
+      "label": "配音 ElevenLabs",
+      "labelEn": "VOICE"
+    },
+    {
+      "id": "subtitles",
+      "label": "字幕对齐",
+      "labelEn": "ALIGN"
+    },
+    {
+      "id": "art",
+      "label": "火柴人插画",
+      "labelEn": "ARTWORK"
+    },
+    {
+      "id": "render",
+      "label": "Remotion v2 渲染",
+      "labelEn": "RENDER"
+    },
+    {
+      "id": "archive",
+      "label": "三端归档",
+      "labelEn": "ARCHIVE"
+    },
+    {
+      "id": "review",
+      "label": "人工验收发布",
+      "labelEn": "QA / READY"
+    },
+    {
+      "id": "published",
+      "label": "已发布",
+      "labelEn": "LIVE"
+    }
+  ],
+  "agents": [
+    {
+      "id": "sunny",
+      "name": "Sunny",
+      "role": "主控调度 / X 双号运营 / 看板同步",
+      "status": "RUNNING",
+      "task": "搭建 studio.sdkpod.com 实时看板",
+      "stage": "调度",
+      "progress": 60,
+      "updatedAt": "2026-12-02T17:12:00+08:00"
+    },
+    {
+      "id": "stick-ledger",
+      "name": "Stick Ledger",
+      "role": "YouTube 视频工厂主线",
+      "status": "WAITING",
+      "task": "ep03 等待人工验收发布，ep04 质检归档",
+      "stage": "人工验收",
+      "progress": 85,
+      "updatedAt": "2026-12-02T16:40:00+08:00"
+    },
+    {
+      "id": "game-dev",
+      "name": "游戏开发",
+      "role": "sdkpod.com & 摸鱼司小游戏",
+      "status": "IDLE",
+      "task": "待命",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T14:00:00+08:00",
+      "link": "https://sdkpod.com"
+    },
+    {
+      "id": "mac-agy",
+      "name": "Mac · agy",
+      "role": "本地代码与流水线自动化",
+      "status": "RUNNING",
+      "task": "开发 studio 看板 (sdkpod-studio)",
+      "stage": "编码",
+      "progress": 50,
+      "updatedAt": "2026-12-02T17:14:00+08:00"
+    },
+    {
+      "id": "cloud-agents",
+      "name": "Cloud Agents",
+      "role": "GitHub PR 云端开发",
+      "status": "RUNNING",
+      "task": "pipeline/ 切换 agy + 一键出片入口",
+      "stage": "PR 开发",
+      "progress": 40,
+      "updatedAt": "2026-12-02T17:05:00+08:00"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep01-v2",
+      "title": "Why Gold Rises When the World Gets Scared",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "credits": 2857,
+      "usd": 0.19,
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Q32RS_cElmM"
+        }
+      ]
+    },
+    {
+      "id": "ep02",
+      "title": "Why Does Cash Quietly Lose Value?",
+      "status": "published",
+      "statusLabel": "已发布 (YouTube + Calculator)",
+      "stage": "published",
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/"
+        }
+      ]
+    },
+    {
+      "id": "ep03",
+      "title": "Why Can You Earn 5% Interest and Still Get Poorer?",
+      "status": "review",
+      "statusLabel": "待人工验收发布",
+      "stage": "review",
+      "words": 839,
+      "shots": 44,
+      "credits": 5094,
+      "usd": 0.35,
+      "notes": "5 位计数器已修复并重渲染 31cc37d",
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/?tool=real"
+        },
+        {
+          "label": "Drive",
+          "url": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy"
+        }
+      ]
+    },
+    {
+      "id": "ep04",
+      "title": "Why $1,000,000 in 30 Years Won't Make You Rich",
+      "status": "in_progress",
+      "statusLabel": "质检与归档中",
+      "stage": "archive",
+      "words": 715,
+      "shots": 43,
+      "credits": 4137,
+      "usd": 0.28,
+      "notes": "v2 模板已渲染",
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/?tool=compound"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-12-02T17:12:00+08:00",
+      "agent": "mac-agy",
+      "level": "info",
+      "message": "启动 studio.sdkpod.com 实时看板开发，构建零构建静态遥测架构"
+    },
+    {
+      "ts": "2026-12-02T16:58:00+08:00",
+      "agent": "cloud-agents",
+      "level": "info",
+      "message": "云端 PR 启动：pipeline/ 切换 agy 引擎并接入一键出片入口"
+    },
+    {
+      "ts": "2026-12-02T16:35:00+08:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep04 Remotion v2 模板渲染完成（715 词 / 43 镜 / 4,137 credits），转入三端归档"
+    },
+    {
+      "ts": "2026-12-02T15:50:00+08:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep03 成片与归档包已同步至 Google Drive，进入人工验收发布队列"
+    },
+    {
+      "ts": "2026-12-02T15:18:00+08:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep03 5 位计数器已修复并完成重渲染（commit 31cc37d）"
+    },
+    {
+      "ts": "2026-12-02T14:25:00+08:00",
+      "agent": "sunny",
+      "level": "info",
+      "message": "完成主控调度同步：锁定 ep03 验收节点，下发 studio.sdkpod.com 看板搭建任务"
+    }
+  ],
+  "links": [
+    {
+      "label": "ledger.sdkpod.com",
+      "url": "https://ledger.sdkpod.com/",
+      "desc": "Stick Ledger 交互式金融计算器与配套工具"
+    },
+    {
+      "label": "txwmemoria/stick-ledger",
+      "url": "https://github.com/txwmemoria/stick-ledger",
+      "desc": "视频工厂主仓库、脚本与 Remotion 渲染管线"
+    },
+    {
+      "label": "Google Drive",
+      "url": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy",
+      "desc": "分集成片三端归档与人工验收交付目录"
+    },
+    {
+      "label": "Notion",
+      "url": "https://www.notion.so",
+      "desc": "选题库、脚本文档与内容排期总控台"
+    },
+    {
+      "label": "YouTube · ep01-v2",
+      "url": "https://www.youtube.com/watch?v=Q32RS_cElmM",
+      "desc": "Why Gold Rises When the World Gets Scared"
+    }
+  ]
+}
