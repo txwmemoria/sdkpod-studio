@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-02T12:17:33.930Z",
+    "updatedAt": "2026-12-02T12:22:01.804Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-02T12:17:11Z"
+      "updatedAt": "2026-12-02T12:21:38Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "配音",
       "progress": 25,
-      "updatedAt": "2026-12-02T12:17:11Z",
+      "updatedAt": "2026-12-02T12:21:38Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -351,6 +351,12 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep03 已发布到 YouTube：Why Can You Earn 5% Interest and Still Get Poorer?"
+    },
+    {
+      "ts": "2026-12-02T06:58:49+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep03 已发布，旧 Issue 可关闭：#22"
     },
     {
       "ts": "2026-12-02T06:53:47Z",
