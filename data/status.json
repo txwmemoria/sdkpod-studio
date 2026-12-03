@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T06:18:37.611Z",
+    "updatedAt": "2026-12-03T06:25:03.943Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T06:18:11Z"
+      "updatedAt": "2026-12-03T06:23:35Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T06:18:11Z",
+      "updatedAt": "2026-12-03T06:23:35Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -265,6 +265,24 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T06:23:35Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #46 已关闭：[bot2][report] #45 一笔糊涂画 Ep02 选题策划案已交付（推荐：帝江）"
+    },
+    {
+      "ts": "2026-12-03T06:23:33Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #45 已关闭：[to-bot2] 策划「一笔糊涂画」Ep02 选题方案（3-5 个候选 + 推荐首选）"
+    },
+    {
+      "ts": "2026-12-03T06:18:11Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #45：[to-bot2] 策划「一笔糊涂画」Ep02 选题方案（3-5 个候选 + 推荐首选）"
+    },
     {
       "ts": "2026-12-03T06:07:58Z",
       "agent": "bot2",
@@ -486,24 +504,6 @@
       "agent": "bot2",
       "level": "success",
       "message": "PR #15 已合并：[bot2] ep05 4% Rule 脚本与分镜包 (#12)"
-    },
-    {
-      "ts": "2026-12-02T10:08:26Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #13：[to-bot2] Stick Ledger ep04 重渲修复版并上传 YouTube Unlisted 预览"
-    },
-    {
-      "ts": "2026-12-02T09:45:13Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #12：[to-bot2] Stick Ledger ep05 选题与脚本分镜包开发"
-    },
-    {
-      "ts": "2026-12-02T09:44:40Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #11 已关闭：[bot2][report] 连通测试通过"
     }
   ],
   "links": [
