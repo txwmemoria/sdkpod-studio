@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T01:20:38.547Z",
+    "updatedAt": "2026-12-03T01:24:17.835Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T01:19:49Z"
+      "updatedAt": "2026-12-03T01:24:15Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）",
+      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》样片规划补充：配音/BGM/音效与成本评估（暂缓正式制作）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-03T01:19:49Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/30"
+      "updatedAt": "2026-12-03T01:24:15Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/32"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T01:19:49Z",
+      "updatedAt": "2026-12-03T01:24:15Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -124,16 +124,6 @@
       "priority": "high",
       "createdAt": "2026-12-03T01:19:45Z",
       "detail": "> 对应原始任务：#30（基于 #29 研究笔记，细化《海外经》「异国旅行指南」方向，仅大纲）"
-    },
-    {
-      "id": "issue-29",
-      "title": "[bot2][report] #28《山海经》研究笔记与 stick-figure 短动画选题方向",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/29",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T01:14:32Z",
-      "detail": "> 对应原始任务：#28（《山海经》研究与 stick-figure 短动画选题方向，仅研究笔记）"
     }
   ],
   "episodes": [
@@ -255,6 +245,24 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T01:23:42Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #29 已关闭：[bot2][report] #28《山海经》研究笔记与 stick-figure 短动画选题方向"
+    },
+    {
+      "ts": "2026-12-03T01:23:42Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #32：[to-bot2] 《山海经·海外经》第 2 集《刑天》样片规划补充：配音/BGM/音效与成本评估（暂缓正式制作）"
+    },
+    {
+      "ts": "2026-12-03T01:23:36Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #28 已关闭：[to-bot2] 《山海经》研究：篇章结构、视觉风格与短动画选题方向（仅研究笔记）"
+    },
     {
       "ts": "2026-12-03T01:18:09Z",
       "agent": "sunny",
@@ -476,24 +484,6 @@
       "agent": "cloud-agents",
       "level": "success",
       "message": "PR #5 已合并：Add Episode 3: why 5% interest can still leave you poorer"
-    },
-    {
-      "ts": "2026-12-02T02:56:32Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #4 已合并：Publish site/dist to stick-ledger-site with the deploy key"
-    },
-    {
-      "ts": "2026-12-02T00:28:18Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #3 已合并：Fix Pages deploy pnpm version lookup"
-    },
-    {
-      "ts": "2026-12-01T17:57:15Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #1 已合并：Add the Stick Ledger companion site for ledger.sdkpod.com"
     }
   ],
   "links": [
