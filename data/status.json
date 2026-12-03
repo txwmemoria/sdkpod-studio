@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T03:43:03.011Z",
+    "updatedAt": "2026-12-03T03:54:12.473Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T03:42:37Z"
+      "updatedAt": "2026-12-03T03:53:42Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估",
+      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-03T03:42:37Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/36"
+      "updatedAt": "2026-12-03T02:03:19Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/32"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T03:42:37Z",
+      "updatedAt": "2026-12-03T03:53:42Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "issue-37",
-      "title": "[bot2][report] #36 怪诞冷知识新系列风格样图与成本对比",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/37",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T03:42:31Z",
-      "detail": "[bot2][report] #36 怪诞冷知识新系列风格样图与成本对比"
-    },
     {
       "id": "issue-35",
       "title": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）",
@@ -275,6 +265,18 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T03:53:42Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #36 已关闭：[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估"
+    },
+    {
+      "ts": "2026-12-03T03:53:42Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #37 已关闭：[bot2][report] #36 怪诞冷知识新系列风格样图与成本对比"
+    },
     {
       "ts": "2026-12-03T03:02:13Z",
       "agent": "sunny",
@@ -502,18 +504,6 @@
       "agent": "cloud-agents",
       "level": "success",
       "message": "PR #8 已合并：Add episode 4 and the compound-versus-inflation calculator"
-    },
-    {
-      "ts": "2026-12-02T04:44:31Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #7 已合并：Add the Episode 3 real return calculator"
-    },
-    {
-      "ts": "2026-12-02T04:24:34Z",
-      "agent": "stick-ledger",
-      "level": "info",
-      "message": "main 提交 4d97b36：Add official ep03 stills, aligned timeline, captions, and costs."
     }
   ],
   "links": [
