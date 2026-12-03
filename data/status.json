@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T01:27:52.265Z",
+    "updatedAt": "2026-12-03T01:31:33.858Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,17 +56,17 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T01:27:21Z"
+      "updatedAt": "2026-12-03T01:31:08Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》样片规划补充：配音/BGM/音效与成本评估（暂缓正式制作）",
+      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-03T01:27:21Z",
+      "updatedAt": "2026-12-03T01:31:08Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/32"
     },
     {
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T01:27:21Z",
+      "updatedAt": "2026-12-03T01:31:08Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "issue-33",
-      "title": "[bot2][report] #32 《海外经》刑天 60 秒样片规划补充：配音 / BGM / 音效与成本评估（未开始制作）",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/33",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T01:27:10Z",
-      "detail": "> 对应：#32（基于 #31 第 2 集大纲）"
-    },
     {
       "id": "issue-31",
       "title": "[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）",
@@ -256,6 +246,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-03T01:30:42Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #33 已关闭：[bot2][report] #32 《海外经》刑天 60 秒样片规划补充：配音 / BGM / 音效与成本评估（未开始制作）"
+    },
+    {
       "ts": "2026-12-03T01:23:42Z",
       "agent": "bot2",
       "level": "info",
@@ -265,7 +261,7 @@
       "ts": "2026-12-03T01:23:42Z",
       "agent": "sunny",
       "level": "info",
-      "message": "派单 #32：[to-bot2] 《山海经·海外经》第 2 集《刑天》样片规划补充：配音/BGM/音效与成本评估（暂缓正式制作）"
+      "message": "派单 #32：[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）"
     },
     {
       "ts": "2026-12-03T01:23:36Z",
@@ -488,12 +484,6 @@
       "agent": "cloud-agents",
       "level": "success",
       "message": "PR #6 已合并：Lead the cash calculator with how much cash shrunk"
-    },
-    {
-      "ts": "2026-12-02T02:56:52Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #5 已合并：Add Episode 3: why 5% interest can still leave you poorer"
     }
   ],
   "links": [
