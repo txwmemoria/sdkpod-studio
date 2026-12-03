@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T02:03:45.704Z",
+    "updatedAt": "2026-12-03T03:02:39.650Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T02:03:21Z"
+      "updatedAt": "2026-12-03T03:02:13Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）",
+      "task": "[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-03T02:03:19Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/32"
+      "updatedAt": "2026-12-03T03:02:13Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/36"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T02:03:21Z",
+      "updatedAt": "2026-12-03T03:02:13Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -265,6 +265,12 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T03:02:13Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #36：[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估"
+    },
     {
       "ts": "2026-12-03T01:30:42Z",
       "agent": "bot2",
@@ -498,12 +504,6 @@
       "agent": "stick-ledger",
       "level": "info",
       "message": "main 提交 4d97b36：Add official ep03 stills, aligned timeline, captions, and costs."
-    },
-    {
-      "ts": "2026-12-02T03:24:58Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #6 已合并：Lead the cash calculator with how much cash shrunk"
     }
   ],
   "links": [
