@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T09:49:53.568Z",
+    "updatedAt": "2026-12-03T11:11:16.287Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T09:49:20Z"
+      "updatedAt": "2026-12-03T11:10:51Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）",
+      "task": "[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-03T02:03:19Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/32"
+      "updatedAt": "2026-12-03T01:19:49Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/30"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T09:49:20Z",
+      "updatedAt": "2026-12-03T11:10:51Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,36 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-50",
-      "title": "PR #50: [bot2] 一笔糊涂画 Ep03《古罗马尿税》成片代码与出片脚本",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/50",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T09:22:54Z",
-      "detail": "一笔糊涂画 Ep03《古罗马尿税》（古罗马皇帝：尿也要交税）的成片代码、脚本与出片脚本。不合并，等老板审片。 没有发布到任何平台。"
-    },
-    {
-      "id": "issue-35",
-      "title": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/35",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T02:03:21Z",
-      "detail": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审）"
-    },
-    {
-      "id": "pr-34",
-      "title": "PR #34: [bot2] 山海经·海外经 ep2《刑天》60s 样片（#32）",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/34",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T02:00:37Z",
-      "detail": "Refs #32 — 《山海经·海外经异国旅行指南（暂定）》ep2《刑天：没有头也要继续跳舞》60 秒样片。"
-    },
     {
       "id": "issue-31",
       "title": "[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）",
@@ -275,6 +245,30 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T11:10:50Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #51 已关闭：[bot2][report] 一笔糊涂画 Ep03《古罗马尿税》成片交付，等待审片"
+    },
+    {
+      "ts": "2026-12-03T11:10:50Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #50 已合并：[bot2] 一笔糊涂画 Ep03《古罗马尿税》成片代码与出片脚本"
+    },
+    {
+      "ts": "2026-12-03T11:10:48Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #35 已关闭：[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）"
+    },
+    {
+      "ts": "2026-12-03T11:10:47Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #32 已关闭：[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）"
+    },
     {
       "ts": "2026-12-03T06:49:12Z",
       "agent": "bot2",
@@ -490,30 +484,6 @@
       "agent": "stick-ledger",
       "level": "info",
       "message": "main 提交 c1139c1：chore(studio): change status sync cron to hourly to save Actions minutes"
-    },
-    {
-      "ts": "2026-12-02T12:04:07Z",
-      "agent": "mac-agy",
-      "level": "success",
-      "message": "PR #21 已合并：studio: auto-sync studio.sdkpod.com status.json via GitHub Actions"
-    },
-    {
-      "ts": "2026-12-02T11:41:36+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep04 Short 已发布：Why $1,000,000 in 30 Years Only Buys $415K #shorts"
-    },
-    {
-      "ts": "2026-12-02T11:40:33+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep04 已发布到 YouTube：Why $1,000,000 in 30 Years Won't Make You Rich"
-    },
-    {
-      "ts": "2026-12-02T10:52:32Z",
-      "agent": "mac-agy",
-      "level": "success",
-      "message": "PR #19 已合并：site: standalone SEO URL per calculator + ep05 4% Rule page"
     }
   ],
   "links": [
