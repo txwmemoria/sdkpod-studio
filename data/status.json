@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T06:25:03.943Z",
+    "updatedAt": "2026-12-03T06:40:49.368Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T06:23:35Z"
+      "updatedAt": "2026-12-03T06:40:24Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T06:23:35Z",
+      "updatedAt": "2026-12-03T06:40:24Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-48",
+      "title": "PR #48: [bot2] 一笔糊涂画 Ep02《山海经·帝江》成片代码与出片脚本 (refs #47)",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/48",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-03T06:40:24Z",
+      "detail": "Closes nothing (the boss reviews first) — refs #47 (原 issue: https://github.com/txwmemoria/stick-ledger/issues/47 ；策划见 #45 / #46)。"
+    },
     {
       "id": "issue-35",
       "title": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）",
