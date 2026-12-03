@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T06:07:06.990Z",
+    "updatedAt": "2026-12-03T06:08:22.125Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T06:01:38Z"
+      "updatedAt": "2026-12-03T06:07:58Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T06:01:38Z",
+      "updatedAt": "2026-12-03T06:07:58Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-40",
-      "title": "PR #40: [bot2] 沙雕手绘·山海经 Ep01《九尾狐》试水样片",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/40",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T04:28:14Z",
-      "detail": "Refs #38, #41, #43。报告：#39（v1）、#42（v2）、v3 最终出片报告见 #43 评论。"
-    },
     {
       "id": "issue-35",
       "title": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）",
@@ -275,6 +265,66 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-03T06:07:58Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #44 已关闭：[bot2][report] 山海经 Ep01《九尾狐》最终出片 v3：定稿 Logo 片头片尾 + 1080p 单文件（#43）"
+    },
+    {
+      "ts": "2026-12-03T06:07:57Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #43 已关闭：[to-bot2] Ep01《山海经·九尾狐》最终出片（v3）：补定稿 Logo + 片头片尾动画 + 单文件 1080p"
+    },
+    {
+      "ts": "2026-12-03T06:07:56Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #42 已关闭：[bot2][report] 山海经 Ep01《九尾狐》返工最终版：去抖动 + 全 ElevenLabs 音频 +「一笔糊涂画」片尾（#41）"
+    },
+    {
+      "ts": "2026-12-03T06:07:55Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #39 已关闭：[bot2][report] #38 山海经·九尾狐 Ep01 试水样片"
+    },
+    {
+      "ts": "2026-12-03T06:07:55Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #41 已关闭：[to-bot2] 返工最终成片：修复 Ep01《山海经·九尾狐》画面抖动 + 全 ElevenLabs 音频 + 片头片尾动画（「一笔糊涂画」）"
+    },
+    {
+      "ts": "2026-12-03T06:07:54Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #38 已关闭：[to-bot2] 沙雕手绘新系列试水样片 Ep01：《山海经·九尾狐》（45–55s 小红书竖屏）"
+    },
+    {
+      "ts": "2026-12-03T06:07:49Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #40 已合并：[bot2] 沙雕手绘·山海经 Ep01《九尾狐》试水样片"
+    },
+    {
+      "ts": "2026-12-03T05:44:34Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #43：[to-bot2] Ep01《山海经·九尾狐》最终出片（v3）：补定稿 Logo + 片头片尾动画 + 单文件 1080p"
+    },
+    {
+      "ts": "2026-12-03T05:17:13Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #41：[to-bot2] 返工最终成片：修复 Ep01《山海经·九尾狐》画面抖动 + 全 ElevenLabs 音频 + 片头片尾动画（「一笔糊涂画」）"
+    },
+    {
+      "ts": "2026-12-03T03:54:52Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #38：[to-bot2] 沙雕手绘新系列试水样片 Ep01：《山海经·九尾狐》（45–55s 小红书竖屏）"
+    },
     {
       "ts": "2026-12-03T03:53:42Z",
       "agent": "bot2",
@@ -454,66 +504,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #11 已关闭：[bot2][report] 连通测试通过"
-    },
-    {
-      "ts": "2026-12-02T09:44:35Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #10 已关闭：[to-bot2] 跨账号派单连通性测试"
-    },
-    {
-      "ts": "2026-12-02T09:40:07Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #10：[to-bot2] 跨账号派单连通性测试"
-    },
-    {
-      "ts": "2026-12-02T09:32:08Z",
-      "agent": "stick-ledger",
-      "level": "info",
-      "message": "main 提交 1af73a3：Finish ep04 production: official stills, v2 timeline, captions, and cost log."
-    },
-    {
-      "ts": "2026-12-02T09:20:16Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #9 已合并：Switch pipeline code edits to agy and add a one-command factory"
-    },
-    {
-      "ts": "2026-12-02T07:42:29Z",
-      "agent": "stick-ledger",
-      "level": "info",
-      "message": "main 提交 19b904d：Add Stick Ledger v2 branding, looped BGM, and high-contrast captions."
-    },
-    {
-      "ts": "2026-12-02T07:00:41+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep03 Short 已发布：Earn 5% Interest and Still Get Poorer? #shorts"
-    },
-    {
-      "ts": "2026-12-02T06:58:49+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep03 已发布到 YouTube：Why Can You Earn 5% Interest and Still Get Poorer?"
-    },
-    {
-      "ts": "2026-12-02T06:58:49+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep03 已发布，旧 Issue 可关闭：#22"
-    },
-    {
-      "ts": "2026-12-02T06:53:47Z",
-      "agent": "stick-ledger",
-      "level": "info",
-      "message": "main 提交 31cc37d：Fix RoughCounter overflow on 5-digit amounts and re-archive ep03."
-    },
-    {
-      "ts": "2026-12-02T06:32:15Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #8 已合并：Add episode 4 and the compound-versus-inflation calculator"
     }
   ],
   "links": [
