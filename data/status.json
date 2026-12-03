@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-03T06:49:38.238Z",
+    "updatedAt": "2026-12-03T09:23:21.664Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-03T06:49:12Z"
+      "updatedAt": "2026-12-03T09:22:54Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-03T06:49:12Z",
+      "updatedAt": "2026-12-03T09:22:54Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-50",
+      "title": "PR #50: [bot2] 一笔糊涂画 Ep03《古罗马尿税》成片代码与出片脚本",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/50",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-03T09:22:54Z",
+      "detail": "一笔糊涂画 Ep03《古罗马尿税》（古罗马皇帝：尿也要交税）的成片代码、脚本与出片脚本。不合并，等老板审片。 没有发布到任何平台。"
+    },
     {
       "id": "issue-35",
       "title": "[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）",
