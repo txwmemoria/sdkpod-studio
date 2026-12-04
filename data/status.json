@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-04T09:13:01.028Z",
+    "updatedAt": "2026-12-04T09:13:24.165Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-04T09:12:46Z"
+      "updatedAt": "2026-12-04T09:13:07Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-04T09:12:46Z",
+      "updatedAt": "2026-12-04T09:13:07Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-58",
+      "title": "[bot2][report] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片待审（不要发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/58",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-04T09:13:07Z",
+      "detail": "Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片已完成，等待老板审片确认。不要发布。 没有发布到任何平台，没有上传 YouTube（含不公开），没有在小红书保存草稿，PR #55 未合并、也未改动，已发布的笔记一条都没动。 老板 2026-12-04 说「做ep06」；本…"
+    },
     {
       "id": "pr-57",
       "title": "PR #57: [bot2] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本",
