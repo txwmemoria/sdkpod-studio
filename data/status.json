@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-04T09:42:55.072Z",
+    "updatedAt": "2026-12-04T09:45:47.500Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-04T09:42:37Z"
+      "updatedAt": "2026-12-04T09:45:30Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-04T09:42:37Z",
+      "updatedAt": "2026-12-04T09:45:30Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-57",
-      "title": "PR #57: [bot2] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/57",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-04T09:12:38Z",
-      "detail": "一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本。等待 Peter 审片，请勿合并。 与 Stick Ledger 财经系列完全分开。"
-    },
     {
       "id": "issue-31",
       "title": "[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）",
@@ -255,6 +245,12 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-04T09:45:30Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #57 已合并：[bot2] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本"
+    },
     {
       "ts": "2026-12-04T09:42:37Z",
       "agent": "bot2",
@@ -488,12 +484,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #20 已关闭：[bot2][report] ep04 重渲成片与 Unlisted 预览（#13）"
-    },
-    {
-      "ts": "2026-12-02T12:43:41Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #24 已关闭：[bot2][report] 小红书火柴人财经图文首批交付（ep03 / ep04）"
     }
   ],
   "links": [
