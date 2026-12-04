@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-04T01:56:44.539Z",
+    "updatedAt": "2026-12-04T04:15:37.801Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-04T01:56:28Z"
+      "updatedAt": "2026-12-04T04:15:22Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 4 集；ep05 制作中",
-      "stage": "归档",
-      "progress": 75,
-      "updatedAt": "2026-12-04T01:56:28Z",
+      "task": "已发布 4 集；ep05 待验收",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-04T04:15:22Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-55",
+      "title": "PR #55: [bot2] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片代码与出片脚本",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/55",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-04T04:15:22Z",
+      "detail": "一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片代码与出片脚本。等待 Peter 审片，请勿合并。 与 Stick Ledger 财经系列完全分开。"
+    },
     {
       "id": "issue-31",
       "title": "[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）",
@@ -225,9 +235,9 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "in_progress",
-      "statusLabel": "归档中",
-      "stage": "archive",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 734,
       "shots": 45,
       "credits": 4414,
@@ -236,6 +246,10 @@
         {
           "label": "Issue #16",
           "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
+        },
+        {
+          "label": "PR #55",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/55"
         },
         {
           "label": "Calculator",
