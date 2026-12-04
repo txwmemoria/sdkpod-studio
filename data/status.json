@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-04T09:18:20.347Z",
+    "updatedAt": "2026-12-04T09:19:13.251Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-04T09:18:04Z"
+      "updatedAt": "2026-12-04T09:18:42Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 4 集；ep05 待验收",
-      "stage": "人工验收",
-      "progress": 88,
-      "updatedAt": "2026-12-04T09:18:04Z",
+      "task": "已发布 4 集；ep05 制作中",
+      "stage": "归档",
+      "progress": 75,
+      "updatedAt": "2026-12-04T09:18:42Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -134,16 +134,6 @@
       "priority": "high",
       "createdAt": "2026-12-04T09:12:38Z",
       "detail": "一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本。等待 Peter 审片，请勿合并。 与 Stick Ledger 财经系列完全分开。"
-    },
-    {
-      "id": "issue-56",
-      "title": "[bot2][report] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片待审",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/56",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-04T04:16:19Z",
-      "detail": "Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片已完成，等待老板审片确认。不要发布。 没有发布到任何平台，没有上传 YouTube（含不公开），没有在小红书保存草稿，PR #55 未合并，已发布的笔记一条都没动。 老板 2026-12-04 说「下一个EP，开始做」；本…"
     },
     {
       "id": "issue-31",
@@ -255,17 +245,17 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "in_progress",
+      "statusLabel": "归档中",
+      "stage": "archive",
       "words": 734,
       "shots": 45,
       "credits": 4414,
       "usd": 0.3,
       "links": [
         {
-          "label": "Issue #56",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/56"
+          "label": "Issue #16",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
         },
         {
           "label": "Calculator",
@@ -275,6 +265,18 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-04T09:18:42Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #56 已关闭：[bot2][report] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片待审"
+    },
+    {
+      "ts": "2026-12-04T09:18:41Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #54 已关闭：[bot2][report] 一笔糊涂画 Ep04《山海经神兽，吃了居然能跑快》成片待审"
+    },
     {
       "ts": "2026-12-04T09:18:03Z",
       "agent": "bot2",
@@ -502,18 +504,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #14 已关闭：[bot2][report] ep04 重渲受阻：盒子无法拉取仓库二进制素材，YouTube 上传需人工"
-    },
-    {
-      "ts": "2026-12-02T12:43:39Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #13 已关闭：[to-bot2] Stick Ledger ep04 重渲修复版并上传 YouTube Unlisted 预览"
-    },
-    {
-      "ts": "2026-12-02T12:32:20Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #23 已合并：[bot2] 小红书火柴人财经图文卡片：渲染脚本 + ep03/ep04 文案 (#22)"
     }
   ],
   "links": [
