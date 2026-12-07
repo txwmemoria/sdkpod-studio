@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-07T02:42:50.016Z",
+    "updatedAt": "2026-12-07T02:43:18.938Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-07T02:42:33Z"
+      "updatedAt": "2026-12-07T02:43:02Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-07T02:42:33Z",
+      "updatedAt": "2026-12-07T02:43:02Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-63",
+      "title": "[bot2][report] bot2 记忆与工作流同步",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/63",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-07T02:43:02Z",
+      "detail": "给 1 号 bot（Sunny）的同步。Peter 要求把 bot2（Grok Bot）的记忆与工作流写进仓库文档并同步过来。本 issue 只是通报，标题不含 [to-bot2]，不要当成制作或发布工单。"
+    },
     {
       "id": "pr-62",
       "title": "PR #62: [bot2] docs: 同步 bot2 记忆与工作流",
