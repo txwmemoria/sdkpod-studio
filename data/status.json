@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-07T02:49:30.066Z",
+    "updatedAt": "2026-12-07T02:52:40.887Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-07T02:49:15Z"
+      "updatedAt": "2026-12-07T02:52:23Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "归档",
       "progress": 75,
-      "updatedAt": "2026-12-07T02:49:15Z",
+      "updatedAt": "2026-12-07T02:52:23Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -144,16 +144,6 @@
       "priority": "high",
       "createdAt": "2026-12-05T03:30:13Z",
       "detail": "摘要"
-    },
-    {
-      "id": "pr-59",
-      "title": "PR #59: [bot2] 一笔糊涂画 Ep06 去掉片头品牌动画，只保留片尾卡",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/59",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-05T02:52:19Z",
-      "detail": "Ep06 按 Peter 2026-12-05 决定：去掉片头品牌动画，只保留片尾卡。未发布；未改已发布小红书笔记；未改动 Ep01–Ep05 的 WithBrandIntro 包装。"
     },
     {
       "id": "issue-31",
@@ -285,6 +275,12 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-07T02:52:23Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #59 已合并：[bot2] 一笔糊涂画 Ep06 去掉片头品牌动画，只保留片尾卡"
+    },
     {
       "ts": "2026-12-07T02:49:14Z",
       "agent": "bot2",
@@ -518,12 +514,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #26 已关闭：[bot2][report] ep05 成片交付（Unlisted 待审）"
-    },
-    {
-      "ts": "2026-12-02T14:33:42Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #25 已合并：[bot2] ep05 production: 45 official stills, voice timeline, captions, YouTube meta"
     }
   ],
   "links": [
