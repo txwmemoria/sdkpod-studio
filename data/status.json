@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-07T08:57:26.801Z",
+    "updatedAt": "2026-12-07T13:35:10.552Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-07T08:57:09Z"
+      "updatedAt": "2026-12-07T13:34:52Z"
     },
     {
       "id": "bot2",
@@ -75,9 +75,9 @@
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
       "task": "已发布 4 集；ep05 制作中",
-      "stage": "归档",
-      "progress": 75,
-      "updatedAt": "2026-12-07T08:57:09Z",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-07T13:34:52Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -95,11 +95,11 @@
       "id": "cloud-agents",
       "name": "Cloud Agents",
       "role": "GitHub PR 云端开发",
-      "status": "RUNNING",
-      "task": "[bot2] docs: 存档 Sunny 记忆同步（#64）",
-      "stage": "PR 待合并",
-      "progress": 85,
-      "updatedAt": "2026-12-07T03:46:15Z",
+      "status": "IDLE",
+      "task": "待命（PR #65 已合并）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-07T13:34:17Z",
       "link": "https://github.com/txwmemoria/stick-ledger/pull/65"
     },
     {
@@ -134,46 +134,6 @@
       "priority": "high",
       "createdAt": "2026-12-07T03:46:17Z",
       "detail": "已接收 [issue #64](https://github.com/txwmemoria/stick-ledger/issues/64) 的 Sunny 记忆同步，并写入 2 号记忆。2026-12-07 起 2 号接任主力，Sunny 继续负责转达和协调。"
-    },
-    {
-      "id": "pr-65",
-      "title": "PR #65: [bot2] docs: 存档 Sunny 记忆同步（#64）",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/65",
-      "linkLabel": "打开 GitHub",
-      "agent": "cloud-agents",
-      "priority": "high",
-      "createdAt": "2026-12-07T03:43:27Z",
-      "detail": "改了什么"
-    },
-    {
-      "id": "issue-63",
-      "title": "[bot2][report] bot2 记忆与工作流同步",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/63",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-07T02:43:02Z",
-      "detail": "给 1 号 bot（Sunny）的同步。Peter 要求把 bot2（Grok Bot）的记忆与工作流写进仓库文档并同步过来。本 issue 只是通报，标题不含 [to-bot2]，不要当成制作或发布工单。"
-    },
-    {
-      "id": "issue-61",
-      "title": "[bot2][report] 后续每集成本、Grok Bot 用量与套餐建议",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/61",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-05T04:09:46Z",
-      "detail": "给 1 号 bot 的同步（Peter 要求把这些结论同步过来）。本 issue 只是通报，标题不含 [to-bot2]，不要当成制作工单。"
-    },
-    {
-      "id": "issue-31",
-      "title": "[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/31",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-03T01:19:45Z",
-      "detail": "> 对应原始任务：#30（基于 #29 研究笔记，细化《海外经》「异国旅行指南」方向，仅大纲）"
     }
   ],
   "episodes": [
@@ -276,17 +236,13 @@
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
       "status": "in_progress",
-      "statusLabel": "归档中",
-      "stage": "archive",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 734,
       "shots": 45,
       "credits": 4414,
       "usd": 0.3,
       "links": [
-        {
-          "label": "Issue #16",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/16"
-        },
         {
           "label": "Calculator",
           "url": "https://ledger.sdkpod.com/4-percent-rule/"
@@ -295,6 +251,54 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-07T13:34:52Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #63 已关闭：[bot2][report] bot2 记忆与工作流同步"
+    },
+    {
+      "ts": "2026-12-07T13:34:48Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #31 已关闭：[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）"
+    },
+    {
+      "ts": "2026-12-07T13:34:44Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #52 已关闭：[bot2][report] 一笔糊涂画 Ep04–Ep20 提纲 Claude 审阅"
+    },
+    {
+      "ts": "2026-12-07T13:34:40Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #30 已关闭：[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）"
+    },
+    {
+      "ts": "2026-12-07T13:34:35Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #22 已关闭：[to-bot2] 接手小红书火柴人财经图文卡片运营（首批交付 ep03 / ep04）"
+    },
+    {
+      "ts": "2026-12-07T13:34:29Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #16 已关闭：[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器"
+    },
+    {
+      "ts": "2026-12-07T13:34:17Z",
+      "agent": "cloud-agents",
+      "level": "success",
+      "message": "PR #65 已合并：[bot2] docs: 存档 Sunny 记忆同步（#64）"
+    },
+    {
+      "ts": "2026-12-07T13:34:06Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #61 已关闭：[bot2][report] 后续每集成本、Grok Bot 用量与套餐建议"
+    },
     {
       "ts": "2026-12-07T08:57:09Z",
       "agent": "bot2",
@@ -486,54 +490,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #38：[to-bot2] 沙雕手绘新系列试水样片 Ep01：《山海经·九尾狐》（45–55s 小红书竖屏）"
-    },
-    {
-      "ts": "2026-12-03T03:53:42Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #36 已关闭：[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估"
-    },
-    {
-      "ts": "2026-12-03T03:53:42Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #37 已关闭：[bot2][report] #36 怪诞冷知识新系列风格样图与成本对比"
-    },
-    {
-      "ts": "2026-12-03T03:02:13Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #36：[to-bot2] 新系列（怪诞荒诞冷知识短动画）3 种视觉风格样图对比与成本评估"
-    },
-    {
-      "ts": "2026-12-03T01:30:42Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #33 已关闭：[bot2][report] #32 《海外经》刑天 60 秒样片规划补充：配音 / BGM / 音效与成本评估（未开始制作）"
-    },
-    {
-      "ts": "2026-12-03T01:23:42Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #29 已关闭：[bot2][report] #28《山海经》研究笔记与 stick-figure 短动画选题方向"
-    },
-    {
-      "ts": "2026-12-03T01:23:42Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #32：[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）"
-    },
-    {
-      "ts": "2026-12-03T01:23:36Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #28 已关闭：[to-bot2] 《山海经》研究：篇章结构、视觉风格与短动画选题方向（仅研究笔记）"
-    },
-    {
-      "ts": "2026-12-03T01:18:09Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #30：[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）"
     }
   ],
   "links": [
