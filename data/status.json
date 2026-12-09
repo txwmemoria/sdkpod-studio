@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T16:18:52.546Z",
+    "updatedAt": "2026-12-09T16:29:28.901Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T16:18:18Z"
+      "updatedAt": "2026-12-09T16:29:03Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-09T16:18:18Z",
+      "updatedAt": "2026-12-09T16:29:03Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-85",
-      "title": "PR #85: [sunny] 一笔糊涂画 工作流 v2 文档：端到端流程、画风规范、笑点手册、选题库",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/85",
-      "linkLabel": "打开 GitHub",
-      "agent": "stick-ledger",
-      "priority": "high",
-      "createdAt": "2026-12-09T16:18:18Z",
-      "detail": "coffee 2026-12-09 看过 Ep14 成片后：「更新工作流及相关文档」。本 PR 只改文档，不改代码，不合并（等 coffee 批准）。与 PR #84（sunny/ep14-fart）分开，未动那个分支；git merge-tree 检查与 #84 无冲突。"
-    },
     {
       "id": "pr-84",
       "title": "PR #84: [sunny] 一笔糊涂画 Ep14 憋回去的屁：新画风第一集（吉祥物 + 表情包包袱帧）",
@@ -334,6 +324,12 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T16:29:03Z",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "PR #85 已合并：[sunny] 一笔糊涂画 工作流 v2 文档：端到端流程、画风规范、笑点手册、选题库"
+    },
     {
       "ts": "2026-12-09T13:14:32Z",
       "agent": "bot2",
@@ -567,12 +563,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #54 已关闭：[bot2][report] 一笔糊涂画 Ep04《山海经神兽，吃了居然能跑快》成片待审"
-    },
-    {
-      "ts": "2026-12-04T09:18:03Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #55 已合并：[bot2] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片代码与出片脚本"
     }
   ],
   "links": [
