@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T03:51:22.503Z",
+    "updatedAt": "2026-12-09T04:10:09.518Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T03:51:00Z"
+      "updatedAt": "2026-12-09T04:09:49Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 4 集；ep05 制作中",
+      "task": "已发布 5 集；ep05 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-09T03:51:00Z",
+      "updatedAt": "2026-12-09T04:09:49Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-75",
-      "title": "PR #75: [bot2] ep06 3% 涨薪集入库并登记看板 (#74)",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/75",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-09T03:50:50Z",
-      "detail": "关联 #74"
-    },
     {
       "id": "pr-73",
       "title": "PR #73: [bot2] 一笔糊涂画 选题库：15 个日常选题入库，Ep13 定为泡澡手指起皱（#72）",
@@ -268,9 +258,39 @@
           "url": "https://ledger.sdkpod.com/4-percent-rule/"
         }
       ]
+    },
+    {
+      "id": "ep06",
+      "title": "Got a 3% Raise and Still Poorer? The Math Nobody Shows You",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 1345,
+      "shots": 67,
+      "notes": "YouTube 已发布 (2026-12-07) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=7GISTJtcEL4"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/8x-5KdyMkdw"
+        },
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/real-return/"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T04:09:48Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #75 已合并：[bot2] ep06 3% 涨薪集入库并登记看板 (#74)"
+    },
     {
       "ts": "2026-12-09T03:45:35Z",
       "agent": "sunny",
@@ -293,13 +313,13 @@
       "ts": "2026-12-07T13:42:55+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "YouTube Short 已发布：Got a 3% Raise and Still Poorer? #shorts"
+      "message": "ep06 Short 已发布：Got a 3% Raise and Still Poorer? #shorts"
     },
     {
       "ts": "2026-12-07T13:39:23+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "YouTube 已发布：Got a 3% Raise and Still Poorer? The Math Nobody Shows You"
+      "message": "ep06 已发布到 YouTube：Got a 3% Raise and Still Poorer? The Math Nobody Shows You"
     },
     {
       "ts": "2026-12-07T13:35:33Z",
@@ -504,12 +524,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #44 已关闭：[bot2][report] 山海经 Ep01《九尾狐》最终出片 v3：定稿 Logo 片头片尾 + 1080p 单文件（#43）"
-    },
-    {
-      "ts": "2026-12-03T06:07:57Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #43 已关闭：[to-bot2] Ep01《山海经·九尾狐》最终出片（v3）：补定稿 Logo + 片头片尾动画 + 单文件 1080p"
     }
   ],
   "links": [
