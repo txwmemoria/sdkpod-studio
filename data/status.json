@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T10:09:38.872Z",
+    "updatedAt": "2026-12-09T12:44:28.996Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T10:09:19Z"
+      "updatedAt": "2026-12-09T12:44:05Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 小红书 Ep13 泡澡手指起皱开工 + Ep15/17/19 换题",
+      "task": "[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-09T09:12:12Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/78"
+      "updatedAt": "2026-12-09T12:44:05Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/81"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-09T10:09:19Z",
+      "updatedAt": "2026-12-09T12:44:05Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -315,6 +315,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-09T12:44:05Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #81：[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）"
+    },
+    {
       "ts": "2026-12-09T09:10:36Z",
       "agent": "stick-ledger",
       "level": "success",
@@ -547,12 +553,6 @@
       "agent": "bot2",
       "level": "success",
       "message": "PR #50 已合并：[bot2] 一笔糊涂画 Ep03《古罗马尿税》成片代码与出片脚本"
-    },
-    {
-      "ts": "2026-12-03T11:10:48Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #35 已关闭：[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）"
     }
   ],
   "links": [
