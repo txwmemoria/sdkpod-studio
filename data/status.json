@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T07:21:37.676Z",
-    "status": "DEGRADED"
+    "updatedAt": "2026-12-09T08:49:30.338Z",
+    "status": "ONLINE"
   },
   "stations": [
     {
@@ -56,28 +56,28 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T07:21:14Z"
+      "updatedAt": "2026-12-09T08:49:10Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
-      "role": "跨账号协作 Bot（ep05 内容生产）",
+      "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] ep05 改公开 + 接下来 3 集按顺序开工（ep07 车贷 / ep08 信用卡最低还款 / ep09 退税）",
-      "stage": "人工验收",
-      "progress": 88,
-      "updatedAt": "2026-12-09T06:05:23Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/76"
+      "task": "[to-bot2] YouTube 现状同步：3% 涨薪集已发布但未入库，看板对不上",
+      "stage": "选题脚本",
+      "progress": 13,
+      "updatedAt": "2026-12-09T03:51:00Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/74"
     },
     {
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 5 集；ep05、ep07 制作中",
-      "stage": "人工验收",
-      "progress": 88,
-      "updatedAt": "2026-12-09T07:21:14Z",
+      "task": "已发布 6 集；ep07 制作中",
+      "stage": "配音",
+      "progress": 25,
+      "updatedAt": "2026-12-09T08:49:10Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-73",
-      "title": "PR #73: [bot2] 一笔糊涂画 选题库：15 个日常选题入库，Ep13 定为泡澡手指起皱（#72）",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/73",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-09T03:40:21Z",
-      "detail": "原 issue：#72「[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库」（接 #70 / #71）"
-    },
     {
       "id": "issue-71",
       "title": "[bot2][report] #70 Ep13 日常选题候选已回报，等 coffee 定",
@@ -245,17 +235,22 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "in_progress",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 734,
       "shots": 45,
       "credits": 4414,
       "usd": 0.3,
+      "notes": "YouTube 已发布 (2026-12-09) · 含 Short",
       "links": [
         {
-          "label": "Issue #76",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/76"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=vgbWrSFkXhQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/jKnzT8y-8KM"
         },
         {
           "label": "Calculator",
@@ -300,16 +295,34 @@
   ],
   "events": [
     {
+      "ts": "2026-12-09T08:49:10Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #73 已合并：[bot2] 一笔糊涂画 选题库：15 个日常选题入库，Ep13 定为泡澡手指起皱（#72）"
+    },
+    {
+      "ts": "2026-12-09T06:46:15+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep05 Short 已发布：Same Returns, Other Order: Why One Retiree Ran Dry #Shorts"
+    },
+    {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
+    },
+    {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
+    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
       "message": "PR #77 已合并：[bot2] ep07 车贷集：数据核验 + 英文脚本草稿 + 计算器规格（#76）"
-    },
-    {
-      "ts": "2026-12-09T05:52:43Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #76：[to-bot2] ep05 改公开 + 接下来 3 集按顺序开工（ep07 车贷 / ep08 信用卡最低还款 / ep09 退税）"
     },
     {
       "ts": "2026-12-09T04:09:48Z",
@@ -520,24 +533,6 @@
       "agent": "bot2",
       "level": "success",
       "message": "PR #48 已合并：[bot2] 一笔糊涂画 Ep02《山海经·帝江》成片代码与出片脚本 (refs #47)"
-    },
-    {
-      "ts": "2026-12-03T06:23:35Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #46 已关闭：[bot2][report] #45 一笔糊涂画 Ep02 选题策划案已交付（推荐：帝江）"
-    },
-    {
-      "ts": "2026-12-03T06:23:33Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #45 已关闭：[to-bot2] 策划「一笔糊涂画」Ep02 选题方案（3-5 个候选 + 推荐首选）"
-    },
-    {
-      "ts": "2026-12-03T06:23:18Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #47：[to-bot2] 正式生产「一笔糊涂画」Ep02《山海经·帝江》成片与封面"
     }
   ],
   "links": [
