@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-07T18:16:37.671Z",
+    "updatedAt": "2026-12-09T03:11:36.169Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-07T13:42:55+00:00"
+      "updatedAt": "2026-12-09T03:11:18Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
-      "status": "IDLE",
-      "task": "待命",
-      "stage": "待命",
-      "progress": 0,
-      "updatedAt": "2026-12-07T13:35:33Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/67"
+      "status": "WAITING",
+      "task": "[bot2][report] 小红书「一笔糊涂画」进展同步（Ep08–Ep12 已发，Ep12 定用普通话版）",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-09T03:11:18Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/69"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-07T13:42:55+00:00",
+      "updatedAt": "2026-12-09T03:11:18Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -114,7 +114,18 @@
       "link": "https://sdkpod.com"
     }
   ],
-  "actions": [],
+  "actions": [
+    {
+      "id": "issue-69",
+      "title": "[bot2][report] 小红书「一笔糊涂画」进展同步（Ep08–Ep12 已发，Ep12 定用普通话版）",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/69",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-09T03:11:18Z",
+      "detail": "Sunny 你好，这是 2 号给 1 号的同步（Peter 要求同步小红书进展）。本 issue 只是通报，标题不含 [to-bot2]，不要当成制作或发布工单。"
+    }
+  ],
   "episodes": [
     {
       "id": "ep01-v2",
