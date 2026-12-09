@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T06:05:43.393Z",
-    "status": "ONLINE"
+    "updatedAt": "2026-12-09T06:06:54.056Z",
+    "status": "DEGRADED"
   },
   "stations": [
     {
@@ -74,7 +74,7 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 5 集；ep05 制作中",
+      "task": "已发布 5 集；ep05 制作中；ep07 待验收",
       "stage": "人工验收",
       "progress": 88,
       "updatedAt": "2026-12-09T06:05:23Z",
@@ -294,6 +294,21 @@
         {
           "label": "Calculator",
           "url": "https://ledger.sdkpod.com/real-return/"
+        }
+      ]
+    },
+    {
+      "id": "ep07",
+      "title": "Why Does a $787 Car Payment Cost You $54,602?",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 838,
+      "shots": 44,
+      "links": [
+        {
+          "label": "PR #77",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/77"
         }
       ]
     }
