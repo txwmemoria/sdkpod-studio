@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T06:06:54.056Z",
-    "status": "DEGRADED"
+    "updatedAt": "2026-12-09T06:43:45.021Z",
+    "status": "ONLINE"
   },
   "stations": [
     {
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T06:05:23Z"
+      "updatedAt": "2026-12-09T06:43:25Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 5 集；ep05 制作中；ep07 待验收",
+      "task": "已发布 5 集；ep05、ep07 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-09T06:05:23Z",
+      "updatedAt": "2026-12-09T06:43:25Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-77",
-      "title": "PR #77: [bot2] ep07 车贷集：数据核验 + 英文脚本草稿 + 计算器规格（#76）",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/77",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-09T06:05:00Z",
-      "detail": "Relates to #76（不自动关闭 issue）"
-    },
     {
       "id": "pr-73",
       "title": "PR #73: [bot2] 一笔糊涂画 选题库：15 个日常选题入库，Ep13 定为泡澡手指起皱（#72）",
@@ -300,20 +290,21 @@
     {
       "id": "ep07",
       "title": "Why Does a $787 Car Payment Cost You $54,602?",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "in_progress",
+      "statusLabel": "配音中",
+      "stage": "voice",
       "words": 838,
       "shots": 44,
-      "links": [
-        {
-          "label": "PR #77",
-          "url": "https://github.com/txwmemoria/stick-ledger/pull/77"
-        }
-      ]
+      "links": []
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T06:43:25Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #77 已合并：[bot2] ep07 车贷集：数据核验 + 英文脚本草稿 + 计算器规格（#76）"
+    },
     {
       "ts": "2026-12-09T05:52:43Z",
       "agent": "sunny",
@@ -547,12 +538,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #47：[to-bot2] 正式生产「一笔糊涂画」Ep02《山海经·帝江》成片与封面"
-    },
-    {
-      "ts": "2026-12-03T06:18:11Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #45：[to-bot2] 策划「一笔糊涂画」Ep02 选题方案（3-5 个候选 + 推荐首选）"
     }
   ],
   "links": [
