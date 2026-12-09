@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T13:14:56.966Z",
+    "updatedAt": "2026-12-09T16:09:21.209Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T13:14:32Z"
+      "updatedAt": "2026-12-09T16:08:55Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-09T13:14:32Z",
+      "updatedAt": "2026-12-09T16:08:55Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-84",
+      "title": "PR #84: [sunny] 一笔糊涂画 Ep14 憋回去的屁：新画风第一集（吉祥物 + 表情包包袱帧）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/84",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-09T16:08:55Z",
+      "detail": "一笔糊涂画 Ep14《憋回去的屁，偷偷从你嘴里出来了》——新画风的第一集（固定吉祥物 + 包袱帧用表情包变形脸和高饱和色块）。未发布，coffee 审过再发小红书。"
+    },
     {
       "id": "issue-79",
       "title": "[bot2][report] 小红书 Ep13 泡澡手指起皱交给 1号做（Peter 2026-12-09 定）",
