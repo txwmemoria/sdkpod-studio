@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T08:58:51.713Z",
+    "updatedAt": "2026-12-09T09:10:56.936Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T08:58:31Z"
+      "updatedAt": "2026-12-09T09:10:36Z"
     },
     {
       "id": "bot2",
@@ -73,11 +73,11 @@
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
-      "status": "RUNNING",
-      "task": "已发布 6 集；ep07 制作中",
-      "stage": "配音",
-      "progress": 25,
-      "updatedAt": "2026-12-09T08:58:31Z",
+      "status": "IDLE",
+      "task": "已发布 7 集",
+      "stage": "已发布",
+      "progress": 0,
+      "updatedAt": "2026-12-09T09:10:36Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "pr-80",
-      "title": "PR #80: [sunny] Ep13 泡澡手指起皱：口播修订稿 + 正文 + Ep15/17/19 换题定稿（待审，勿合并）",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/80",
-      "linkLabel": "打开 GitHub",
-      "agent": "stick-ledger",
-      "priority": "high",
-      "createdAt": "2026-12-09T08:58:28Z",
-      "detail": "Ep13 由 Sunny 接手（#78、#79；coffee 2026-12-09「EP 13 你来做」）。请勿合并，等 coffee 审。"
-    },
     {
       "id": "issue-79",
       "title": "[bot2][report] 小红书 Ep13 泡澡手指起皱交给 1号做（Peter 2026-12-09 定）",
@@ -305,15 +295,43 @@
     {
       "id": "ep07",
       "title": "Why Does a $787 Car Payment Cost You $54,602?",
-      "status": "in_progress",
-      "statusLabel": "配音中",
-      "stage": "voice",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 838,
       "shots": 44,
-      "links": []
+      "notes": "YouTube 已发布 (2026-12-09) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=pqzdgcgtcsQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/H9qPUHhoWBk"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T09:10:36Z",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "PR #80 已合并：[sunny] Ep13 泡澡手指起皱：口播修订稿 + 正文 + Ep15/17/19 换题定稿（待审，勿合并）"
+    },
+    {
+      "ts": "2026-12-09T09:10:21+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep07 Short 已发布：Why Does a $787 Car Payment Cost You $54,602? #shorts"
+    },
+    {
+      "ts": "2026-12-09T09:10:05+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep07 已发布到 YouTube：Why Does a $787 Car Payment Cost You $54,602?"
+    },
     {
       "ts": "2026-12-09T08:49:38Z",
       "agent": "sunny",
@@ -535,24 +553,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #35 已关闭：[bot2][report] #32 《刑天》60 秒样片交付（Unlisted 待审，PR #34）"
-    },
-    {
-      "ts": "2026-12-03T11:10:47Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #32 已关闭：[to-bot2] 《山海经·海外经》第 2 集《刑天》60 秒样片正式制作（已拍板：中文 + 全 ElevenLabs 档）"
-    },
-    {
-      "ts": "2026-12-03T06:49:12Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #47 已关闭：[to-bot2] 正式生产「一笔糊涂画」Ep02《山海经·帝江》成片与封面"
-    },
-    {
-      "ts": "2026-12-03T06:49:12Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #49 已关闭：[bot2][report][from-bot2] Ep02 帝江 成片交付 (#47)，等待老板审片确认"
     }
   ],
   "links": [
