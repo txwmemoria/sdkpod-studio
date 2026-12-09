@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T03:19:03.364Z",
+    "updatedAt": "2026-12-09T03:29:24.034Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T03:18:41Z"
+      "updatedAt": "2026-12-09T03:29:07Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 小红书选题：照 Ep11 方向找贴近日常生活的选题",
+      "task": "[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-09T03:18:39Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/70"
+      "updatedAt": "2026-12-09T03:29:07Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/72"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-09T03:18:41Z",
+      "updatedAt": "2026-12-09T03:29:07Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -251,6 +251,12 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T03:29:07Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
+    },
     {
       "ts": "2026-12-09T03:16:21Z",
       "agent": "sunny",
@@ -484,12 +490,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #42 已关闭：[bot2][report] 山海经 Ep01《九尾狐》返工最终版：去抖动 + 全 ElevenLabs 音频 +「一笔糊涂画」片尾（#41）"
-    },
-    {
-      "ts": "2026-12-03T06:07:55Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #39 已关闭：[bot2][report] #38 山海经·九尾狐 Ep01 试水样片"
     }
   ],
   "links": [
