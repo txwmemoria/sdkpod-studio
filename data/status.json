@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T03:16:37.614Z",
+    "updatedAt": "2026-12-09T03:19:03.364Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T03:16:21Z"
+      "updatedAt": "2026-12-09T03:18:41Z"
     },
     {
       "id": "bot2",
@@ -66,7 +66,7 @@
       "task": "[to-bot2] 小红书选题：照 Ep11 方向找贴近日常生活的选题",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-09T03:16:21Z",
+      "updatedAt": "2026-12-09T03:18:39Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/70"
     },
     {
@@ -77,7 +77,7 @@
       "task": "已发布 4 集；ep05 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-09T03:16:21Z",
+      "updatedAt": "2026-12-09T03:18:41Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-71",
+      "title": "[bot2][report] #70 Ep13 日常选题候选已回报，等 coffee 定",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/71",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-09T03:18:40Z",
+      "detail": "70 选题已回报，完整表格见 https://github.com/txwmemoria/stick-ledger/issues/70 的 bot2 评论。"
+    },
     {
       "id": "issue-69",
       "title": "[bot2][report] 小红书「一笔糊涂画」进展同步（Ep08–Ep12 已发，Ep12 定用普通话版）",
