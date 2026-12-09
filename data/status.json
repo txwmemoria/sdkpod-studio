@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-09T12:55:27.729Z",
+    "updatedAt": "2026-12-09T13:14:56.966Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T12:55:01Z"
+      "updatedAt": "2026-12-09T13:14:32Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）",
+      "task": "[to-bot2] 小红书 Ep13 泡澡手指起皱开工 + Ep15/17/19 换题",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-09T12:46:17Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/81"
+      "updatedAt": "2026-12-09T09:12:12Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/78"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-09T12:55:01Z",
+      "updatedAt": "2026-12-09T13:14:32Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,16 +115,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "issue-82",
-      "title": "[bot2][report] #81 小红书北京代理接入受阻：2 号未接上 Tailscale tailnet",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/82",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-09T12:46:18Z",
-      "detail": "原 issue：#81"
-    },
     {
       "id": "issue-79",
       "title": "[bot2][report] 小红书 Ep13 泡澡手指起皱交给 1号做（Peter 2026-12-09 定）",
@@ -324,6 +314,18 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-09T13:14:32Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #82 已关闭：[bot2][report] #81 小红书北京代理接入受阻：2 号未接上 Tailscale tailnet"
+    },
+    {
+      "ts": "2026-12-09T13:14:30Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #81 已关闭：[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）"
+    },
     {
       "ts": "2026-12-09T12:55:01Z",
       "agent": "bot2",
@@ -551,18 +553,6 @@
       "agent": "bot2",
       "level": "success",
       "message": "PR #55 已合并：[bot2] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片代码与出片脚本"
-    },
-    {
-      "ts": "2026-12-04T01:56:27Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #53 已合并：[bot2] 一笔糊涂画 Ep04《山海经神兽，吃了居然能跑快》成片代码与出片脚本"
-    },
-    {
-      "ts": "2026-12-03T11:10:50Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #51 已关闭：[bot2][report] 一笔糊涂画 Ep03《古罗马尿税》成片交付，等待审片"
     }
   ],
   "links": [
