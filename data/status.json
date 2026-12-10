@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T00:32:33.818Z",
+    "updatedAt": "2026-12-10T14:12:55.995Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-09T16:34:21Z"
+      "updatedAt": "2026-12-10T14:12:23Z"
     },
     {
       "id": "bot2",
@@ -73,11 +73,11 @@
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
-      "status": "IDLE",
-      "task": "已发布 7 集",
-      "stage": "已发布",
-      "progress": 0,
-      "updatedAt": "2026-12-09T16:34:21Z",
+      "status": "RUNNING",
+      "task": "已发布 7 集；ep08 待验收",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-10T14:12:23Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -321,9 +321,30 @@
           "url": "https://www.youtube.com/shorts/H9qPUHhoWBk"
         }
       ]
+    },
+    {
+      "id": "ep08",
+      "title": "Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 749,
+      "shots": 50,
+      "links": [
+        {
+          "label": "Issue #69",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/69"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-10T14:12:23Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 866aff1：ep08: $191 credit-card minimum payment - script, 核验备忘, voice alignment, stills, cap…"
+    },
     {
       "ts": "2026-12-09T16:29:03Z",
       "agent": "stick-ledger",
@@ -557,12 +578,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #56 已关闭：[bot2][report] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片待审"
-    },
-    {
-      "ts": "2026-12-04T09:18:41Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #54 已关闭：[bot2][report] 一笔糊涂画 Ep04《山海经神兽，吃了居然能跑快》成片待审"
     }
   ],
   "links": [
