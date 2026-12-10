@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T14:31:21.474Z",
+    "updatedAt": "2026-12-10T15:51:38.359Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-10T14:30:48Z"
+      "updatedAt": "2026-12-10T15:50:54Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep08 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-10T14:30:48Z",
+      "updatedAt": "2026-12-10T15:50:54Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -360,6 +360,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-10T15:50:54Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 81992ce：ep08: Drive links, notes, metadata, callout placement fixes, Short title"
+    },
+    {
       "ts": "2026-12-10T14:12:23Z",
       "agent": "stick-ledger",
       "level": "info",
@@ -592,12 +598,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #58 已关闭：[bot2][report] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片待审（不要发布）"
-    },
-    {
-      "ts": "2026-12-04T09:18:42Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #56 已关闭：[bot2][report] 一笔糊涂画 Ep05《猫爱钻纸箱？收容所新猫有箱子，更快缓过来》成片待审"
     }
   ],
   "links": [
