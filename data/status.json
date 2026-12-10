@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T16:11:09.103Z",
+    "updatedAt": "2026-12-10T17:26:47.262Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,18 +56,18 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-10T16:08:03Z"
+      "updatedAt": "2026-12-10T17:26:12Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 小红书 Ep13 泡澡手指起皱开工 + Ep15/17/19 换题",
+      "task": "[to-bot2] Ep15 封面去逗号：「不信你挠一下！」（PR #86）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-09T09:12:12Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/78"
+      "updatedAt": "2026-12-10T17:26:12Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/90"
     },
     {
       "id": "stick-ledger",
@@ -77,7 +77,7 @@
       "task": "已发布 8 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-10T16:08:03Z",
+      "updatedAt": "2026-12-10T17:26:12Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -375,6 +375,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-10T17:26:12Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #90：[to-bot2] Ep15 封面去逗号：「不信你挠一下！」（PR #86）"
+    },
+    {
       "ts": "2026-12-10T15:54:46+00:00",
       "agent": "stick-ledger",
       "level": "success",
@@ -607,12 +613,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #60 已关闭：[bot2][report] 小红书运营方法与复盘已整理到 Notion"
-    },
-    {
-      "ts": "2026-12-07T02:52:23Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #59 已合并：[bot2] 一笔糊涂画 Ep06 去掉片头品牌动画，只保留片尾卡"
     }
   ],
   "links": [
