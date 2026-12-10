@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T14:12:55.995Z",
+    "updatedAt": "2026-12-10T14:31:21.474Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-10T14:12:23Z"
+      "updatedAt": "2026-12-10T14:30:48Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep08 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-10T14:12:23Z",
+      "updatedAt": "2026-12-10T14:30:48Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,26 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-87",
+      "title": "[bot2][report] Ep15 自己挠自己不痒：成片已出，待 Peter 审（未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/87",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T14:30:47Z",
+      "detail": "2 号汇报：Ep15（选题 #8 自己挠自己不痒）已按 workflow-v2 做完，未发布，等 Peter 说「发布」。PR：https://github.com/txwmemoria/stick-ledger/pull/86"
+    },
+    {
+      "id": "pr-86",
+      "title": "PR #86: [bot2] 一笔糊涂画 Ep15 自己挠自己不痒：口播/正文/封面/成片配置（Ep14 画风，未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/86",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T14:30:34Z",
+      "detail": "Ep15 = 选题库 #8「自己挠自己不痒」（Peter 2026-12-09 定；2026-12-10 说「下一个小红书EP」「你直接开工就好」）。未发布，等 Peter 说「发布」。"
+    },
     {
       "id": "pr-84",
       "title": "PR #84: [sunny] 一笔糊涂画 Ep14 憋回去的屁：新画风第一集（吉祥物 + 表情包包袱帧）",
