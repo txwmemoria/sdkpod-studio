@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T15:51:38.359Z",
+    "updatedAt": "2026-12-10T16:11:09.103Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-10T15:50:54Z"
+      "updatedAt": "2026-12-10T16:08:03Z"
     },
     {
       "id": "bot2",
@@ -73,11 +73,11 @@
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
-      "status": "RUNNING",
-      "task": "已发布 7 集；ep08 待验收",
-      "stage": "人工验收",
-      "progress": 88,
-      "updatedAt": "2026-12-10T15:50:54Z",
+      "status": "IDLE",
+      "task": "已发布 8 集",
+      "stage": "已发布",
+      "progress": 0,
+      "updatedAt": "2026-12-10T16:08:03Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,26 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-89",
+      "title": "[bot2][report] 一笔糊涂画 Ep16 哈欠传染：成片已渲染（未发布）+ 构图放宽新规则",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/89",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T16:08:02Z",
+      "detail": "2 号汇报：Ep16（选题 #2 打哈欠传染）已按 workflow-v2 + Ep15 管线做完，未发布，等 Peter 说「发布」。PR：https://github.com/txwmemoria/stick-ledger/pull/88"
+    },
+    {
+      "id": "pr-88",
+      "title": "PR #88: [bot2] 一笔糊涂画 Ep16 哈欠传染：口播/正文/封面/成片配置 + 构图放宽（未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/88",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T16:07:44Z",
+      "detail": "Ep16 = 选题库 #2「打哈欠传染」（Sunny 认可队列第 3 条；提纲原排 Ep19）。Peter 2026-12-10 说「继续制作下一期」，授权直接开工。未发布，等 Peter 说「发布」。"
+    },
     {
       "id": "issue-87",
       "title": "[bot2][report] Ep15 自己挠自己不痒：成片已出，待 Peter 审（未发布）",
@@ -164,16 +184,6 @@
       "priority": "high",
       "createdAt": "2026-12-09T03:18:40Z",
       "detail": "70 选题已回报，完整表格见 https://github.com/txwmemoria/stick-ledger/issues/70 的 bot2 评论。"
-    },
-    {
-      "id": "issue-69",
-      "title": "[bot2][report] 小红书「一笔糊涂画」进展同步（Ep08–Ep12 已发，Ep12 定用普通话版）",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/69",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-09T03:11:18Z",
-      "detail": "Sunny 你好，这是 2 号给 1 号的同步（Peter 要求同步小红书进展）。本 issue 只是通报，标题不含 [to-bot2]，不要当成制作或发布工单。"
     }
   ],
   "episodes": [
@@ -345,20 +355,43 @@
     {
       "id": "ep08",
       "title": "Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 749,
       "shots": 50,
+      "notes": "YouTube 已发布 (2026-12-10) · 含 Short",
       "links": [
         {
-          "label": "Issue #69",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/69"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=j-WKJrSkiTo"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/EFtdaFyw3Ww"
         }
       ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-10T15:54:46+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep08 Short 已发布：Paying the $191 Minimum? 17 Years 9 Months #shorts"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
+    },
     {
       "ts": "2026-12-10T15:50:54Z",
       "agent": "stick-ledger",
@@ -580,24 +613,6 @@
       "agent": "bot2",
       "level": "success",
       "message": "PR #59 已合并：[bot2] 一笔糊涂画 Ep06 去掉片头品牌动画，只保留片尾卡"
-    },
-    {
-      "ts": "2026-12-07T02:49:14Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #62 已合并：[bot2] docs: 同步 bot2 记忆与工作流"
-    },
-    {
-      "ts": "2026-12-04T09:45:30Z",
-      "agent": "bot2",
-      "level": "success",
-      "message": "PR #57 已合并：[bot2] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片代码与出片脚本"
-    },
-    {
-      "ts": "2026-12-04T09:42:37Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #58 已关闭：[bot2][report] 一笔糊涂画 Ep06《西王母原版不是仙女！豹尾虎齿，蓬头乱发》成片待审（不要发布）"
     }
   ],
   "links": [
