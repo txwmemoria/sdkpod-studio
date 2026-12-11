@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-10T23:56:21.731Z",
+    "updatedAt": "2026-12-11T00:00:34.685Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-10T23:55:56Z"
+      "updatedAt": "2026-12-11T00:00:04Z"
     },
     {
       "id": "bot2",
@@ -66,7 +66,7 @@
       "task": "[to-bot2] Ep15 封面去逗号：「不信你挠一下！」（PR #86）",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-10T23:55:56Z",
+      "updatedAt": "2026-12-11T00:00:04Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/90"
     },
     {
@@ -77,7 +77,7 @@
       "task": "已发布 8 集",
       "stage": "已发布",
       "progress": 0,
-      "updatedAt": "2026-12-10T23:55:56Z",
+      "updatedAt": "2026-12-11T00:00:04Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
