@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-14T06:55:07.742Z",
-    "status": "ONLINE"
+    "updatedAt": "2026-12-14T07:29:10.249Z",
+    "status": "DEGRADED"
   },
   "stations": [
     {
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-14T06:54:35Z"
+      "updatedAt": "2026-12-14T07:28:37Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 6 集；ep01-v2、ep02 制作中",
+      "task": "已发布 6 集；ep01-v2、ep02、ep09、ep10 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-14T06:54:35Z",
+      "updatedAt": "2026-12-14T07:28:37Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -356,9 +356,41 @@
           "url": "https://www.youtube.com/shorts/EFtdaFyw3Ww"
         }
       ]
+    },
+    {
+      "id": "ep09",
+      "title": "Is Your $3,366 Tax Refund Really a Bonus?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 751,
+      "shots": 50,
+      "links": []
+    },
+    {
+      "id": "ep10",
+      "title": "Is 'Pay in 4' Really Free If 1 in 4 Users Pay Late?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 757,
+      "shots": 50,
+      "links": []
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-14T07:28:37Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 17e8942：ep10: BNPL 'pay in 4' / 1 in 4 paid late - script, 核验备忘, bnpl_math, voice alignment…"
+    },
+    {
+      "ts": "2026-12-14T06:54:35Z",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
     {
       "ts": "2026-12-11T14:34:31+00:00",
       "agent": "stick-ledger",
@@ -394,12 +426,6 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
-    },
-    {
-      "ts": "2026-12-10T15:53:47+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-10T15:50:54Z",
@@ -486,12 +512,6 @@
       "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
     },
     {
-      "ts": "2026-12-09T06:45:45+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep05 已发布，旧 Issue 可关闭：#76"
-    },
-    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
@@ -520,6 +540,12 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #70：[to-bot2] 小红书选题：照 Ep11 方向找贴近日常生活的选题"
+    },
+    {
+      "ts": "2026-12-09T03:11:18Z",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-07T13:42:55+00:00",
@@ -592,12 +618,6 @@
       "agent": "cloud-agents",
       "level": "success",
       "message": "PR #65 已合并：[bot2] docs: 存档 Sunny 记忆同步（#64）"
-    },
-    {
-      "ts": "2026-12-07T13:34:06Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #61 已关闭：[bot2][report] 后续每集成本、Grok Bot 用量与套餐建议"
     }
   ],
   "links": [
