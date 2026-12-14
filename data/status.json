@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-14T07:29:10.249Z",
-    "status": "DEGRADED"
+    "updatedAt": "2026-12-14T14:13:23.159Z",
+    "status": "ONLINE"
   },
   "stations": [
     {
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-14T07:28:37Z"
+      "updatedAt": "2026-12-14T14:12:52Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 6 集；ep01-v2、ep02、ep09、ep10 制作中",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep11 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-14T07:28:37Z",
+      "updatedAt": "2026-12-14T14:12:52Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -218,23 +218,14 @@
     {
       "id": "ep03",
       "title": "Why Can You Earn 5% Interest and Still Get Poorer?",
-      "status": "published",
-      "statusLabel": "已发布",
-      "stage": "published",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 839,
       "shots": 44,
       "credits": 5094,
       "usd": 0.35,
-      "notes": "YouTube 已发布 (2026-12-02) · 含 Short",
       "links": [
-        {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/watch?v=Pf48GcpeJwA"
-        },
-        {
-          "label": "Short",
-          "url": "https://www.youtube.com/shorts/sMU0oRFm0IA"
-        },
         {
           "label": "Calculator",
           "url": "https://ledger.sdkpod.com/real-return/"
@@ -360,25 +351,78 @@
     {
       "id": "ep09",
       "title": "Is Your $3,366 Tax Refund Really a Bonus?",
-      "status": "in_progress",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 751,
       "shots": 50,
-      "links": []
+      "notes": "YouTube 已发布 (2026-12-11) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=EinI7pIH2Kg"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/1X8AzrT7Jek"
+        }
+      ]
     },
     {
       "id": "ep10",
       "title": "Is 'Pay in 4' Really Free If 1 in 4 Users Pay Late?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 757,
+      "shots": 50,
+      "notes": "YouTube 已发布 (2026-12-14) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=gbHK9IqTH-c"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/UqDMX5m2_ug"
+        }
+      ]
+    },
+    {
+      "id": "ep11",
+      "title": "Why Do 4 in 10 Workers Miss Free 401(k) Money?",
       "status": "in_progress",
       "statusLabel": "待验收",
       "stage": "review",
-      "words": 757,
-      "shots": 50,
-      "links": []
+      "words": 740,
+      "shots": 49,
+      "links": [
+        {
+          "label": "Issue #70",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/70"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-14T14:12:31Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 2278e64：ep11: 401(k) employer match / 4 in 10 miss it - script, 核验备忘, match_math, voice ali…"
+    },
+    {
+      "ts": "2026-12-14T07:49:13+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep10 Short 已发布：1 in 4 'Pay in 4' Users Paid Late #shorts"
+    },
+    {
+      "ts": "2026-12-14T07:48:34+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep10 已发布到 YouTube：Is 'Pay in 4' Really Free If 1 in 4 Users Pay Late?"
+    },
     {
       "ts": "2026-12-14T07:28:37Z",
       "agent": "stick-ledger",
@@ -386,22 +430,16 @@
       "message": "main 提交 17e8942：ep10: BNPL 'pay in 4' / 1 in 4 paid late - script, 核验备忘, bnpl_math, voice alignment…"
     },
     {
-      "ts": "2026-12-14T06:54:35Z",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep05 已发布，旧 Issue 可关闭：#76"
-    },
-    {
       "ts": "2026-12-11T14:34:31+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "YouTube Short 已发布：Your $3,366 Tax Refund Is a 0% Loan #shorts"
+      "message": "ep09 Short 已发布：Your $3,366 Tax Refund Is a 0% Loan #shorts"
     },
     {
       "ts": "2026-12-11T14:31:07+00:00",
       "agent": "stick-ledger",
       "level": "success",
-      "message": "YouTube 已发布：Is Your $3,366 Tax Refund Really a Bonus?"
+      "message": "ep09 已发布到 YouTube：Is Your $3,366 Tax Refund Really a Bonus?"
     },
     {
       "ts": "2026-12-11T13:19:10Z",
@@ -426,6 +464,12 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-10T15:50:54Z",
@@ -512,6 +556,12 @@
       "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
     },
     {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
+    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
@@ -540,12 +590,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #70：[to-bot2] 小红书选题：照 Ep11 方向找贴近日常生活的选题"
-    },
-    {
-      "ts": "2026-12-09T03:11:18Z",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-07T13:42:55+00:00",
@@ -600,24 +644,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #30 已关闭：[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）"
-    },
-    {
-      "ts": "2026-12-07T13:34:35Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #22 已关闭：[to-bot2] 接手小红书火柴人财经图文卡片运营（首批交付 ep03 / ep04）"
-    },
-    {
-      "ts": "2026-12-07T13:34:29Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #16 已关闭：[to-bot2] Stick Ledger ep05 正式制作（插画/配音/渲染/Unlisted 预览）+ 4% Rule 计算器"
-    },
-    {
-      "ts": "2026-12-07T13:34:17Z",
-      "agent": "cloud-agents",
-      "level": "success",
-      "message": "PR #65 已合并：[bot2] docs: 存档 Sunny 记忆同步（#64）"
     }
   ],
   "links": [
