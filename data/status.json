@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T09:19:11.592Z",
+    "updatedAt": "2026-12-15T10:31:38.611Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T09:18:46Z"
+      "updatedAt": "2026-12-15T10:31:05Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04 制作中",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T09:18:46Z",
+      "updatedAt": "2026-12-15T10:31:05Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -408,9 +408,25 @@
           "url": "https://www.youtube.com/shorts/LxpiLDUz5pQ"
         }
       ]
+    },
+    {
+      "id": "ep12",
+      "title": "The Fed Raised Rates to 4.25%. Who Wins and Who Pays?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 767,
+      "shots": 43,
+      "links": []
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-15T10:30:44Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 4426e7e：ep12: Fed rate hike to 4-4.25% / savers vs borrowers - script, 核验备忘, rate_math, voi…"
+    },
     {
       "ts": "2026-12-15T08:58:33+00:00",
       "agent": "stick-ledger",
@@ -418,13 +434,13 @@
       "message": "ep11 Short 已发布：4 in 10 Workers Miss Free 401(k) Money #shorts"
     },
     {
-      "ts": "2026-12-15T08:55:24+00:00",
+      "ts": "2026-12-15T08:57:09+00:00",
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep11 已发布到 YouTube：Why Do 4 in 10 Workers Miss Free 401(k) Money?"
     },
     {
-      "ts": "2026-12-15T08:55:24+00:00",
+      "ts": "2026-12-15T08:57:09+00:00",
       "agent": "stick-ledger",
       "level": "warn",
       "message": "ep11 已发布，旧 Issue 可关闭：#70"
@@ -644,12 +660,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #63 已关闭：[bot2][report] bot2 记忆与工作流同步"
-    },
-    {
-      "ts": "2026-12-07T13:34:48Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #31 已关闭：[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）"
     }
   ],
   "links": [
