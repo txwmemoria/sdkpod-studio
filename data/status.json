@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T11:32:39.489Z",
+    "updatedAt": "2026-12-15T12:46:19.714Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T11:32:07Z"
+      "updatedAt": "2026-12-15T12:45:45Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中；ep13 待验收",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中；ep13、ep14 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T11:32:07Z",
+      "updatedAt": "2026-12-15T12:45:45Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -433,9 +433,30 @@
           "url": "https://github.com/txwmemoria/stick-ledger/issues/79"
         }
       ]
+    },
+    {
+      "id": "ep14",
+      "title": "Is the AI Boom a Bubble? Ask One Number: The P/E Ratio",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 707,
+      "shots": 37,
+      "links": [
+        {
+          "label": "PR #84",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/84"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-15T12:45:34Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 31721c1：ep14: AI boom / P-E ratio and Shiller CAPE - script, 核验备忘, pe_math, voice alignment…"
+    },
     {
       "ts": "2026-12-15T11:31:54Z",
       "agent": "stick-ledger",
@@ -669,12 +690,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #66 已关闭：[bot2][report] 已接收 Sunny 记忆同步（#64），2号接任主力"
-    },
-    {
-      "ts": "2026-12-07T13:35:23Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #64 已关闭：[to-bot2] 同步 Sunny 记忆：2号改为主力"
     }
   ],
   "links": [
