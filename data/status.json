@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-14T14:13:23.159Z",
+    "updatedAt": "2026-12-15T09:19:11.592Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-14T14:12:52Z"
+      "updatedAt": "2026-12-15T09:18:46Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep11 制作中",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04 制作中",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-14T14:12:52Z",
+      "updatedAt": "2026-12-15T09:18:46Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-91",
+      "title": "PR #91: [bot2] sync 2026-12-15 channel fixes + production rules",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/91",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-15T09:18:46Z",
+      "detail": "Sync of the 2026-12-15 Stick Ledger channel fixes and production rules for 1号 (Sunny). Do not merge without review."
+    },
     {
       "id": "issue-89",
       "title": "[bot2][report] 一笔糊涂画 Ep16 哈欠传染：成片已渲染（未发布）+ 构图放宽新规则",
@@ -235,23 +245,14 @@
     {
       "id": "ep04",
       "title": "Why $1,000,000 in 30 Years Won't Make You Rich",
-      "status": "published",
-      "statusLabel": "已发布",
-      "stage": "published",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 715,
       "shots": 43,
       "credits": 4137,
       "usd": 0.75,
-      "notes": "YouTube 已发布 (2026-12-02) · 含 Short",
       "links": [
-        {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/watch?v=Ym6MnopDu_w"
-        },
-        {
-          "label": "Short",
-          "url": "https://www.youtube.com/shorts/IGQlzAMnn2Q"
-        },
         {
           "label": "Calculator",
           "url": "https://ledger.sdkpod.com/compound-vs-inflation/"
@@ -391,20 +392,43 @@
     {
       "id": "ep11",
       "title": "Why Do 4 in 10 Workers Miss Free 401(k) Money?",
-      "status": "in_progress",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 740,
       "shots": 49,
+      "notes": "YouTube 已发布 (2026-12-15) · 含 Short",
       "links": [
         {
-          "label": "Issue #70",
-          "url": "https://github.com/txwmemoria/stick-ledger/issues/70"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=l1BnmJB1s1g"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/LxpiLDUz5pQ"
         }
       ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-15T08:58:33+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep11 Short 已发布：4 in 10 Workers Miss Free 401(k) Money #shorts"
+    },
+    {
+      "ts": "2026-12-15T08:55:24+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep11 已发布到 YouTube：Why Do 4 in 10 Workers Miss Free 401(k) Money?"
+    },
+    {
+      "ts": "2026-12-15T08:55:24+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep11 已发布，旧 Issue 可关闭：#70"
+    },
     {
       "ts": "2026-12-14T14:12:31Z",
       "agent": "stick-ledger",
@@ -586,12 +610,6 @@
       "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
     },
     {
-      "ts": "2026-12-09T03:16:21Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #70：[to-bot2] 小红书选题：照 Ep11 方向找贴近日常生活的选题"
-    },
-    {
       "ts": "2026-12-07T13:42:55+00:00",
       "agent": "stick-ledger",
       "level": "success",
@@ -632,18 +650,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #31 已关闭：[bot2][report] #30《海外经》异国旅行指南：3 集分集大纲（贯匈国 / 刑天 / 烛阴）"
-    },
-    {
-      "ts": "2026-12-07T13:34:44Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #52 已关闭：[bot2][report] 一笔糊涂画 Ep04–Ep20 提纲 Claude 审阅"
-    },
-    {
-      "ts": "2026-12-07T13:34:40Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #30 已关闭：[to-bot2] 《山海经》海外经异国旅行指南：2–3 个分集大纲细化（基于 #29，仅大纲）"
     }
   ],
   "links": [
