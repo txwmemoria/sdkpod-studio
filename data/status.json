@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T17:13:28.722Z",
+    "updatedAt": "2026-12-15T17:24:06.780Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T17:12:54Z"
+      "updatedAt": "2026-12-15T17:23:44Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep06、ep12 制作中；ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T17:12:54Z",
+      "updatedAt": "2026-12-15T17:23:44Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-95",
+      "title": "PR #95: xhs Ep18 你能舔到自己的胳膊肘吗 (stacked on #92, do not merge before review)",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/95",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-15T17:23:33Z",
+      "detail": "Ep18《你能舔到自己的胳膊肘吗？》（未发布，请勿发布）"
+    },
     {
       "id": "issue-94",
       "title": "[bot2][report] #93 小红书进展同步已收到：六条新规则与选题队列已同步",
