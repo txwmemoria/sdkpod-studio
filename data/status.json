@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T12:46:19.714Z",
+    "updatedAt": "2026-12-15T17:00:35.818Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T12:45:45Z"
+      "updatedAt": "2026-12-15T16:59:59Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中；ep13、ep14 待验收",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep06、ep12 制作中；ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T12:45:45Z",
+      "updatedAt": "2026-12-15T16:59:59Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-92",
+      "title": "PR #92: xhs Ep17 你闻自己的屁为啥不嫌臭 + 2026-12-15 数据复盘调整 (do not merge before review)",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/92",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-15T16:59:59Z",
+      "detail": "Ep17《你闻自己的屁，为啥不嫌臭？》+ 2026-12-15 数据复盘调整"
+    },
     {
       "id": "pr-91",
       "title": "PR #91: [bot2] sync 2026-12-15 channel fixes + production rules",
@@ -288,21 +298,12 @@
     {
       "id": "ep06",
       "title": "Got a 3% Raise and Still Poorer? The Math Nobody Shows You",
-      "status": "published",
-      "statusLabel": "已发布",
-      "stage": "published",
+      "status": "in_progress",
+      "statusLabel": "渲染中",
+      "stage": "render",
       "words": 1345,
       "shots": 67,
-      "notes": "YouTube 已发布 (2026-12-07) · 含 Short",
       "links": [
-        {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/watch?v=7GISTJtcEL4"
-        },
-        {
-          "label": "Short",
-          "url": "https://www.youtube.com/shorts/8x-5KdyMkdw"
-        },
         {
           "label": "Calculator",
           "url": "https://ledger.sdkpod.com/real-return/"
@@ -437,20 +438,37 @@
     {
       "id": "ep14",
       "title": "Is the AI Boom a Bubble? Ask One Number: The P/E Ratio",
-      "status": "review",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 707,
       "shots": 37,
+      "notes": "YouTube 已发布 (2026-12-15) · 含 Short",
       "links": [
         {
-          "label": "PR #84",
-          "url": "https://github.com/txwmemoria/stick-ledger/pull/84"
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=dctABkr2vMQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/HMaphxD-Etw"
         }
       ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-15T13:00:43+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep14 Short 已发布：How Much Do You Pay for $1 of Profit? P/E & CAPE #shorts"
+    },
+    {
+      "ts": "2026-12-15T12:58:39+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep14 已发布到 YouTube：Is the AI Boom a Bubble? Ask One Number: The P/E Ratio"
+    },
     {
       "ts": "2026-12-15T12:45:34Z",
       "agent": "stick-ledger",
@@ -674,22 +692,10 @@
       "message": "ep06 Short 已发布：Got a 3% Raise and Still Poorer? #shorts"
     },
     {
-      "ts": "2026-12-07T13:39:23+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep06 已发布到 YouTube：Got a 3% Raise and Still Poorer? The Math Nobody Shows You"
-    },
-    {
       "ts": "2026-12-07T13:35:33Z",
       "agent": "bot2",
       "level": "info",
       "message": "Issue #67 已关闭：[bot2][report] 已同步 Sunny 记忆，2号改为主力（#64）"
-    },
-    {
-      "ts": "2026-12-07T13:35:28Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #66 已关闭：[bot2][report] 已接收 Sunny 记忆同步（#64），2号接任主力"
     }
   ],
   "links": [
