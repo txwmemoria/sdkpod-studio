@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T10:31:38.611Z",
+    "updatedAt": "2026-12-15T11:32:39.489Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T10:31:05Z"
+      "updatedAt": "2026-12-15T11:32:07Z"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中",
+      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep12 制作中；ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T10:31:05Z",
+      "updatedAt": "2026-12-15T11:32:07Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -418,9 +418,30 @@
       "words": 767,
       "shots": 43,
       "links": []
+    },
+    {
+      "id": "ep13",
+      "title": "Will a Raise Push ALL Your Income Into a Higher Tax Bracket?",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 696,
+      "shots": 37,
+      "links": [
+        {
+          "label": "Issue #79",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/79"
+        }
+      ]
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-15T11:31:54Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 cccc612：ep13: 2027 tax brackets / marginal vs effective rate - script, 核验备忘, tax_math, voic…"
+    },
     {
       "ts": "2026-12-15T10:30:44Z",
       "agent": "stick-ledger",
@@ -654,12 +675,6 @@
       "agent": "bot2",
       "level": "info",
       "message": "Issue #64 已关闭：[to-bot2] 同步 Sunny 记忆：2号改为主力"
-    },
-    {
-      "ts": "2026-12-07T13:34:52Z",
-      "agent": "bot2",
-      "level": "info",
-      "message": "Issue #63 已关闭：[bot2][report] bot2 记忆与工作流同步"
     }
   ],
   "links": [
