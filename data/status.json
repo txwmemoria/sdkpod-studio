@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-15T17:24:06.780Z",
+    "updatedAt": "2026-12-16T01:52:49.106Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-15T17:23:44Z"
+      "updatedAt": "2026-12-16T01:52:04Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep06、ep12 制作中；ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-15T17:23:44Z",
+      "updatedAt": "2026-12-16T01:52:04Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "issue-96",
+      "title": "[bot2][report] 同步 coffee 12-16：Ep17 已设为私密，AI 那期数据更好，后续计划待调整",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/96",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-16T01:52:03Z",
+      "detail": "2 号 → Sunny：coffee 2026-12-16 09:50（北京时间）的新情况，后续计划要调整"
+    },
     {
       "id": "pr-95",
       "title": "PR #95: xhs Ep18 你能舔到自己的胳膊肘吗 (stacked on #92, do not merge before review)",
