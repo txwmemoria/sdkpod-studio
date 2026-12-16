@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-16T06:14:39.357Z",
-    "status": "ONLINE"
+    "updatedAt": "2026-12-16T06:48:53.408Z",
+    "status": "DEGRADED"
   },
   "stations": [
     {
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-16T06:14:08Z"
+      "updatedAt": "2026-12-16T06:48:19Z"
     },
     {
       "id": "bot2",
@@ -66,7 +66,7 @@
       "task": "[to-bot2] 小红书转 AI 系列",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-16T06:14:07Z",
+      "updatedAt": "2026-12-16T06:48:19Z",
       "link": "https://github.com/txwmemoria/stick-ledger/issues/98"
     },
     {
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep02、ep03、ep04、ep06、ep12 制作中；ep01-v2、ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-16T06:14:08Z",
+      "updatedAt": "2026-12-16T06:48:19Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-100",
+      "title": "PR #100: ai01 (new): 不会写 Excel 公式？用大白话跟 AI 说（奶茶账单篇）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/100",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-16T06:48:16Z",
+      "detail": "实用 AI 技巧系列新 ep1：不会写 Excel 公式？用大白话跟 AI 说（奶茶账单篇）（小红书「一笔糊涂画」，未发布）。方向改成\"具体工具 + 真实场景\"，偏女性向；防幻觉那集 #97 先放着（不关、不删）。"
+    },
     {
       "id": "issue-99",
       "title": "[bot2][report] #98 小红书转 AI 系列：决定、ep1 进度与暂停项已同步",
@@ -541,6 +551,12 @@
       "message": "ep14 已发布到 YouTube：Is the AI Boom a Bubble? Ask One Number: The P/E Ratio"
     },
     {
+      "ts": "2026-12-15T12:45:45Z",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
+    {
       "ts": "2026-12-15T12:45:34Z",
       "agent": "stick-ledger",
       "level": "info",
@@ -569,12 +585,6 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep11 已发布到 YouTube：Why Do 4 in 10 Workers Miss Free 401(k) Money?"
-    },
-    {
-      "ts": "2026-12-15T08:57:09+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep11 已发布，旧 Issue 可关闭：#70"
     },
     {
       "ts": "2026-12-14T14:12:31Z",
@@ -635,12 +645,6 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
-    },
-    {
-      "ts": "2026-12-10T15:53:47+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-10T15:50:54Z",
@@ -727,12 +731,6 @@
       "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
     },
     {
-      "ts": "2026-12-09T06:45:45+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep05 已发布，旧 Issue 可关闭：#76"
-    },
-    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
@@ -755,6 +753,18 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
+    },
+    {
+      "ts": "2026-12-09T03:18:39Z",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep11 已发布，旧 Issue 可关闭：#70"
+    },
+    {
+      "ts": "2026-12-09T03:11:18Z",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     }
   ],
   "links": [
