@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="SDK PODS · AI FACTORY — studio.sdkpod.com 实时控制中心">
+  <title>SDK PODS · AI FACTORY — studio.sdkpod.com</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header: single slim row on desktop, max two tidy rows on mobile -->
+    <header class="top-header" role="banner">
+      <div class="header-primary">
+        <div class="brand">
+          <h1 id="factory-title" class="brand-name">SDK PODS · AI FACTORY</h1>
+        </div>
+
+        <div class="live-controls" aria-label="实时同步状态">
+          <span id="live-status" class="live-pill is-live" role="status" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-status-text">LIVE</span>
+          </span>
+          <span class="poll-text">
+            下次刷新 <span id="poll-countdown" class="mono">20s</span>
+          </span>
+          <button id="refresh-btn" type="button" class="refresh-btn" aria-label="立即刷新状态">
+            <svg class="refresh-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.45-3.72M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="refresh-label">刷新</span>
+          </button>
+          <span id="live-clock" class="clock mono" aria-label="本地时间">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="header-kpis" aria-label="核心指标">
+        <div class="kpi-pill">
+          <span class="kpi-label">运行中 Agents</span>
+          <span id="kpi-running" class="kpi-value mono is-emerald">--</span>
+        </div>
+        <div class="kpi-pill" id="kpi-actions-pill">
+          <span class="kpi-label">待你确认</span>
+          <span id="kpi-actions" class="kpi-value mono">--</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">已发布</span>
+          <span id="kpi-published" class="kpi-value mono">--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Signal Lost Banner (hidden unless fetch fails; keeps last good data) -->
+    <div id="signal-banner" class="signal-banner hidden" role="alert" aria-live="assertive">
+      <div class="signal-banner-main">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span class="signal-code mono">SIGNAL LOST</span>
+        <span id="signal-detail" class="signal-detail">无法获取 data/status.json，当前保留上次同步数据。</span>
+      </div>
+      <span id="signal-retry" class="signal-retry mono">20s 后重试</span>
+    </div>
+
+    <main class="main-content">
+      <!-- Tier 1: Hero (65% Active Workstations / 35% Action Required; Action Required first on mobile) -->
+      <section class="tier-hero" aria-label="当前执行与待确认事项">
+        <div class="hero-workstations" aria-labelledby="heading-agents">
+          <div class="section-head">
+            <h2 id="heading-agents" class="section-title">此刻谁在干什么</h2>
+            <span id="agents-meta" class="section-meta">--</span>
+          </div>
+          <div id="active-agents-grid" class="agents-grid" aria-live="polite"></div>
+          <details id="standby-group" class="standby-group hidden">
+            <summary class="standby-summary">
+              <span class="standby-chevron" aria-hidden="true">▸</span>
+              <span id="standby-label">待命 0</span>
+              <span id="standby-preview" class="standby-preview"></span>
+            </summary>
+            <div id="standby-list" class="standby-list"></div>
+          </details>
+        </div>
+
+        <aside id="actions-panel" class="hero-actions" aria-labelledby="heading-actions">
+          <div class="actions-head">
+            <div class="actions-title-wrap">
+              <span id="actions-dot" class="actions-dot" aria-hidden="true"></span>
+              <h2 id="heading-actions" class="section-title">待你确认</h2>
+              <span class="actions-sub mono">ACTION REQUIRED</span>
+            </div>
+            <span id="actions-count-badge" class="actions-count mono">0</span>
+          </div>
+          <div id="actions-list" class="actions-list" aria-live="polite"></div>
+        </aside>
+      </section>
+
+      <!-- Tier 2: Episode Production Board -->
+      <section class="tier-episodes" aria-labelledby="heading-episodes">
+        <div class="episodes-head">
+          <h2 id="heading-episodes" class="section-title">剧集进度</h2>
+          <div class="segmented-control" role="tablist" aria-label="按剧集状态筛选">
+            <button type="button" class="seg-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              全部 <span class="seg-count mono" data-count-for="all">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-filter="in_progress" role="tab" aria-selected="false">
+              进行中 <span class="seg-count mono" data-count-for="in_progress">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-filter="published" role="tab" aria-selected="false">
+              已发布 <span class="seg-count mono" data-count-for="published">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="episodes-totals" class="episodes-totals">
+          <span id="totals-text">配音额度合计 --</span>
+        </div>
+
+        <div id="episodes-grid" class="episodes-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Tier 3: Secondary (Activity + Links, collapsed by default) -->
+      <section id="secondary-panel" class="tier-secondary" aria-label="实时日志与常用入口">
+        <div class="secondary-bar">
+          <div class="secondary-tabs" role="tablist" aria-label="辅助信息视图">
+            <button
+              type="button"
+              id="tab-activity"
+              class="sec-tab"
+              data-tab="activity"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-activity"
+            >
+              实时日志 <span class="sec-tab-en">Activity</span>
+              <span id="activity-count" class="sec-count mono">0</span>
+            </button>
+            <button
+              type="button"
+              id="tab-links"
+              class="sec-tab"
+              data-tab="links"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-links"
+            >
+              常用入口 <span class="sec-tab-en">Links</span>
+              <span id="links-count" class="sec-count mono">0</span>
+            </button>
+          </div>
+          <button
+            type="button"
+            id="secondary-toggle"
+            class="sec-toggle"
+            aria-expanded="false"
+            aria-controls="secondary-body"
+          >
+            <span id="secondary-toggle-text">展开</span>
+            <span class="sec-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div id="secondary-body" class="secondary-body hidden">
+          <div id="panel-activity" class="sec-pane" role="tabpanel" aria-labelledby="tab-activity">
+            <ol id="activity-list" class="activity-list"></ol>
+          </div>
+          <div id="panel-links" class="sec-pane hidden" role="tabpanel" aria-labelledby="tab-links">
+            <ul id="links-grid" class="links-grid"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Muted single-line footer -->
+    <footer class="site-footer">
+      <span id="footer-line">Zero-server · polling data/status.json every 20s · last sync --:--:--</span>
+    </footer>
+  </div>
+</body>
+</html>

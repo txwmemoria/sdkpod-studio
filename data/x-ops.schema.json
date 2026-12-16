@@ -1,0 +1,569 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.sdkpod.com/data/x-ops.schema.json",
+  "title": "@oom_dev X Operations Dashboard",
+  "description": "Single source of truth for the studio.sdkpod.com X operations dashboard. Public file: only public-safe content.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "account",
+    "recovery",
+    "goals",
+    "followers",
+    "posts",
+    "benchmarks",
+    "drafts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "_readme": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "account": {
+      "type": "object",
+      "required": [
+        "username",
+        "userId",
+        "followers",
+        "following",
+        "posts",
+        "fetchedAt"
+      ],
+      "properties": {
+        "username": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "followers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "following": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "posts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "likes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "listed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "media": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "required": [
+        "phase",
+        "rules"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string",
+          "enum": [
+            "recovery",
+            "normal",
+            "restricted"
+          ]
+        },
+        "phaseLabel": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "denied",
+            "none"
+          ]
+        },
+        "reviewStatusLabel": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "done",
+                  "paused"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "properties": {
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "followers"
+            ],
+            "properties": {
+              "followers": {
+                "type": "integer"
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "followers": {
+      "type": "object",
+      "required": [
+        "history"
+      ],
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "followers"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "followers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "following": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "followers"
+            ],
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "followers": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "targetNote": {
+          "type": "string"
+        }
+      }
+    },
+    "posts": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "fetchedAt": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/post"
+          }
+        }
+      }
+    },
+    "benchmarks": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "fetchedAt": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/benchmark"
+          }
+        }
+      }
+    },
+    "drafts": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/draft"
+          }
+        }
+      }
+    },
+    "nightly": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "reviews": {
+          "type": "array"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metrics": {
+      "impressions": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "likes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "replies": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "reposts": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "quotes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "bookmarks": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      }
+    },
+    "post": {
+      "type": "object",
+      "required": [
+        "id",
+        "createdAt",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "post",
+            "article",
+            "quote"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "impressions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "likes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "replies": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reposts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quotes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "bookmarks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "id",
+        "author",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "authorName": {
+          "type": "string"
+        },
+        "authorFollowers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "hook": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "impressions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "likes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "replies": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reposts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quotes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "bookmarks": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "draft": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "plannedDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "post",
+            "article",
+            "quote"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "draft",
+            "approved",
+            "posted"
+          ]
+        },
+        "postedUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

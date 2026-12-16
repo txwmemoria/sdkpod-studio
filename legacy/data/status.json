@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "factory": {
+    "name": "SDK PODS · AI FACTORY",
+    "updatedAt": "2026-12-16T10:52:44.949Z",
+    "status": "ONLINE"
+  },
+  "stations": [
+    {
+      "id": "script",
+      "label": "选题脚本",
+      "labelEn": "SCRIPT"
+    },
+    {
+      "id": "voice",
+      "label": "配音 ElevenLabs",
+      "labelEn": "VOICE"
+    },
+    {
+      "id": "subtitles",
+      "label": "字幕对齐",
+      "labelEn": "ALIGN"
+    },
+    {
+      "id": "art",
+      "label": "火柴人插画",
+      "labelEn": "ARTWORK"
+    },
+    {
+      "id": "render",
+      "label": "Remotion v2 渲染",
+      "labelEn": "RENDER"
+    },
+    {
+      "id": "archive",
+      "label": "三端归档",
+      "labelEn": "ARCHIVE"
+    },
+    {
+      "id": "review",
+      "label": "人工验收发布",
+      "labelEn": "QA / READY"
+    },
+    {
+      "id": "published",
+      "label": "已发布",
+      "labelEn": "LIVE"
+    }
+  ],
+  "agents": [
+    {
+      "id": "sunny",
+      "name": "Sunny",
+      "role": "主控调度 / 看板同步",
+      "status": "IDLE",
+      "task": "待命（GitHub Actions 自动同步看板）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-16T07:44:13Z"
+    },
+    {
+      "id": "bot2",
+      "name": "Bot 2",
+      "role": "跨账号协作 Bot（内容生产）",
+      "status": "RUNNING",
+      "task": "[to-bot2] 小红书转 AI 系列",
+      "stage": "选题脚本",
+      "progress": 13,
+      "updatedAt": "2026-12-16T07:44:13Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/98"
+    },
+    {
+      "id": "stick-ledger",
+      "name": "Stick Ledger",
+      "role": "YouTube 视频工厂主线",
+      "status": "RUNNING",
+      "task": "已发布 7 集；ep02、ep03、ep04、ep06、ep12 制作中；ep01-v2、ep13 待验收",
+      "stage": "人工验收",
+      "progress": 88,
+      "updatedAt": "2026-12-16T07:44:13Z",
+      "link": "https://www.youtube.com/@stickledger"
+    },
+    {
+      "id": "mac-agy",
+      "name": "Mac · agy",
+      "role": "本地代码与流水线自动化",
+      "status": "IDLE",
+      "task": "待命（PR #21 已合并）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T12:04:07Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/21"
+    },
+    {
+      "id": "cloud-agents",
+      "name": "Cloud Agents",
+      "role": "GitHub PR 云端开发",
+      "status": "IDLE",
+      "task": "待命（PR #65 已合并）",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-07T13:34:17Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/65"
+    },
+    {
+      "id": "game-dev",
+      "name": "游戏开发",
+      "role": "sdkpod.com & 摸鱼司小游戏",
+      "status": "IDLE",
+      "task": "待命",
+      "stage": "待命",
+      "progress": 0,
+      "updatedAt": "2026-12-02T09:15:00+01:00",
+      "link": "https://sdkpod.com"
+    }
+  ],
+  "actions": [
+    {
+      "id": "pr-101",
+      "title": "PR #101: ai02: AI 换脸、克隆声音诈骗（闺蜜视频借钱篇）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/101",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-16T07:44:10Z",
+      "detail": "AI 系列第 2 集：AI 换脸、克隆声音诈骗（闺蜜视频借钱篇）（小红书「一笔糊涂画」，未发布）。"
+    },
+    {
+      "id": "pr-100",
+      "title": "PR #100: ai01 (new): 不会写 Excel 公式？用大白话跟 AI 说（奶茶账单篇）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/100",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-16T06:48:16Z",
+      "detail": "实用 AI 技巧系列新 ep1：不会写 Excel 公式？用大白话跟 AI 说（奶茶账单篇）（小红书「一笔糊涂画」，未发布）。方向改成\"具体工具 + 真实场景\"，偏女性向；防幻觉那集 #97 先放着（不关、不删）。"
+    },
+    {
+      "id": "issue-99",
+      "title": "[bot2][report] #98 小红书转 AI 系列：决定、ep1 进度与暂停项已同步",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/99",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-16T06:14:08Z",
+      "detail": "回复 #98。"
+    },
+    {
+      "id": "pr-97",
+      "title": "PR #97: ai01: AI 一本正经瞎编怎么办？加一句话让它少胡说（实用 AI 技巧 ep1）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/97",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-16T06:12:45Z",
+      "detail": "实用 AI 技巧系列 ep1：AI 一本正经瞎编怎么办？加一句话让它少胡说（小红书「一笔糊涂画」，未发布）。"
+    },
+    {
+      "id": "issue-96",
+      "title": "[bot2][report] 同步 coffee 12-16：Ep17 已设为私密，AI 那期数据更好，后续计划待调整",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/96",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-16T01:52:03Z",
+      "detail": "2 号 → Sunny：coffee 2026-12-16 09:50（北京时间）的新情况，后续计划要调整"
+    },
+    {
+      "id": "pr-95",
+      "title": "PR #95: xhs Ep18 你能舔到自己的胳膊肘吗 (stacked on #92, do not merge before review)",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/95",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-15T17:23:33Z",
+      "detail": "Ep18《你能舔到自己的胳膊肘吗？》（未发布，请勿发布）"
+    },
+    {
+      "id": "issue-94",
+      "title": "[bot2][report] #93 小红书进展同步已收到：六条新规则与选题队列已同步",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/94",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-15T17:12:54Z",
+      "detail": "回复 #93。"
+    },
+    {
+      "id": "pr-92",
+      "title": "PR #92: xhs Ep17 你闻自己的屁为啥不嫌臭 + 2026-12-15 数据复盘调整 (do not merge before review)",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/92",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-15T16:59:59Z",
+      "detail": "Ep17《你闻自己的屁，为啥不嫌臭？》+ 2026-12-15 数据复盘调整"
+    },
+    {
+      "id": "pr-91",
+      "title": "PR #91: [bot2] sync 2026-12-15 channel fixes + production rules",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/91",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-15T09:18:46Z",
+      "detail": "Sync of the 2026-12-15 Stick Ledger channel fixes and production rules for 1号 (Sunny). Do not merge without review."
+    },
+    {
+      "id": "issue-89",
+      "title": "[bot2][report] 一笔糊涂画 Ep16 哈欠传染：成片已渲染（未发布）+ 构图放宽新规则",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/89",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T16:08:02Z",
+      "detail": "2 号汇报：Ep16（选题 #2 打哈欠传染）已按 workflow-v2 + Ep15 管线做完，未发布，等 Peter 说「发布」。PR：https://github.com/txwmemoria/stick-ledger/pull/88"
+    },
+    {
+      "id": "pr-88",
+      "title": "PR #88: [bot2] 一笔糊涂画 Ep16 哈欠传染：口播/正文/封面/成片配置 + 构图放宽（未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/88",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T16:07:44Z",
+      "detail": "Ep16 = 选题库 #2「打哈欠传染」（Sunny 认可队列第 3 条；提纲原排 Ep19）。Peter 2026-12-10 说「继续制作下一期」，授权直接开工。未发布，等 Peter 说「发布」。"
+    },
+    {
+      "id": "issue-87",
+      "title": "[bot2][report] Ep15 自己挠自己不痒：成片已出，待 Peter 审（未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/87",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T14:30:47Z",
+      "detail": "2 号汇报：Ep15（选题 #8 自己挠自己不痒）已按 workflow-v2 做完，未发布，等 Peter 说「发布」。PR：https://github.com/txwmemoria/stick-ledger/pull/86"
+    },
+    {
+      "id": "pr-86",
+      "title": "PR #86: [bot2] 一笔糊涂画 Ep15 自己挠自己不痒：口播/正文/封面/成片配置（Ep14 画风，未发布）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/86",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-10T14:30:34Z",
+      "detail": "Ep15 = 选题库 #8「自己挠自己不痒」（Peter 2026-12-09 定；2026-12-10 说「下一个小红书EP」「你直接开工就好」）。未发布，等 Peter 说「发布」。"
+    },
+    {
+      "id": "pr-84",
+      "title": "PR #84: [sunny] 一笔糊涂画 Ep14 憋回去的屁：新画风第一集（吉祥物 + 表情包包袱帧）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/84",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-09T16:08:55Z",
+      "detail": "一笔糊涂画 Ep14《憋回去的屁，偷偷从你嘴里出来了》——新画风的第一集（固定吉祥物 + 包袱帧用表情包变形脸和高饱和色块）。未发布，coffee 审过再发小红书。"
+    },
+    {
+      "id": "issue-79",
+      "title": "[bot2][report] 小红书 Ep13 泡澡手指起皱交给 1号做（Peter 2026-12-09 定）",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/79",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-09T08:52:32Z",
+      "detail": "Sunny 你好，这是 2 号给 1 号的交接。Peter 2026-12-09 定：小红书「一笔糊涂画」Ep13 由 1 号做。 2 号从这里起不再碰 Ep13，对应的工单 #78 由 1 号接着跟。"
+    },
+    {
+      "id": "issue-71",
+      "title": "[bot2][report] #70 Ep13 日常选题候选已回报，等 coffee 定",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/71",
+      "linkLabel": "打开 GitHub",
+      "agent": "bot2",
+      "priority": "high",
+      "createdAt": "2026-12-09T03:18:40Z",
+      "detail": "70 选题已回报，完整表格见 https://github.com/txwmemoria/stick-ledger/issues/70 的 bot2 评论。"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep01-v2",
+      "title": "Why Does Gold Rise Every Time the World Gets Scared?",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 519,
+      "shots": 31,
+      "credits": 2857,
+      "links": [
+        {
+          "label": "Issue #99",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/99"
+        },
+        {
+          "label": "PR #97",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/97"
+        }
+      ]
+    },
+    {
+      "id": "ep02",
+      "title": "Why Does Cash Quietly Lose Value?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 569,
+      "shots": 32,
+      "credits": 3127,
+      "usd": 0.21,
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/cash-purchasing-power/"
+        }
+      ]
+    },
+    {
+      "id": "ep03",
+      "title": "Why Can You Earn 5% Interest and Still Get Poorer?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 839,
+      "shots": 44,
+      "credits": 5094,
+      "usd": 0.35,
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/real-return/"
+        }
+      ]
+    },
+    {
+      "id": "ep04",
+      "title": "Why $1,000,000 in 30 Years Won't Make You Rich",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 715,
+      "shots": 43,
+      "credits": 4137,
+      "usd": 0.75,
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/compound-vs-inflation/"
+        }
+      ]
+    },
+    {
+      "id": "ep05",
+      "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 734,
+      "shots": 45,
+      "credits": 4414,
+      "usd": 0.3,
+      "notes": "YouTube 已发布 (2026-12-09) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=vgbWrSFkXhQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/jKnzT8y-8KM"
+        },
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/4-percent-rule/"
+        }
+      ]
+    },
+    {
+      "id": "ep06",
+      "title": "Got a 3% Raise and Still Poorer? The Math Nobody Shows You",
+      "status": "in_progress",
+      "statusLabel": "渲染中",
+      "stage": "render",
+      "words": 1345,
+      "shots": 67,
+      "links": [
+        {
+          "label": "Calculator",
+          "url": "https://ledger.sdkpod.com/real-return/"
+        }
+      ]
+    },
+    {
+      "id": "ep07",
+      "title": "Why Does a $787 Car Payment Cost You $54,602?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 838,
+      "shots": 44,
+      "notes": "YouTube 已发布 (2026-12-09) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=pqzdgcgtcsQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/H9qPUHhoWBk"
+        }
+      ]
+    },
+    {
+      "id": "ep08",
+      "title": "Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 749,
+      "shots": 50,
+      "notes": "YouTube 已发布 (2026-12-10) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=j-WKJrSkiTo"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/EFtdaFyw3Ww"
+        }
+      ]
+    },
+    {
+      "id": "ep09",
+      "title": "Is Your $3,366 Tax Refund Really a Bonus?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 751,
+      "shots": 50,
+      "notes": "YouTube 已发布 (2026-12-11) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=EinI7pIH2Kg"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/1X8AzrT7Jek"
+        }
+      ]
+    },
+    {
+      "id": "ep10",
+      "title": "Is 'Pay in 4' Really Free If 1 in 4 Users Pay Late?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 757,
+      "shots": 50,
+      "notes": "YouTube 已发布 (2026-12-14) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=gbHK9IqTH-c"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/UqDMX5m2_ug"
+        }
+      ]
+    },
+    {
+      "id": "ep11",
+      "title": "Why Do 4 in 10 Workers Miss Free 401(k) Money?",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 740,
+      "shots": 49,
+      "notes": "YouTube 已发布 (2026-12-15) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=l1BnmJB1s1g"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/LxpiLDUz5pQ"
+        }
+      ]
+    },
+    {
+      "id": "ep12",
+      "title": "The Fed Raised Rates to 4.25%. Who Wins and Who Pays?",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 767,
+      "shots": 43,
+      "links": []
+    },
+    {
+      "id": "ep13",
+      "title": "Will a Raise Push ALL Your Income Into a Higher Tax Bracket?",
+      "status": "review",
+      "statusLabel": "待验收",
+      "stage": "review",
+      "words": 696,
+      "shots": 37,
+      "links": [
+        {
+          "label": "Issue #79",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/79"
+        }
+      ]
+    },
+    {
+      "id": "ep14",
+      "title": "Is the AI Boom a Bubble? Ask One Number: The P/E Ratio",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
+      "words": 707,
+      "shots": 37,
+      "notes": "YouTube 已发布 (2026-12-15) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=dctABkr2vMQ"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/HMaphxD-Etw"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-12-16T06:12:59Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #98：[to-bot2] 小红书转 AI 系列"
+    },
+    {
+      "ts": "2026-12-15T17:08:57Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #93：[to-bot2] 小红书进展同步：Ep17 已完成并定时 12-16 08:00 + 12-15 数据复盘六条新规则 + Ep18 由 Sunny 制作"
+    },
+    {
+      "ts": "2026-12-15T13:00:43+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep14 Short 已发布：How Much Do You Pay for $1 of Profit? P/E & CAPE #shorts"
+    },
+    {
+      "ts": "2026-12-15T12:58:39+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep14 已发布到 YouTube：Is the AI Boom a Bubble? Ask One Number: The P/E Ratio"
+    },
+    {
+      "ts": "2026-12-15T12:45:34Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 31721c1：ep14: AI boom / P-E ratio and Shiller CAPE - script, 核验备忘, pe_math, voice alignment…"
+    },
+    {
+      "ts": "2026-12-15T11:31:54Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 cccc612：ep13: 2027 tax brackets / marginal vs effective rate - script, 核验备忘, tax_math, voic…"
+    },
+    {
+      "ts": "2026-12-15T10:30:44Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 4426e7e：ep12: Fed rate hike to 4-4.25% / savers vs borrowers - script, 核验备忘, rate_math, voi…"
+    },
+    {
+      "ts": "2026-12-15T08:58:33+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep11 Short 已发布：4 in 10 Workers Miss Free 401(k) Money #shorts"
+    },
+    {
+      "ts": "2026-12-15T08:57:09+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep11 已发布到 YouTube：Why Do 4 in 10 Workers Miss Free 401(k) Money?"
+    },
+    {
+      "ts": "2026-12-15T08:57:09+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep11 已发布，旧 Issue 可关闭：#70"
+    },
+    {
+      "ts": "2026-12-14T14:12:31Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 2278e64：ep11: 401(k) employer match / 4 in 10 miss it - script, 核验备忘, match_math, voice ali…"
+    },
+    {
+      "ts": "2026-12-14T07:49:13+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep10 Short 已发布：1 in 4 'Pay in 4' Users Paid Late #shorts"
+    },
+    {
+      "ts": "2026-12-14T07:48:34+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep10 已发布到 YouTube：Is 'Pay in 4' Really Free If 1 in 4 Users Pay Late?"
+    },
+    {
+      "ts": "2026-12-14T07:28:37Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 17e8942：ep10: BNPL 'pay in 4' / 1 in 4 paid late - script, 核验备忘, bnpl_math, voice alignment…"
+    },
+    {
+      "ts": "2026-12-11T14:34:31+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep09 Short 已发布：Your $3,366 Tax Refund Is a 0% Loan #shorts"
+    },
+    {
+      "ts": "2026-12-11T14:31:07+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep09 已发布到 YouTube：Is Your $3,366 Tax Refund Really a Bonus?"
+    },
+    {
+      "ts": "2026-12-11T13:19:10Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 8c2d8da：ep09: $3,366 tax refund / W-4 withholding - script, 核验备忘, refund_math, voice alignm…"
+    },
+    {
+      "ts": "2026-12-10T17:26:12Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #90：[to-bot2] Ep15 封面去逗号：「不信你挠一下！」（PR #86）"
+    },
+    {
+      "ts": "2026-12-10T15:54:46+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep08 Short 已发布：Paying the $191 Minimum? 17 Years 9 Months #shorts"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
+    },
+    {
+      "ts": "2026-12-10T15:50:54Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 81992ce：ep08: Drive links, notes, metadata, callout placement fixes, Short title"
+    },
+    {
+      "ts": "2026-12-10T14:12:23Z",
+      "agent": "stick-ledger",
+      "level": "info",
+      "message": "main 提交 866aff1：ep08: $191 credit-card minimum payment - script, 核验备忘, voice alignment, stills, cap…"
+    },
+    {
+      "ts": "2026-12-09T16:29:03Z",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "PR #85 已合并：[sunny] 一笔糊涂画 工作流 v2 文档：端到端流程、画风规范、笑点手册、选题库"
+    },
+    {
+      "ts": "2026-12-09T13:14:32Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #82 已关闭：[bot2][report] #81 小红书北京代理接入受阻：2 号未接上 Tailscale tailnet"
+    },
+    {
+      "ts": "2026-12-09T13:14:30Z",
+      "agent": "bot2",
+      "level": "info",
+      "message": "Issue #81 已关闭：[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）"
+    },
+    {
+      "ts": "2026-12-09T12:55:01Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #83 已合并：[bot2] ep07 车贷集成片入库：配音、插画、渲染、字幕、Short（#76）"
+    },
+    {
+      "ts": "2026-12-09T12:44:05Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #81：[to-bot2] 小红书改由 2 号主力发布：走北京 windows-office 代理（Tailscale）"
+    },
+    {
+      "ts": "2026-12-09T09:10:36Z",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "PR #80 已合并：[sunny] Ep13 泡澡手指起皱：口播修订稿 + 正文 + Ep15/17/19 换题定稿（待审，勿合并）"
+    },
+    {
+      "ts": "2026-12-09T09:10:21+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep07 Short 已发布：Why Does a $787 Car Payment Cost You $54,602? #shorts"
+    },
+    {
+      "ts": "2026-12-09T09:10:05+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep07 已发布到 YouTube：Why Does a $787 Car Payment Cost You $54,602?"
+    },
+    {
+      "ts": "2026-12-09T08:49:38Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #78：[to-bot2] 小红书 Ep13 泡澡手指起皱开工 + Ep15/17/19 换题"
+    },
+    {
+      "ts": "2026-12-09T08:49:10Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #73 已合并：[bot2] 一笔糊涂画 选题库：15 个日常选题入库，Ep13 定为泡澡手指起皱（#72）"
+    },
+    {
+      "ts": "2026-12-09T06:46:15+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep05 Short 已发布：Same Returns, Other Order: Why One Retiree Ran Dry #Shorts"
+    },
+    {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
+    },
+    {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
+    {
+      "ts": "2026-12-09T06:43:25Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #77 已合并：[bot2] ep07 车贷集：数据核验 + 英文脚本草稿 + 计算器规格（#76）"
+    },
+    {
+      "ts": "2026-12-09T04:09:48Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #75 已合并：[bot2] ep06 3% 涨薪集入库并登记看板 (#74)"
+    },
+    {
+      "ts": "2026-12-09T03:45:35Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #74：[to-bot2] YouTube 现状同步：3% 涨薪集已发布但未入库，看板对不上"
+    },
+    {
+      "ts": "2026-12-09T03:29:07Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
+    }
+  ],
+  "links": [
+    {
+      "label": "ledger.sdkpod.com",
+      "url": "https://ledger.sdkpod.com/",
+      "desc": "Stick Ledger 交互式金融计算器与配套工具"
+    },
+    {
+      "label": "txwmemoria/stick-ledger",
+      "url": "https://github.com/txwmemoria/stick-ledger",
+      "desc": "视频工厂主仓库、脚本与 Remotion 渲染管线"
+    },
+    {
+      "label": "Google Drive",
+      "url": "https://drive.google.com/drive/folders/1Ha43mh6QN5Q9BugXGcWiC8968vyn-apy",
+      "desc": "分集成片三端归档与人工验收交付目录"
+    },
+    {
+      "label": "Notion",
+      "url": "https://www.notion.so",
+      "desc": "选题库、脚本文档与内容排期总控台"
+    },
+    {
+      "label": "sdkpod-studio",
+      "url": "https://github.com/txwmemoria/sdkpod-studio",
+      "desc": "studio.sdkpod.com 零构建静态看板源码仓库"
+    }
+  ]
+}

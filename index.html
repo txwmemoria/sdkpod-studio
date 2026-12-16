@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="SDK PODS · AI FACTORY — studio.sdkpod.com 实时控制中心">
-  <title>SDK PODS · AI FACTORY — studio.sdkpod.com</title>
+  <meta name="description" content="@oom_dev X 运营看板 — studio.sdkpod.com">
+  <title>@oom_dev X 运营看板 — studio.sdkpod.com</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,22 +15,22 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Header: single slim row on desktop, max two tidy rows on mobile -->
     <header class="top-header" role="banner">
       <div class="header-primary">
         <div class="brand">
-          <h1 id="factory-title" class="brand-name">SDK PODS · AI FACTORY</h1>
+          <h1 class="brand-name">SDK PODS · X OPS</h1>
+          <a class="brand-handle mono" href="https://x.com/oom_dev" target="_blank" rel="noopener noreferrer">@oom_dev</a>
         </div>
 
-        <div class="live-controls" aria-label="实时同步状态">
+        <div class="live-controls" aria-label="数据同步状态">
           <span id="live-status" class="live-pill is-live" role="status" aria-live="polite">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="live-status-text">LIVE</span>
+            <span id="live-status-text">SYNCED</span>
           </span>
           <span class="poll-text">
-            下次刷新 <span id="poll-countdown" class="mono">20s</span>
+            下次检查 <span id="poll-countdown" class="mono">60s</span>
           </span>
-          <button id="refresh-btn" type="button" class="refresh-btn" aria-label="立即刷新状态">
+          <button id="refresh-btn" type="button" class="refresh-btn" aria-label="立即刷新数据">
             <svg class="refresh-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M13.5 8a5.5 5.5 0 1 1-1.45-3.72M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -42,141 +42,136 @@
 
       <div class="header-kpis" aria-label="核心指标">
         <div class="kpi-pill">
-          <span class="kpi-label">运行中 Agents</span>
-          <span id="kpi-running" class="kpi-value mono is-emerald">--</span>
-        </div>
-        <div class="kpi-pill" id="kpi-actions-pill">
-          <span class="kpi-label">待你确认</span>
-          <span id="kpi-actions" class="kpi-value mono">--</span>
+          <span class="kpi-label">粉丝</span>
+          <span id="kpi-followers" class="kpi-value mono is-emerald">--</span>
         </div>
         <div class="kpi-pill">
-          <span class="kpi-label">已发布</span>
-          <span id="kpi-published" class="kpi-value mono">--</span>
+          <span class="kpi-label">关注</span>
+          <span id="kpi-following" class="kpi-value mono">--</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">帖子</span>
+          <span id="kpi-posts" class="kpi-value mono">--</span>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">状态</span>
+          <span id="kpi-phase" class="kpi-value kpi-phase mono">--</span>
         </div>
       </div>
     </header>
 
-    <!-- Signal Lost Banner (hidden unless fetch fails; keeps last good data) -->
     <div id="signal-banner" class="signal-banner hidden" role="alert" aria-live="assertive">
       <div class="signal-banner-main">
         <span class="signal-dot" aria-hidden="true"></span>
         <span class="signal-code mono">SIGNAL LOST</span>
-        <span id="signal-detail" class="signal-detail">无法获取 data/status.json，当前保留上次同步数据。</span>
+        <span id="signal-detail" class="signal-detail">无法获取 data/x-ops.json，当前保留上次同步数据。</span>
       </div>
-      <span id="signal-retry" class="signal-retry mono">20s 后重试</span>
     </div>
 
-    <main class="main-content">
-      <!-- Tier 1: Hero (65% Active Workstations / 35% Action Required; Action Required first on mobile) -->
-      <section class="tier-hero" aria-label="当前执行与待确认事项">
-        <div class="hero-workstations" aria-labelledby="heading-agents">
+    <main class="main-content xops-main">
+      <section class="xops-grid-2" aria-label="账号概览与恢复状态">
+        <div class="x-card" aria-labelledby="heading-overview">
           <div class="section-head">
-            <h2 id="heading-agents" class="section-title">此刻谁在干什么</h2>
-            <span id="agents-meta" class="section-meta">--</span>
+            <h2 id="heading-overview" class="section-title">账号概览</h2>
+            <span id="overview-meta" class="section-meta">--</span>
           </div>
-          <div id="active-agents-grid" class="agents-grid" aria-live="polite"></div>
-          <details id="standby-group" class="standby-group hidden">
-            <summary class="standby-summary">
-              <span class="standby-chevron" aria-hidden="true">▸</span>
-              <span id="standby-label">待命 0</span>
-              <span id="standby-preview" class="standby-preview"></span>
-            </summary>
-            <div id="standby-list" class="standby-list"></div>
-          </details>
-        </div>
-
-        <aside id="actions-panel" class="hero-actions" aria-labelledby="heading-actions">
-          <div class="actions-head">
-            <div class="actions-title-wrap">
-              <span id="actions-dot" class="actions-dot" aria-hidden="true"></span>
-              <h2 id="heading-actions" class="section-title">待你确认</h2>
-              <span class="actions-sub mono">ACTION REQUIRED</span>
+          <div id="overview-stats" class="stat-grid"></div>
+          <div class="milestone-block">
+            <div class="sub-head">
+              <span class="sub-title">目标里程碑</span>
+              <span id="milestone-next" class="section-meta">--</span>
             </div>
-            <span id="actions-count-badge" class="actions-count mono">0</span>
+            <div class="progress-track" role="progressbar" aria-label="距离下一里程碑的进度" id="milestone-progress">
+              <div id="milestone-bar" class="progress-fill"></div>
+            </div>
+            <ol id="milestone-list" class="milestone-list"></ol>
           </div>
-          <div id="actions-list" class="actions-list" aria-live="polite"></div>
-        </aside>
+        </div>
+
+        <div class="x-card" aria-labelledby="heading-recovery">
+          <div class="section-head">
+            <h2 id="heading-recovery" class="section-title">恢复期状态</h2>
+            <span id="recovery-badge" class="x-badge is-amber">--</span>
+          </div>
+          <p id="recovery-summary" class="x-text"></p>
+          <div id="recovery-review" class="review-line"></div>
+          <ul id="recovery-rules" class="rule-list"></ul>
+        </div>
       </section>
 
-      <!-- Tier 2: Episode Production Board -->
-      <section class="tier-episodes" aria-labelledby="heading-episodes">
-        <div class="episodes-head">
-          <h2 id="heading-episodes" class="section-title">剧集进度</h2>
-          <div class="segmented-control" role="tablist" aria-label="按剧集状态筛选">
-            <button type="button" class="seg-btn is-active" data-filter="all" role="tab" aria-selected="true">
-              全部 <span class="seg-count mono" data-count-for="all">0</span>
-            </button>
-            <button type="button" class="seg-btn" data-filter="in_progress" role="tab" aria-selected="false">
-              进行中 <span class="seg-count mono" data-count-for="in_progress">0</span>
-            </button>
-            <button type="button" class="seg-btn" data-filter="published" role="tab" aria-selected="false">
-              已发布 <span class="seg-count mono" data-count-for="published">0</span>
-            </button>
-          </div>
+      <section class="x-card" aria-labelledby="heading-followers">
+        <div class="section-head">
+          <h2 id="heading-followers" class="section-title">每日粉丝追踪</h2>
+          <span id="followers-meta" class="section-meta">--</span>
         </div>
-
-        <div id="episodes-totals" class="episodes-totals">
-          <span id="totals-text">配音额度合计 --</span>
+        <div id="followers-chart" class="chart-wrap"></div>
+        <div class="chart-legend">
+          <span><i class="legend-swatch is-actual"></i>实际粉丝</span>
+          <span id="legend-target" class="hidden"><i class="legend-swatch is-target"></i>目标曲线</span>
+          <span><i class="legend-swatch is-goal"></i>里程碑</span>
         </div>
-
-        <div id="episodes-grid" class="episodes-grid" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="x-table" id="followers-table">
+            <thead><tr><th>日期（北京时间）</th><th class="num">粉丝</th><th class="num">较上次</th><th class="num">关注</th><th>来源</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="target-note" class="x-note"></p>
       </section>
 
-      <!-- Tier 3: Secondary (Activity + Links, collapsed by default) -->
-      <section id="secondary-panel" class="tier-secondary" aria-label="实时日志与常用入口">
-        <div class="secondary-bar">
-          <div class="secondary-tabs" role="tablist" aria-label="辅助信息视图">
-            <button
-              type="button"
-              id="tab-activity"
-              class="sec-tab"
-              data-tab="activity"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-activity"
-            >
-              实时日志 <span class="sec-tab-en">Activity</span>
-              <span id="activity-count" class="sec-count mono">0</span>
-            </button>
-            <button
-              type="button"
-              id="tab-links"
-              class="sec-tab"
-              data-tab="links"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-links"
-            >
-              常用入口 <span class="sec-tab-en">Links</span>
-              <span id="links-count" class="sec-count mono">0</span>
-            </button>
+      <section class="x-card" aria-labelledby="heading-posts">
+        <div class="section-head">
+          <h2 id="heading-posts" class="section-title">帖子表现</h2>
+          <div class="segmented-control" role="tablist" aria-label="帖子排序">
+            <button type="button" class="seg-btn is-active" data-sort="date" role="tab" aria-selected="true">按时间</button>
+            <button type="button" class="seg-btn" data-sort="impressions" role="tab" aria-selected="false">按浏览</button>
+            <button type="button" class="seg-btn" data-sort="engagement" role="tab" aria-selected="false">按互动</button>
           </div>
-          <button
-            type="button"
-            id="secondary-toggle"
-            class="sec-toggle"
-            aria-expanded="false"
-            aria-controls="secondary-body"
-          >
-            <span id="secondary-toggle-text">展开</span>
-            <span class="sec-chevron" aria-hidden="true">▾</span>
-          </button>
         </div>
+        <p id="posts-meta" class="x-note"></p>
+        <div class="table-wrap">
+          <table class="x-table" id="posts-table">
+            <thead>
+              <tr>
+                <th>时间</th><th>内容</th><th>类型</th>
+                <th class="num">浏览</th><th class="num">赞</th><th class="num">回复</th><th class="num">转发</th><th class="num">收藏</th><th>链接</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
 
-        <div id="secondary-body" class="secondary-body hidden">
-          <div id="panel-activity" class="sec-pane" role="tabpanel" aria-labelledby="tab-activity">
-            <ol id="activity-list" class="activity-list"></ol>
+      <section class="x-card" aria-labelledby="heading-benchmarks">
+        <div class="section-head">
+          <h2 id="heading-benchmarks" class="section-title">参考帖 Benchmark</h2>
+          <span id="benchmarks-meta" class="section-meta">--</span>
+        </div>
+        <div id="benchmarks-grid" class="bench-grid"></div>
+      </section>
+
+      <section class="xops-grid-2" aria-label="草稿队列与每晚复盘">
+        <div class="x-card" aria-labelledby="heading-drafts">
+          <div class="section-head">
+            <h2 id="heading-drafts" class="section-title">草稿队列</h2>
+            <span id="drafts-count" class="section-meta">0</span>
           </div>
-          <div id="panel-links" class="sec-pane hidden" role="tabpanel" aria-labelledby="tab-links">
-            <ul id="links-grid" class="links-grid"></ul>
+          <div id="drafts-list"></div>
+        </div>
+        <div class="x-card" aria-labelledby="heading-nightly">
+          <div class="section-head">
+            <h2 id="heading-nightly" class="section-title">每晚 21:00 复盘</h2>
+            <span id="nightly-count" class="section-meta">0</span>
           </div>
+          <div id="nightly-list"></div>
         </div>
       </section>
     </main>
 
-    <!-- Muted single-line footer -->
     <footer class="site-footer">
-      <span id="footer-line">Zero-server · polling data/status.json every 20s · last sync --:--:--</span>
+      <span id="footer-line">Zero-server · data/x-ops.json · last sync --:--:--</span>
+      <a href="./legacy/">旧版 AI 工厂看板（已归档）</a>
+      <a href="./data/x-ops.json">data/x-ops.json</a>
     </footer>
   </div>
 </body>

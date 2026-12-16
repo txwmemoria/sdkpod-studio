@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "_readme": "studio.sdkpod.com 首页 @oom_dev X 运营看板的唯一数据源。字段说明见 data/x-ops.schema.json 与 README.md。所有数字必须来自 X API 实际抓取或人工核实的记录，不得编造。日期按北京时间 (UTC+8) 记录为 YYYY-MM-DD；时间戳保留 X 返回的 UTC ISO 字符串，页面会转成浏览器本地时区显示。",
+  "updatedAt": "2026-12-16T17:35:00Z",
+  "account": {
+    "username": "oom_dev",
+    "userId": "54071447",
+    "displayName": "OutofMemory",
+    "verified": true,
+    "url": "https://x.com/oom_dev",
+    "fetchedAt": "2026-12-16T17:35:00Z",
+    "followers": 128,
+    "following": 166,
+    "posts": 593,
+    "likes": 73,
+    "listed": 1,
+    "media": 30
+  },
+  "recovery": {
+    "phase": "recovery",
+    "phaseLabel": "恢复期",
+    "since": "2026-12-08",
+    "summary": "12 月 8 日账号收到 X 的可见度限制提示，目前处于恢复期：每天最多 1 条干净的原创帖，主动回复暂停，等待复核结果。",
+    "reviewStatus": "pending",
+    "reviewStatusLabel": "复核申请已提交，等待结果",
+    "rules": [
+      {
+        "id": "one-original",
+        "label": "每天最多 1 条原创帖",
+        "status": "active"
+      },
+      {
+        "id": "replies-paused",
+        "label": "主动回复暂停，等待复核",
+        "status": "active"
+      },
+      {
+        "id": "no-links",
+        "label": "原创帖不带外部链接",
+        "status": "active"
+      },
+      {
+        "id": "no-engagement-asks",
+        "label": "不发求关注、求互关、求点赞",
+        "status": "active"
+      },
+      {
+        "id": "no-duplicates",
+        "label": "不重复发相同或相似内容",
+        "status": "active"
+      },
+      {
+        "id": "single-appeal",
+        "label": "申诉只提交一次，不重复点击",
+        "status": "active"
+      }
+    ]
+  },
+  "goals": {
+    "milestones": [
+      {
+        "followers": 200,
+        "label": "200 粉"
+      },
+      {
+        "followers": 500,
+        "label": "500 粉"
+      },
+      {
+        "followers": 1000,
+        "label": "1000 粉"
+      }
+    ]
+  },
+  "followers": {
+    "history": [
+      {
+        "date": "2026-12-11",
+        "followers": 122,
+        "following": null,
+        "source": "此前人工记录"
+      },
+      {
+        "date": "2026-12-16",
+        "followers": 126,
+        "following": null,
+        "source": "此前人工记录"
+      },
+      {
+        "date": "2026-12-17",
+        "followers": 128,
+        "following": 166,
+        "source": "X API get_users_by_username"
+      }
+    ],
+    "target": [],
+    "targetNote": "目标曲线尚未设定。可按 {\"date\":\"YYYY-MM-DD\",\"followers\":N} 追加计划值，页面会画成虚线。"
+  },
+  "posts": {
+    "fetchedAt": "2026-12-16T17:35:00Z",
+    "scope": "最近原创帖（不含回复和转推），来自 X API get_users_posts",
+    "items": [
+      {
+        "id": "2133174887867204020",
+        "url": "https://x.com/oom_dev/status/2133174887867204020",
+        "createdAt": "2026-12-16T12:18:20.000Z",
+        "type": "post",
+        "text": "今天用了5亿多token，几个小目标达成了",
+        "impressions": 8,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2133169908141969676",
+        "url": "https://x.com/oom_dev/status/2133169908141969676",
+        "createdAt": "2026-12-16T11:58:33.000Z",
+        "type": "post",
+        "text": "Anthropic 内部，同时在跑的 agent 已经比员工多好几倍了。\n\n刚读完 The Anthropic Institute 的报告，几个数挺直观：\n· 10 月同时约 4.3 万个 agent 在跑，员工约 5,300 人\n· 在 10 个以上团队里工作的 agent 占比，3 月 1% → 10 月 72%\n· 相当于人干一周以上的活，在 agent 产出里从 4% 涨到约 70%",
+        "impressions": 6,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2131550545869762719",
+        "url": "https://x.com/oom_dev/status/2131550545869762719",
+        "createdAt": "2026-12-12T00:43:47.000Z",
+        "type": "post",
+        "text": "双金橙，运气爆棚。话说狂野宇宙战也太好玩了",
+        "impressions": 17,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2131350748399321517",
+        "url": "https://x.com/oom_dev/status/2131350748399321517",
+        "createdAt": "2026-12-11T11:29:51.000Z",
+        "type": "post",
+        "text": "grob bot，用自定义头像，bot在工作时，头像会有动画效果，这个细节可太好了。",
+        "impressions": 15,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2131027579737960694",
+        "url": "https://x.com/oom_dev/status/2131027579737960694",
+        "createdAt": "2026-12-10T14:05:42.000Z",
+        "type": "post",
+        "text": "中央经济工作会议12月9日至10日在北京举行，本次会议要求2027年“实施更加积极有效的财政政策”。",
+        "impressions": 20,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2130691497238610079",
+        "url": "https://x.com/oom_dev/status/2130691497238610079",
+        "createdAt": "2026-12-09T15:50:13.000Z",
+        "type": "post",
+        "text": "ai时代写代码几乎是0成本，软件生产力大爆发。人静下心来思考，持续打磨自己的产品，匠人精神在哪个时代都不过时。",
+        "impressions": 23,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2130599896508195266",
+        "url": "https://x.com/oom_dev/status/2130599896508195266",
+        "createdAt": "2026-12-09T09:46:14.000Z",
+        "type": "post",
+        "text": "社会的底层逻辑就是几只狗管一大群羊，然后牧羊人在边上看着打瞌睡。",
+        "impressions": 19,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2130147958218010955",
+        "url": "https://x.com/oom_dev/status/2130147958218010955",
+        "createdAt": "2026-12-08T03:50:24.000Z",
+        "type": "post",
+        "text": "莫名其妙被提示违反X规则，搞得不敢发帖了",
+        "impressions": 32,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128990267516817506",
+        "url": "https://x.com/oom_dev/status/2128990267516817506",
+        "createdAt": "2026-12-04T23:10:09.000Z",
+        "type": "post",
+        "text": "美国会议员“围猎”黄仁勋，网友嘲讽：“他们看起来很像一群文盲”",
+        "impressions": 45,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128824876802654243",
+        "url": "https://x.com/oom_dev/status/2128824876802654243",
+        "createdAt": "2026-12-04T12:12:56.000Z",
+        "type": "quote",
+        "text": "老板问我：一个人带 5 个 agent 能干得很好，那 5 个人带 25 个 agent，怎么协同？\n\n我当时没答上来。后来想清楚了，写成了一篇万字长文：\n\n· 从架构师到一个人带 AI 团队，我的活变成了什么\n· 一个人带 5 个 agent 的日常，和踩过的 5 个坑\n· AI Native 团队怎么搭\n· 人还剩下什么价值",
+        "impressions": 39,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128823677508559045",
+        "url": "https://x.com/oom_dev/status/2128823677508559045",
+        "createdAt": "2026-12-04T12:08:11.000Z",
+        "type": "article",
+        "text": "【文章】从带团队到带 AI：一个前架构师的 AI Native 复盘",
+        "impressions": 104,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 1
+      },
+      {
+        "id": "2128756095607099491",
+        "url": "https://x.com/oom_dev/status/2128756095607099491",
+        "createdAt": "2026-12-04T07:39:38.000Z",
+        "type": "post",
+        "text": "大A收盘复盘",
+        "impressions": 26,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128730282601918473",
+        "url": "https://x.com/oom_dev/status/2128730282601918473",
+        "createdAt": "2026-12-04T05:57:03.000Z",
+        "type": "post",
+        "text": "A股一路下杀，晚上吃面",
+        "impressions": 27,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128461353543508393",
+        "url": "https://x.com/oom_dev/status/2128461353543508393",
+        "createdAt": "2026-12-03T12:08:26.000Z",
+        "type": "post",
+        "text": "Grok Bot真实好用啊，现在和bot聊的时间比用微信都多，侧面说明没啥朋友....",
+        "impressions": 32,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128419521807741013",
+        "url": "https://x.com/oom_dev/status/2128419521807741013",
+        "createdAt": "2026-12-03T09:22:12.000Z",
+        "type": "post",
+        "text": "每天坚持手搓发帖的都是狠人，脑力和体力消耗都不低啊",
+        "impressions": 32,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128381981272719806",
+        "url": "https://x.com/oom_dev/status/2128381981272719806",
+        "createdAt": "2026-12-03T06:53:02.000Z",
+        "type": "post",
+        "text": "资本家不把人当人看，中国很多房子都是工业垃圾，隔音差的要命",
+        "impressions": 36,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128108883927502882",
+        "url": "https://x.com/oom_dev/status/2128108883927502882",
+        "createdAt": "2026-12-02T12:47:50.000Z",
+        "type": "post",
+        "text": "中文区蓝V集中出摊的时间到了，花生瓜子巧克力，啤酒饮料矿泉水~~",
+        "impressions": 41,
+        "likes": 1,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2128093116645421344",
+        "url": "https://x.com/oom_dev/status/2128093116645421344",
+        "createdAt": "2026-12-02T11:45:11.000Z",
+        "type": "article",
+        "text": "【文章】多订了一个 Grok 不想浪费，我让两个 Bot 靠 GitHub Issue 互相派活",
+        "impressions": 41,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 1
+      },
+      {
+        "id": "2127995078157500545",
+        "url": "https://x.com/oom_dev/status/2127995078157500545",
+        "createdAt": "2026-12-02T05:15:37.000Z",
+        "type": "quote",
+        "text": "看来吐槽有效，用光头连胜一波上钻5了，哈哈",
+        "impressions": 21,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2127950983481462880",
+        "url": "https://x.com/oom_dev/status/2127950983481462880",
+        "createdAt": "2026-12-02T02:20:24.000Z",
+        "type": "post",
+        "text": "用 Gemini 2.5 API 的项目，这两天最好自己去看一眼账单。\n\nGoogle 已经把 2.5 Pro 和 2.5 Flash 下线了，但请求不会报错，是被自动转走。2.5 Pro 现在落到 3.8 Flash，2.5 Flash 落到 3.5 Flash-Lite，按新模型的价格计费。代码一行没动，模型和单价全换了。",
+        "impressions": 20,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2127774095924498858",
+        "url": "https://x.com/oom_dev/status/2127774095924498858",
+        "createdAt": "2026-12-01T14:37:31.000Z",
+        "type": "article",
+        "text": "【文章】存款167万亿，为什么消费还是热不起来",
+        "impressions": 120,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2127732911831183776",
+        "url": "https://x.com/oom_dev/status/2127732911831183776",
+        "createdAt": "2026-12-01T11:53:52.000Z",
+        "type": "post",
+        "text": "炉石发牌员啊，我是犯了什么天条，几个卡组都被针对，标准天梯真是无聊😂\n#炉石传说",
+        "impressions": 85,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 1,
+        "bookmarks": 0
+      },
+      {
+        "id": "2127678787114729795",
+        "url": "https://x.com/oom_dev/status/2127678787114729795",
+        "createdAt": "2026-12-01T08:18:47.000Z",
+        "type": "post",
+        "text": "OpenCode出了iPhone和iPad配套应用，免费的，刚上架，需要iOS 26。\n\n不是手机里单独跑一个agent，得电脑或服务器上先开着OpenCode V2，扫一个五分钟就过期的码配对。人出门了也能补一句提示、点一下权限。\n\n代码让它写，能跑就行，这种遥控够用了。",
+        "impressions": 41,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2127663935189086559",
+        "url": "https://x.com/oom_dev/status/2127663935189086559",
+        "createdAt": "2026-12-01T07:19:46.000Z",
+        "type": "quote",
+        "text": "这波 GPU 租金跳水，我不觉得是 AI 需求见顶的信号。\n\n降得最狠的是东南亚那批多年期合约，30%到40%，原因是11月19号的新规不让海外机房随便给中国客户供算力，原本给他们预留的 Blackwell 一下子全回到市场上。按 The Information",
+        "impressions": 56,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      }
+    ]
+  },
+  "benchmarks": {
+    "fetchedAt": "2026-12-16T17:35:00Z",
+    "scope": "中文独立开发 / AI 创作者近期回复较多的原创帖，来自 X API search_posts_all，仅用于学习开头和格式",
+    "items": [
+      {
+        "id": "2125062194098479234",
+        "url": "https://x.com/caiyue5/status/2125062194098479234",
+        "author": "@caiyue5",
+        "authorName": "Yue",
+        "authorFollowers": 10308,
+        "createdAt": "2026-11-24T03:01:23.000Z",
+        "text": "一个非暴论：独立开发者的这个名字应该改改了。现在开发都是让 AI 来开发，人更多的是负责产品，压根就没在开发了。也不要以为开发这件事有多牛逼了，现在稍微有点互联网经验的人都能轻松成为一个“开发者”。\n\n更准确的名字应该是独立产品人或者独立产品营销人之类，或者就是说，卖app的",
+        "replies": 24,
+        "likes": 35,
+        "reposts": 2,
+        "quotes": 4,
+        "bookmarks": 4,
+        "impressions": 8497,
+        "hook": "观点型开头「一个非暴论」",
+        "why": "抛出一个有争议的观点，引发讨论；回复数是这组里最高的。"
+      },
+      {
+        "id": "2133004298393162012",
+        "url": "https://x.com/ntyxg/status/2133004298393162012",
+        "author": "@ntyxg",
+        "authorName": "逆局玩家",
+        "authorFollowers": 8450,
+        "createdAt": "2026-12-16T01:00:28.000Z",
+        "text": "给一段二十秒的口播挑配乐，我会先听人声第一次停顿的地方。那一拍要是突然抢进一串鼓，观众很容易以为上一句话已经讲完了。\n\n试两版时，把旁白和音量锁住，只换音乐。闭眼听一遍，看哪版还能让人等到下一句话。单听最抓耳的那条，放进片子里可能最容易抢戏。",
+        "replies": 6,
+        "likes": 3,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "impressions": 213,
+        "hook": "具体场景开头",
+        "why": "从一个很具体的小场景切入，给出可直接照做的判断方法，适合学“细节型干货”写法。"
+      },
+      {
+        "id": "2132775290585948188",
+        "url": "https://x.com/ntyxg/status/2132775290585948188",
+        "author": "@ntyxg",
+        "authorName": "逆局玩家",
+        "authorFollowers": 8450,
+        "createdAt": "2026-12-15T09:50:28.000Z",
+        "text": "会议纪要里，「周五上线」和「如果测试过了就周五上线」只差半句，排起工来却是两回事。用 AI 整理纪要，可以让它在每个待确认事项后保留一句原话。\n\n最好再带上录音时间。要确认是不是已经拍板，点回那几秒就行，省得所有人重新听完整场会。",
+        "replies": 5,
+        "likes": 5,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "impressions": 328,
+        "hook": "半句话的差别",
+        "why": "用两句几乎一样的话做对比，点出差别，再给 AI 用法建议。"
+      },
+      {
+        "id": "2123762175143743554",
+        "url": "https://x.com/Ray_Codeproxy/status/2123762175143743554",
+        "author": "@Ray_Codeproxy",
+        "authorName": "Ray｜AI Coding 出海日记",
+        "authorFollowers": 380,
+        "createdAt": "2026-11-20T12:55:34.000Z",
+        "text": "最近看到好几个独立开发者因为 Claude Code 的权限设置，不小心把密钥写进了项目文件，然后推到了 GitHub。\n\n我自己用的时候也踩过类似的坑，所以现在会多加几步检查：\n\n不轻易点“Don’t ask again”，尤其是涉及 .env、密钥、外部命令的操作\n生成完代码后，专门扫一遍有没有硬编码的密钥或敏感路径\n项目里的 .claude/ 目录和 settings 文件，尽量不直接提交（或者至少 review 一遍）\n重要仓库会先用本地扫描工具跑一下，再决定要不要继续用 Agent 改\n写代码是快了，但安全问题往往是后知后觉的。\n\n你们现在用 Codex / Claude Code 时，会专门检查权限和密钥泄露风险吗？ 或者有什么简单有效的防护习惯？\n\n评论区说说真实做法，我整理一波独立开发者能用的安全检查清单。\n\n（持续分享 AI Coding 实战干货，关注少走弯路）\n\n#AICoding #ClaudeCode #独立开发 #Security",
+        "replies": 4,
+        "likes": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "impressions": 178,
+        "hook": "踩坑经历 + 结尾提问",
+        "why": "先讲踩坑，列出检查清单，结尾向读者提问并邀请评论，适合学“引导回复”的收尾。"
+      },
+      {
+        "id": "2132828886648213835",
+        "url": "https://x.com/zhanglin0829/status/2132828886648213835",
+        "author": "@zhanglin0829",
+        "authorName": "阿哲创客",
+        "authorFollowers": 3481,
+        "createdAt": "2026-12-15T13:23:27.000Z",
+        "text": "15万个页面、12.8万个地点——这两家都没靠写手堆内容。\n\n我照着Airbnb那套模板，给手上一个出海小站铺了200个城市页，三个月自然流量翻了一倍多。\n\n模板化页面才是普通人能抄的那一招。",
+        "replies": 3,
+        "likes": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0,
+        "impressions": 135,
+        "hook": "数字开头",
+        "why": "开头给出具体数字，再讲自己照着做的结果，最后一句总结可复制的方法。"
+      }
+    ]
+  },
+  "drafts": {
+    "note": "草稿队列，待填。每条草稿格式：{\"id\":\"d-001\",\"plannedDate\":\"YYYY-MM-DD\",\"topic\":\"\",\"text\":\"\",\"format\":\"post|article|quote\",\"status\":\"idea|draft|approved|posted\",\"postedUrl\":null}。发布仍由本人手动完成。",
+    "items": []
+  },
+  "nightly": {
+    "note": "每晚 21:00 复盘记录，待填。每条格式：{\"date\":\"YYYY-MM-DD\",\"bestPostId\":null,\"followersDelta\":null,\"summary\":\"\",\"tomorrowPlan\":\"\"}",
+    "reviews": []
+  }
+}
