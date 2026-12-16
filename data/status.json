@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-16T07:44:50.676Z",
-    "status": "DEGRADED"
+    "updatedAt": "2026-12-16T10:52:44.949Z",
+    "status": "ONLINE"
   },
   "stations": [
     {
@@ -561,12 +561,6 @@
       "message": "ep14 已发布到 YouTube：Is the AI Boom a Bubble? Ask One Number: The P/E Ratio"
     },
     {
-      "ts": "2026-12-15T12:45:45Z",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep05 已发布，旧 Issue 可关闭：#76"
-    },
-    {
       "ts": "2026-12-15T12:45:34Z",
       "agent": "stick-ledger",
       "level": "info",
@@ -595,6 +589,12 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep11 已发布到 YouTube：Why Do 4 in 10 Workers Miss Free 401(k) Money?"
+    },
+    {
+      "ts": "2026-12-15T08:57:09+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep11 已发布，旧 Issue 可关闭：#70"
     },
     {
       "ts": "2026-12-14T14:12:31Z",
@@ -655,6 +655,12 @@
       "agent": "stick-ledger",
       "level": "success",
       "message": "ep08 已发布到 YouTube：Why Does Paying the $191 Minimum Keep You in Debt for 18 Years?"
+    },
+    {
+      "ts": "2026-12-10T15:53:47+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     },
     {
       "ts": "2026-12-10T15:50:54Z",
@@ -741,6 +747,12 @@
       "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
     },
     {
+      "ts": "2026-12-09T06:45:45+00:00",
+      "agent": "stick-ledger",
+      "level": "warn",
+      "message": "ep05 已发布，旧 Issue 可关闭：#76"
+    },
+    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
@@ -763,18 +775,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
-    },
-    {
-      "ts": "2026-12-09T03:18:39Z",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep11 已发布，旧 Issue 可关闭：#70"
-    },
-    {
-      "ts": "2026-12-09T03:11:18Z",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep08 已发布，旧 Issue 可关闭：#69"
     }
   ],
   "links": [
