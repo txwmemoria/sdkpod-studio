@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-16T01:54:25.505Z",
+    "updatedAt": "2026-12-16T06:13:32.860Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,28 +56,28 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-16T01:53:56Z"
+      "updatedAt": "2026-12-16T06:13:00Z"
     },
     {
       "id": "bot2",
       "name": "Bot 2",
       "role": "跨账号协作 Bot（内容生产）",
       "status": "RUNNING",
-      "task": "[to-bot2] 小红书进展同步：Ep17 已完成并定时 12-16 08:00 + 12-15 数据复盘六条新规则 + Ep18 由 Sunny 制作",
+      "task": "[to-bot2] 小红书转 AI 系列",
       "stage": "选题脚本",
       "progress": 13,
-      "updatedAt": "2026-12-15T17:12:52Z",
-      "link": "https://github.com/txwmemoria/stick-ledger/issues/93"
+      "updatedAt": "2026-12-16T06:13:00Z",
+      "link": "https://github.com/txwmemoria/stick-ledger/issues/98"
     },
     {
       "id": "stick-ledger",
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep01-v2、ep02、ep03、ep04、ep06、ep12 制作中；ep13 待验收",
+      "task": "已发布 7 集；ep02、ep03、ep04、ep06、ep12 制作中；ep01-v2、ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-16T01:53:56Z",
+      "updatedAt": "2026-12-16T06:13:00Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -115,6 +115,16 @@
     }
   ],
   "actions": [
+    {
+      "id": "pr-97",
+      "title": "PR #97: ai01: AI 一本正经瞎编怎么办？加一句话让它少胡说（实用 AI 技巧 ep1）",
+      "link": "https://github.com/txwmemoria/stick-ledger/pull/97",
+      "linkLabel": "打开 GitHub",
+      "agent": "stick-ledger",
+      "priority": "high",
+      "createdAt": "2026-12-16T06:12:45Z",
+      "detail": "实用 AI 技巧系列 ep1：AI 一本正经瞎编怎么办？加一句话让它少胡说（小红书「一笔糊涂画」，未发布）。"
+    },
     {
       "id": "issue-96",
       "title": "[bot2][report] 同步 coffee 12-16：Ep17 已设为私密，AI 那期数据更好，后续计划待调整",
@@ -240,13 +250,18 @@
     {
       "id": "ep01-v2",
       "title": "Why Does Gold Rise Every Time the World Gets Scared?",
-      "status": "in_progress",
+      "status": "review",
       "statusLabel": "待验收",
       "stage": "review",
       "words": 519,
       "shots": 31,
       "credits": 2857,
-      "links": []
+      "links": [
+        {
+          "label": "PR #97",
+          "url": "https://github.com/txwmemoria/stick-ledger/pull/97"
+        }
+      ]
     },
     {
       "id": "ep02",
@@ -488,6 +503,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-16T06:12:59Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #98：[to-bot2] 小红书转 AI 系列"
+    },
+    {
       "ts": "2026-12-15T17:08:57Z",
       "agent": "sunny",
       "level": "info",
@@ -720,12 +741,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
-    },
-    {
-      "ts": "2026-12-07T13:42:55+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep06 Short 已发布：Got a 3% Raise and Still Poorer? #shorts"
     }
   ],
   "links": [
