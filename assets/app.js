@@ -409,7 +409,7 @@ async function fetchData() {
 }
 
 function init() {
-  $('refresh-btn').addEventListener('click', () => fetchData());
+  $('refresh-btn').addEventListener('click', () => { fetchData(); fetchTrends(); });
   for (const btn of document.querySelectorAll('.seg-btn[data-sort]')) {
     btn.addEventListener('click', () => {
       state.sort = btn.dataset.sort;
@@ -423,13 +423,174 @@ function init() {
   }
   updateClock();
   fetchData();
+  fetchTrends();
   window.setInterval(() => {
     updateClock();
     if (state.fetching) return;
     state.countdown -= 1;
-    if (state.countdown <= 0) fetchData();
-    else $('poll-countdown').textContent = `${state.countdown}s`;
+    if (state.countdown <= 0) {
+      fetchData();
+      fetchTrends();
+    } else $('poll-countdown').textContent = `${state.countdown}s`;
   }, 1000);
 }
+
+/* ---------- 近 30 天热点选题雷达 ---------- */
+
+const TRENDS_URL = './data/trends.json';
+const TREND_PLATFORMS = ['iOS', 'X', '小红书', 'YouTube'];
+const trendsState = { data: null, topic: 'all', platform: 'all', error: null };
+
+const beijingDateTimeFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: BEIJING_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+});
+
+function fmtBeijing(iso) {
+  const ms = Date.parse(iso);
+  if (Number.isNaN(ms)) return '--';
+  const parts = Object.fromEntries(beijingDateTimeFmt.formatToParts(new Date(ms)).map((p) => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour === '24' ? '00' : parts.hour}:${parts.minute}`;
+}
+
+function platformTag(p) {
+  const tag = el('span', 'platform-tag', p);
+  tag.dataset.platform = p;
+  return tag;
+}
+
+function trendItemCard(item) {
+  const card = el('article', 'trend-item');
+  const top = el('div', 'trend-item-top');
+  const badge = el('span', 'src-badge', item.source || '来源');
+  badge.dataset.source = item.source || '';
+  top.append(badge);
+  if (item.date) top.append(el('span', 'mono', item.date));
+  if (item.metric) top.append(el('span', 'trend-item-metric', item.metric));
+  card.append(top);
+  card.append(link(item.url, item.title || item.url || '未命名', 'trend-item-title'));
+  if (item.summaryZh) card.append(el('p', 'trend-item-takeaway', item.summaryZh));
+  const tags = el('div', 'trend-tags');
+  for (const p of item.platforms || []) tags.append(platformTag(p));
+  card.append(tags);
+  return card;
+}
+
+function renderTrendFilters(topics) {
+  const tabs = $('trends-topic-tabs');
+  tabs.replaceChildren();
+  const mk = (id, label) => {
+    const b = el('button', `seg-btn${trendsState.topic === id ? ' is-active' : ''}`, label);
+    b.type = 'button';
+    b.dataset.topic = id;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(trendsState.topic === id));
+    b.addEventListener('click', () => { trendsState.topic = id; renderTrends(); });
+    return b;
+  };
+  tabs.append(mk('all', '全部'));
+  for (const t of topics) tabs.append(mk(t.id, t.title));
+
+  const pills = $('trends-platform-pills');
+  pills.replaceChildren();
+  const allItems = topics.flatMap((t) => t.items || []);
+  const mkPill = (id, label, count) => {
+    const b = el('button', `pill-btn${trendsState.platform === id ? ' is-active' : ''}`, label);
+    b.type = 'button';
+    b.dataset.platform = id;
+    b.setAttribute('aria-pressed', String(trendsState.platform === id));
+    b.append(el('span', 'pill-count mono', count));
+    b.addEventListener('click', () => { trendsState.platform = id; renderTrends(); });
+    return b;
+  };
+  pills.append(mkPill('all', '全部', allItems.length));
+  for (const p of TREND_PLATFORMS) {
+    pills.append(mkPill(p, p, allItems.filter((it) => (it.platforms || []).includes(p)).length));
+  }
+}
+
+function renderTrends() {
+  const body = $('trends-body');
+  if (!body) return;
+  const d = trendsState.data;
+  if (!d) {
+    body.replaceChildren();
+    const box = el('div', 'empty-state');
+    box.append(el('div', 'empty-title', trendsState.error ? '热点雷达数据暂时无法加载' : '正在加载热点雷达…'));
+    if (trendsState.error) box.append(el('div', null, trendsState.error));
+    body.append(box);
+    return;
+  }
+  const topics = Array.isArray(d.topics) ? d.topics : [];
+  $('trends-updated').textContent = `更新于 ${fmtBeijing(d.updatedAt)}（北京时间）`;
+  $('trends-schedule').textContent = [d.scheduleLabel, `回溯窗口 ${d.windowDays || 30} 天`, '数据来自 last30days 多源检索与 X 公开帖子'].filter(Boolean).join(' · ');
+  renderTrendFilters(topics);
+
+  body.replaceChildren();
+  const visibleTopics = topics.filter((t) => trendsState.topic === 'all' || t.id === trendsState.topic);
+  let shown = 0;
+  for (const t of visibleTopics) {
+    const items = (t.items || []).filter((it) => trendsState.platform === 'all' || (it.platforms || []).includes(trendsState.platform));
+    if (trendsState.platform !== 'all' && items.length === 0) continue;
+    shown += items.length;
+    const box = el('article', 'trend-topic');
+    box.dataset.topicId = t.id;
+
+    const head = el('div', 'trend-topic-head');
+    const titleWrap = el('div');
+    titleWrap.append(el('h3', 'trend-topic-title', t.title));
+    if (t.subtitle) titleWrap.append(el('div', 'trend-topic-sub', t.subtitle));
+    head.append(titleWrap);
+    const tp = el('div', 'trend-tags');
+    for (const p of t.platforms || []) tp.append(platformTag(p));
+    head.append(tp);
+    box.append(head);
+
+    if (t.summary) box.append(el('p', 'trend-summary', t.summary));
+
+    const cols = el('div', 'trend-cols');
+    const angles = el('div', 'trend-block');
+    angles.append(el('span', 'trend-block-title', '可执行选题角度'));
+    const ol = el('ol', 'trend-angles');
+    for (const a of t.angles || []) ol.append(el('li', null, a));
+    angles.append(ol);
+    const src = el('div', 'trend-block');
+    src.append(el('span', 'trend-block-title', '数据来源'));
+    const srcBody = el('div', 'trend-sources');
+    srcBody.append(el('div', 'src-used', `已覆盖：${(t.sourcesUsed || []).join('、') || '--'}`));
+    if ((t.sourcesLimited || []).length) {
+      const ul = el('ul', 'trend-limited');
+      for (const l of t.sourcesLimited) ul.append(el('li', null, l));
+      srcBody.append(ul);
+    }
+    if (t.query) srcBody.append(el('div', 'mono', `检索词：${t.query}`));
+    src.append(srcBody);
+    cols.append(angles, src);
+    box.append(cols);
+
+    const grid = el('div', 'trend-items');
+    for (const it of items) grid.append(trendItemCard(it));
+    if (!items.length) grid.append(el('div', 'trend-empty', '该主题暂无条目'));
+    box.append(grid);
+    body.append(box);
+  }
+  if (!shown && !body.children.length) {
+    body.append(el('div', 'trend-empty', '当前筛选条件下没有匹配的热点，换个主题或平台试试。'));
+  }
+}
+
+async function fetchTrends() {
+  try {
+    const res = await fetch(`${TRENDS_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    if (!json || typeof json !== 'object' || !Array.isArray(json.topics)) throw new Error('数据格式不正确');
+    trendsState.data = json;
+    trendsState.error = null;
+  } catch (err) {
+    trendsState.error = `无法获取 data/trends.json（${err?.message || err}）${trendsState.data ? '，当前保留上次数据。' : '。'}`;
+  }
+  renderTrends();
+}
+
 
 init();

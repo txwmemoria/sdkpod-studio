@@ -151,6 +151,24 @@
         <div id="benchmarks-grid" class="bench-grid"></div>
       </section>
 
+      <section class="x-card trends-card" id="trends-section" aria-labelledby="heading-trends">
+        <div class="section-head">
+          <div class="trends-heading">
+            <h2 id="heading-trends" class="section-title">近 30 天热点选题雷达</h2>
+            <span class="trends-sub">30-Day Trend &amp; Topic Radar · last30days</span>
+          </div>
+          <span id="trends-updated" class="section-meta">--</span>
+        </div>
+        <div class="trends-filters">
+          <div id="trends-topic-tabs" class="segmented-control trends-tabs" role="tablist" aria-label="按主题筛选"></div>
+          <div id="trends-platform-pills" class="pill-group" role="group" aria-label="按平台筛选"></div>
+        </div>
+        <p id="trends-schedule" class="x-note"></p>
+        <div id="trends-body" class="trends-body" aria-live="polite">
+          <div class="empty-state"><div class="empty-title">正在加载热点雷达…</div></div>
+        </div>
+      </section>
+
       <section class="xops-grid-2" aria-label="草稿队列与每晚复盘">
         <div class="x-card" aria-labelledby="heading-drafts">
           <div class="section-head">
@@ -173,6 +191,7 @@
       <span id="footer-line">Zero-server · data/x-ops.json · last sync --:--:--</span>
       <a href="./legacy/">旧版 AI 工厂看板（已归档）</a>
       <a href="./data/x-ops.json">data/x-ops.json</a>
+      <a href="./data/trends.json">data/trends.json</a>
     </footer>
   </div>
 </body>
