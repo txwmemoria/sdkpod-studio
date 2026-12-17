@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "_readme": "studio.sdkpod.com 首页 @oom_dev X 运营看板的唯一数据源。字段说明见 data/x-ops.schema.json 与 README.md。所有数字必须来自 X API 实际抓取或人工核实的记录，不得编造。日期按北京时间 (UTC+8) 记录为 YYYY-MM-DD；时间戳保留 X 返回的 UTC ISO 字符串，页面会转成浏览器本地时区显示。",
-  "updatedAt": "2026-12-16T17:35:00Z",
+  "updatedAt": "2026-12-17T12:54:23Z",
   "account": {
     "username": "oom_dev",
     "userId": "54071447",
     "displayName": "OutofMemory",
-    "verified": true,
+    "verified": false,
     "url": "https://x.com/oom_dev",
-    "fetchedAt": "2026-12-16T17:35:00Z",
-    "followers": 128,
-    "following": 166,
-    "posts": 593,
+    "fetchedAt": "2026-12-17T12:54:23Z",
+    "followers": 129,
+    "following": 168,
+    "posts": 596,
     "likes": 73,
     "listed": 1,
     "media": 30
@@ -88,8 +88,8 @@
       },
       {
         "date": "2026-12-17",
-        "followers": 128,
-        "following": 166,
+        "followers": 129,
+        "following": 168,
         "source": "X API get_users_by_username"
       }
     ],
@@ -97,16 +97,42 @@
     "targetNote": "目标曲线尚未设定。可按 {\"date\":\"YYYY-MM-DD\",\"followers\":N} 追加计划值，页面会画成虚线。"
   },
   "posts": {
-    "fetchedAt": "2026-12-16T17:35:00Z",
+    "fetchedAt": "2026-12-17T12:54:23Z",
     "scope": "最近原创帖（不含回复和转推），来自 X API get_users_posts",
     "items": [
+      {
+        "id": "2133524743278268856",
+        "url": "https://x.com/oom_dev/status/2133524743278268856",
+        "createdAt": "2026-12-17T11:28:32.000Z",
+        "type": "post",
+        "text": "x中文区，大部分帖子一股AI味，一眼就看出来了，还是很怀念古老的论坛和bbs时代",
+        "impressions": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "2133499835819217194",
+        "url": "https://x.com/oom_dev/status/2133499835819217194",
+        "createdAt": "2026-12-17T09:49:34.000Z",
+        "type": "post",
+        "text": "用多个 Agent 组队开发，我发现活干得不一定比单个 Agent 好，Token 却消耗了很多。\n\n和人类组织一样，参与的人越多，沟通成本越高。\n\n最近做了几轮优化：\n\n- 减少队长中转，成员直接交接\n- 测试与审查并行，集中返工\n- 复用已有结果，减少重复执行\n- 精简 Agent Instructions",
+        "impressions": 5,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "bookmarks": 0
+      },
       {
         "id": "2133174887867204020",
         "url": "https://x.com/oom_dev/status/2133174887867204020",
         "createdAt": "2026-12-16T12:18:20.000Z",
         "type": "post",
         "text": "今天用了5亿多token，几个小目标达成了",
-        "impressions": 8,
+        "impressions": 12,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -119,7 +145,7 @@
         "createdAt": "2026-12-16T11:58:33.000Z",
         "type": "post",
         "text": "Anthropic 内部，同时在跑的 agent 已经比员工多好几倍了。\n\n刚读完 The Anthropic Institute 的报告，几个数挺直观：\n· 10 月同时约 4.3 万个 agent 在跑，员工约 5,300 人\n· 在 10 个以上团队里工作的 agent 占比，3 月 1% → 10 月 72%\n· 相当于人干一周以上的活，在 agent 产出里从 4% 涨到约 70%",
-        "impressions": 6,
+        "impressions": 10,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -132,7 +158,7 @@
         "createdAt": "2026-12-12T00:43:47.000Z",
         "type": "post",
         "text": "双金橙，运气爆棚。话说狂野宇宙战也太好玩了",
-        "impressions": 17,
+        "impressions": 21,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -145,7 +171,7 @@
         "createdAt": "2026-12-11T11:29:51.000Z",
         "type": "post",
         "text": "grob bot，用自定义头像，bot在工作时，头像会有动画效果，这个细节可太好了。",
-        "impressions": 15,
+        "impressions": 18,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -158,7 +184,7 @@
         "createdAt": "2026-12-10T14:05:42.000Z",
         "type": "post",
         "text": "中央经济工作会议12月9日至10日在北京举行，本次会议要求2027年“实施更加积极有效的财政政策”。",
-        "impressions": 20,
+        "impressions": 23,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -235,8 +261,8 @@
         "url": "https://x.com/oom_dev/status/2128823677508559045",
         "createdAt": "2026-12-04T12:08:11.000Z",
         "type": "article",
-        "text": "【文章】从带团队到带 AI：一个前架构师的 AI Native 复盘",
-        "impressions": 104,
+        "text": "【文章】从带团队到带 AI：一个前架构师的 AI  Native 复盘",
+        "impressions": 108,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -327,7 +353,7 @@
         "createdAt": "2026-12-02T11:45:11.000Z",
         "type": "article",
         "text": "【文章】多订了一个 Grok 不想浪费，我让两个 Bot 靠 GitHub Issue 互相派活",
-        "impressions": 41,
+        "impressions": 42,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -393,19 +419,6 @@
         "type": "post",
         "text": "OpenCode出了iPhone和iPad配套应用，免费的，刚上架，需要iOS 26。\n\n不是手机里单独跑一个agent，得电脑或服务器上先开着OpenCode V2，扫一个五分钟就过期的码配对。人出门了也能补一句提示、点一下权限。\n\n代码让它写，能跑就行，这种遥控够用了。",
         "impressions": 41,
-        "likes": 0,
-        "replies": 0,
-        "reposts": 0,
-        "quotes": 0,
-        "bookmarks": 0
-      },
-      {
-        "id": "2127663935189086559",
-        "url": "https://x.com/oom_dev/status/2127663935189086559",
-        "createdAt": "2026-12-01T07:19:46.000Z",
-        "type": "quote",
-        "text": "这波 GPU 租金跳水，我不觉得是 AI 需求见顶的信号。\n\n降得最狠的是东南亚那批多年期合约，30%到40%，原因是11月19号的新规不让海外机房随便给中国客户供算力，原本给他们预留的 Blackwell 一下子全回到市场上。按 The Information",
-        "impressions": 56,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -507,10 +520,37 @@
   },
   "drafts": {
     "note": "草稿队列，待填。每条草稿格式：{\"id\":\"d-001\",\"plannedDate\":\"YYYY-MM-DD\",\"topic\":\"\",\"text\":\"\",\"format\":\"post|article|quote\",\"status\":\"idea|draft|approved|posted\",\"postedUrl\":null}。发布仍由本人手动完成。",
-    "items": []
+    "items": [
+      {
+        "id": "d-001",
+        "plannedDate": "2026-12-18",
+        "topic": "一个人做产品的取舍",
+        "text": "一个人做产品，进度经常不是卡在写代码上，是卡在今天到底先改哪一处。我现在的做法很土：列出来，只留一件，做完再看下一件。",
+        "format": "post",
+        "status": "idea",
+        "postedUrl": null
+      },
+      {
+        "id": "d-002",
+        "plannedDate": "2026-12-18",
+        "topic": "工具和产品",
+        "text": "独立开发最容易骗自己的地方，是把工具换了一轮，就觉得产品往前走了。工具是帮手，用户打开的还是那个页面。",
+        "format": "post",
+        "status": "idea",
+        "postedUrl": null
+      }
+    ]
   },
   "nightly": {
     "note": "每晚 21:00 复盘记录，待填。每条格式：{\"date\":\"YYYY-MM-DD\",\"bestPostId\":null,\"followersDelta\":null,\"summary\":\"\",\"tomorrowPlan\":\"\"}",
-    "reviews": []
+    "reviews": [
+      {
+        "date": "2026-12-17",
+        "bestPostId": "2127774095924498858",
+        "followersDelta": 3,
+        "summary": "粉丝 129，较 12 月 16 日记录的 126 增加 3。今天北京时间发了 2 条原创：17:49 多 Agent 协作，19:28 吐槽中文区 AI 味。恢复期规则是每天最多 1 条原创，今天超了。近期曝光最高的是文章《存款167万亿，为什么消费还是热不起来》，120 次浏览，赞 0，回复 0，收藏 0。",
+        "tomorrowPlan": "明天只发 1 条干净原创，不带链接，不求互动；主动回复继续暂停，等复核结果。可从草稿 d-001、d-002 里选一条。"
+      }
+    ]
   }
 }
