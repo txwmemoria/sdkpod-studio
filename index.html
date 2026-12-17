@@ -15,180 +15,226 @@
   <script type="module" src="./assets/app.js"></script>
 </head>
 <body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-name">SDK PODS<span class="brand-sep" aria-hidden="true">·</span><span class="brand-sub">X 运营看板</span></h1>
+        <a class="brand-handle" href="https://x.com/oom_dev" target="_blank" rel="noopener noreferrer">@oom_dev</a>
+      </div>
+
+      <nav class="section-nav" aria-label="页面分区">
+        <a href="#sec-overview">概览</a>
+        <a href="#sec-followers">粉丝</a>
+        <a href="#sec-posts">帖子</a>
+        <a href="#sec-benchmarks">参考帖</a>
+        <a href="#trends-section">选题雷达</a>
+        <a href="#sec-drafts">草稿与复盘</a>
+      </nav>
+
+      <div class="live-controls" aria-label="数据同步状态">
+        <span id="live-status" class="live-pill is-live" role="status" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="live-status-text">已同步</span>
+        </span>
+        <span class="poll-text">
+          下次检查 <span id="poll-countdown" class="mono">60s</span>
+        </span>
+        <button id="refresh-btn" type="button" class="refresh-btn" aria-label="立即刷新数据">
+          <svg class="refresh-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.45-3.72M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="refresh-label">刷新</span>
+        </button>
+        <span id="live-clock" class="clock mono" aria-label="本地时间">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
   <div class="app-shell">
-    <header class="top-header" role="banner">
-      <div class="header-primary">
-        <div class="brand">
-          <h1 class="brand-name">SDK PODS · X OPS</h1>
-          <a class="brand-handle mono" href="https://x.com/oom_dev" target="_blank" rel="noopener noreferrer">@oom_dev</a>
-        </div>
-
-        <div class="live-controls" aria-label="数据同步状态">
-          <span id="live-status" class="live-pill is-live" role="status" aria-live="polite">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="live-status-text">SYNCED</span>
-          </span>
-          <span class="poll-text">
-            下次检查 <span id="poll-countdown" class="mono">60s</span>
-          </span>
-          <button id="refresh-btn" type="button" class="refresh-btn" aria-label="立即刷新数据">
-            <svg class="refresh-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M13.5 8a5.5 5.5 0 1 1-1.45-3.72M13.5 2.5v2.75h-2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="refresh-label">刷新</span>
-          </button>
-          <span id="live-clock" class="clock mono" aria-label="本地时间">--:--:--</span>
-        </div>
-      </div>
-
-      <div class="header-kpis" aria-label="核心指标">
-        <div class="kpi-pill">
-          <span class="kpi-label">粉丝</span>
-          <span id="kpi-followers" class="kpi-value mono is-emerald">--</span>
-        </div>
-        <div class="kpi-pill">
-          <span class="kpi-label">关注</span>
-          <span id="kpi-following" class="kpi-value mono">--</span>
-        </div>
-        <div class="kpi-pill">
-          <span class="kpi-label">帖子</span>
-          <span id="kpi-posts" class="kpi-value mono">--</span>
-        </div>
-        <div class="kpi-pill">
-          <span class="kpi-label">状态</span>
-          <span id="kpi-phase" class="kpi-value kpi-phase mono">--</span>
-        </div>
-      </div>
-    </header>
-
     <div id="signal-banner" class="signal-banner hidden" role="alert" aria-live="assertive">
       <div class="signal-banner-main">
         <span class="signal-dot" aria-hidden="true"></span>
-        <span class="signal-code mono">SIGNAL LOST</span>
+        <span class="signal-code">同步失败</span>
         <span id="signal-detail" class="signal-detail">无法获取 data/x-ops.json，当前保留上次同步数据。</span>
       </div>
     </div>
 
     <main class="main-content xops-main">
-      <section class="xops-grid-2" aria-label="账号概览与恢复状态">
-        <div class="x-card" aria-labelledby="heading-overview">
-          <div class="section-head">
-            <h2 id="heading-overview" class="section-title">账号概览</h2>
-            <span id="overview-meta" class="section-meta">--</span>
+      <!-- 概览 -->
+      <section class="page-section" id="sec-overview" aria-labelledby="group-overview">
+        <div class="group-head">
+          <h2 id="group-overview" class="group-title">概览</h2>
+          <span id="overview-meta" class="section-meta">--</span>
+        </div>
+
+        <div class="kpi-strip" aria-label="核心指标">
+          <div class="kpi">
+            <span class="kpi-label">粉丝</span>
+            <span id="kpi-followers" class="kpi-value">--</span>
           </div>
-          <div id="overview-stats" class="stat-grid"></div>
-          <div class="milestone-block">
-            <div class="sub-head">
-              <span class="sub-title">目标里程碑</span>
+          <div class="kpi">
+            <span class="kpi-label">关注</span>
+            <span id="kpi-following" class="kpi-value">--</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">帖子</span>
+            <span id="kpi-posts" class="kpi-value">--</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">喜欢</span>
+            <span id="kpi-likes" class="kpi-value">--</span>
+          </div>
+          <div class="kpi kpi-status">
+            <span class="kpi-label">账号状态</span>
+            <span id="kpi-phase" class="kpi-value kpi-phase">--</span>
+          </div>
+        </div>
+
+        <div class="xops-grid-2">
+          <div class="x-card" aria-labelledby="heading-overview">
+            <div class="section-head">
+              <h3 id="heading-overview" class="section-title">目标里程碑</h3>
               <span id="milestone-next" class="section-meta">--</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="距离下一里程碑的进度" id="milestone-progress">
-              <div id="milestone-bar" class="progress-fill"></div>
+            <div class="milestone-block">
+              <div class="progress-track" role="progressbar" aria-label="距离下一里程碑的进度" id="milestone-progress">
+                <div id="milestone-bar" class="progress-fill"></div>
+              </div>
+              <ol id="milestone-list" class="milestone-list"></ol>
             </div>
-            <ol id="milestone-list" class="milestone-list"></ol>
+            <dl id="overview-stats" class="mini-stats" aria-label="其他账号数据"></dl>
+          </div>
+
+          <div class="x-card" aria-labelledby="heading-recovery">
+            <div class="section-head">
+              <h3 id="heading-recovery" class="section-title">恢复期状态</h3>
+              <span id="recovery-badge" class="x-badge is-amber">--</span>
+            </div>
+            <p id="recovery-summary" class="x-text"></p>
+            <div id="recovery-review" class="review-line"></div>
+            <ul id="recovery-rules" class="rule-list"></ul>
           </div>
         </div>
+      </section>
 
-        <div class="x-card" aria-labelledby="heading-recovery">
+      <!-- 粉丝 -->
+      <section class="page-section" id="sec-followers" aria-labelledby="group-followers">
+        <div class="group-head">
+          <h2 id="group-followers" class="group-title">粉丝增长</h2>
+        </div>
+        <div class="x-card" aria-labelledby="heading-followers">
           <div class="section-head">
-            <h2 id="heading-recovery" class="section-title">恢复期状态</h2>
-            <span id="recovery-badge" class="x-badge is-amber">--</span>
+            <h3 id="heading-followers" class="section-title">每日粉丝追踪</h3>
+            <span id="followers-meta" class="section-meta">--</span>
           </div>
-          <p id="recovery-summary" class="x-text"></p>
-          <div id="recovery-review" class="review-line"></div>
-          <ul id="recovery-rules" class="rule-list"></ul>
-        </div>
-      </section>
-
-      <section class="x-card" aria-labelledby="heading-followers">
-        <div class="section-head">
-          <h2 id="heading-followers" class="section-title">每日粉丝追踪</h2>
-          <span id="followers-meta" class="section-meta">--</span>
-        </div>
-        <div id="followers-chart" class="chart-wrap"></div>
-        <div class="chart-legend">
-          <span><i class="legend-swatch is-actual"></i>实际粉丝</span>
-          <span id="legend-target" class="hidden"><i class="legend-swatch is-target"></i>目标曲线</span>
-          <span><i class="legend-swatch is-goal"></i>里程碑</span>
-        </div>
-        <div class="table-wrap">
-          <table class="x-table" id="followers-table">
-            <thead><tr><th>日期（北京时间）</th><th class="num">粉丝</th><th class="num">较上次</th><th class="num">关注</th><th>来源</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p id="target-note" class="x-note"></p>
-      </section>
-
-      <section class="x-card" aria-labelledby="heading-posts">
-        <div class="section-head">
-          <h2 id="heading-posts" class="section-title">帖子表现</h2>
-          <div class="segmented-control" role="tablist" aria-label="帖子排序">
-            <button type="button" class="seg-btn is-active" data-sort="date" role="tab" aria-selected="true">按时间</button>
-            <button type="button" class="seg-btn" data-sort="impressions" role="tab" aria-selected="false">按浏览</button>
-            <button type="button" class="seg-btn" data-sort="engagement" role="tab" aria-selected="false">按互动</button>
+          <div id="followers-chart" class="chart-wrap"></div>
+          <div class="chart-legend">
+            <span><i class="legend-swatch is-actual"></i>实际粉丝</span>
+            <span id="legend-target" class="hidden"><i class="legend-swatch is-target"></i>目标曲线</span>
+            <span><i class="legend-swatch is-goal"></i>里程碑</span>
           </div>
-        </div>
-        <p id="posts-meta" class="x-note"></p>
-        <div class="table-wrap">
-          <table class="x-table" id="posts-table">
-            <thead>
-              <tr>
-                <th>时间</th><th>内容</th><th>类型</th>
-                <th class="num">浏览</th><th class="num">赞</th><th class="num">回复</th><th class="num">转发</th><th class="num">收藏</th><th>链接</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <details class="fold">
+            <summary>每日记录明细</summary>
+            <div class="table-wrap">
+              <table class="x-table" id="followers-table">
+                <thead><tr><th>日期（北京时间）</th><th class="num">粉丝</th><th class="num">较上次</th><th class="num">关注</th><th>来源</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+          <p id="target-note" class="x-note"></p>
         </div>
       </section>
 
-      <section class="x-card" aria-labelledby="heading-benchmarks">
-        <div class="section-head">
-          <h2 id="heading-benchmarks" class="section-title">参考帖 Benchmark</h2>
-          <span id="benchmarks-meta" class="section-meta">--</span>
+      <!-- 帖子 -->
+      <section class="page-section" id="sec-posts" aria-labelledby="group-posts">
+        <div class="group-head">
+          <h2 id="group-posts" class="group-title">内容表现</h2>
         </div>
-        <div id="benchmarks-grid" class="bench-grid"></div>
-      </section>
 
-      <section class="x-card trends-card" id="trends-section" aria-labelledby="heading-trends">
-        <div class="section-head">
-          <div class="trends-heading">
-            <h2 id="heading-trends" class="section-title">近 30 天热点选题雷达</h2>
-            <span class="trends-sub">30-Day Trend &amp; Topic Radar · last30days</span>
-          </div>
-          <span id="trends-updated" class="section-meta">--</span>
-        </div>
-        <div class="trends-filters">
-          <div id="trends-topic-tabs" class="segmented-control trends-tabs" role="tablist" aria-label="按主题筛选"></div>
-          <div id="trends-platform-pills" class="pill-group" role="group" aria-label="按平台筛选"></div>
-        </div>
-        <p id="trends-schedule" class="x-note"></p>
-        <div id="trends-body" class="trends-body" aria-live="polite">
-          <div class="empty-state"><div class="empty-title">正在加载热点雷达…</div></div>
-        </div>
-      </section>
-
-      <section class="xops-grid-2" aria-label="草稿队列与每晚复盘">
-        <div class="x-card" aria-labelledby="heading-drafts">
+        <div class="x-card" aria-labelledby="heading-posts">
           <div class="section-head">
-            <h2 id="heading-drafts" class="section-title">草稿队列</h2>
-            <span id="drafts-count" class="section-meta">0</span>
+            <h3 id="heading-posts" class="section-title">帖子表现</h3>
+            <div class="segmented-control" role="tablist" aria-label="帖子排序">
+              <button type="button" class="seg-btn is-active" data-sort="date" role="tab" aria-selected="true">按时间</button>
+              <button type="button" class="seg-btn" data-sort="impressions" role="tab" aria-selected="false">按浏览</button>
+              <button type="button" class="seg-btn" data-sort="engagement" role="tab" aria-selected="false">按互动</button>
+            </div>
           </div>
-          <div id="drafts-list"></div>
+          <p id="posts-meta" class="x-note"></p>
+          <div class="table-wrap">
+            <table class="x-table posts-table" id="posts-table">
+              <thead>
+                <tr>
+                  <th>时间</th><th>内容</th><th>类型</th>
+                  <th class="num">浏览</th><th class="num">赞</th><th class="num">回复</th><th class="num">转发</th><th class="num">收藏</th><th>链接</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button type="button" id="posts-more" class="more-btn hidden" aria-controls="posts-table" aria-expanded="false">展开全部</button>
         </div>
-        <div class="x-card" aria-labelledby="heading-nightly">
+
+        <div class="x-card" id="sec-benchmarks" aria-labelledby="heading-benchmarks">
           <div class="section-head">
-            <h2 id="heading-nightly" class="section-title">每晚 21:00 复盘</h2>
-            <span id="nightly-count" class="section-meta">0</span>
+            <h3 id="heading-benchmarks" class="section-title">参考帖 Benchmark</h3>
+            <span id="benchmarks-meta" class="section-meta">--</span>
           </div>
-          <div id="nightly-list"></div>
+          <div id="benchmarks-grid" class="bench-grid"></div>
+        </div>
+      </section>
+
+      <!-- 选题雷达 -->
+      <section class="page-section" aria-labelledby="group-trends">
+        <div class="group-head">
+          <h2 id="group-trends" class="group-title">选题雷达</h2>
+        </div>
+        <div class="x-card trends-card" id="trends-section" aria-labelledby="heading-trends">
+          <div class="section-head">
+            <div class="trends-heading">
+              <h3 id="heading-trends" class="section-title">近 30 天热点选题雷达</h3>
+              <span class="trends-sub">last30days</span>
+            </div>
+            <span id="trends-updated" class="section-meta">--</span>
+          </div>
+          <div class="trends-filters">
+            <div id="trends-topic-tabs" class="segmented-control trends-tabs" role="tablist" aria-label="按主题筛选"></div>
+            <div id="trends-platform-pills" class="pill-group" role="group" aria-label="按平台筛选"></div>
+          </div>
+          <p id="trends-schedule" class="x-note"></p>
+          <div id="trends-body" class="trends-body" aria-live="polite">
+            <div class="empty-state"><div class="empty-title">正在加载热点雷达…</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 草稿与复盘 -->
+      <section class="page-section" id="sec-drafts" aria-labelledby="group-drafts">
+        <div class="group-head">
+          <h2 id="group-drafts" class="group-title">草稿与复盘</h2>
+        </div>
+        <div class="xops-grid-2">
+          <div class="x-card" aria-labelledby="heading-drafts">
+            <div class="section-head">
+              <h3 id="heading-drafts" class="section-title">草稿队列</h3>
+              <span id="drafts-count" class="section-meta">0</span>
+            </div>
+            <div id="drafts-list"></div>
+          </div>
+          <div class="x-card" aria-labelledby="heading-nightly">
+            <div class="section-head">
+              <h3 id="heading-nightly" class="section-title">每晚 21:00 复盘</h3>
+              <span id="nightly-count" class="section-meta">0</span>
+            </div>
+            <div id="nightly-list"></div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span id="footer-line">Zero-server · data/x-ops.json · last sync --:--:--</span>
+      <span id="footer-line">data/x-ops.json · 上次同步 --:--:--</span>
       <a href="./legacy/">旧版 AI 工厂看板（已归档）</a>
       <a href="./data/x-ops.json">data/x-ops.json</a>
       <a href="./data/trends.json">data/trends.json</a>

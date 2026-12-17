@@ -8,7 +8,8 @@ const DATA_URL = './data/x-ops.json';
 const POLL_INTERVAL_SEC = 60;
 const BEIJING_TZ = 'Asia/Shanghai';
 
-const state = { data: null, lastSync: null, countdown: POLL_INTERVAL_SEC, fetching: false, sort: 'date' };
+const state = { data: null, lastSync: null, countdown: POLL_INTERVAL_SEC, fetching: false, sort: 'date', postsExpanded: false };
+const POSTS_PREVIEW = 8;
 
 const $ = (id) => document.getElementById(id);
 
@@ -71,7 +72,7 @@ function updateClock() {
 
 function setSignal(lost, detail) {
   $('live-status').className = `live-pill ${lost ? 'is-lost' : 'is-live'}`;
-  $('live-status-text').textContent = lost ? 'SIGNAL LOST' : 'SYNCED';
+  $('live-status-text').textContent = lost ? '同步失败' : '已同步';
   $('signal-banner').classList.toggle('hidden', !lost);
   if (detail) $('signal-detail').textContent = detail;
 }
@@ -84,6 +85,7 @@ function renderHeader(d) {
   $('kpi-following').textContent = fmtNum(a.following);
   $('kpi-posts').textContent = fmtNum(a.posts);
   $('kpi-phase').textContent = d.recovery?.phaseLabel || d.recovery?.phase || '--';
+  $('kpi-likes').textContent = fmtNum(a.likes);
 }
 
 function renderOverview(d) {
@@ -91,13 +93,11 @@ function renderOverview(d) {
   $('overview-meta').textContent = `抓取于 ${fmtDateTime(a.fetchedAt)}`;
   const grid = $('overview-stats');
   grid.replaceChildren();
-  const stats = [
-    ['粉丝', a.followers], ['关注', a.following], ['帖子总数', a.posts],
-    ['喜欢', a.likes], ['被列入列表', a.listed], ['媒体', a.media],
-  ];
+  // 粉丝 / 关注 / 帖子 / 喜欢 already appear in the KPI strip above; only show the extras here.
+  const stats = [['被列入列表', a.listed], ['媒体', a.media]];
   for (const [label, value] of stats) {
-    const box = el('div', 'stat');
-    box.append(el('span', 'stat-label', label), el('span', 'stat-value mono', fmtNum(value)));
+    const box = el('div', 'mini-stat');
+    box.append(el('dt', 'mini-stat-label', label), el('dd', 'mini-stat-value', fmtNum(value)));
     grid.append(box);
   }
 
@@ -286,6 +286,18 @@ function renderPosts(d) {
     tr.append(linkTd);
     tbody.append(tr);
   }
+  updatePostsMore(items.length);
+}
+
+function updatePostsMore(total) {
+  const btn = $('posts-more');
+  if (!btn) return;
+  const rows = [...$('posts-table').querySelectorAll('tbody tr')];
+  const collapsible = total > POSTS_PREVIEW;
+  btn.classList.toggle('hidden', !collapsible);
+  rows.forEach((tr, i) => tr.classList.toggle('is-collapsed', collapsible && !state.postsExpanded && i >= POSTS_PREVIEW));
+  btn.textContent = state.postsExpanded ? '收起，只看前 ' + POSTS_PREVIEW + ' 条' : `展开全部 ${total} 条`;
+  btn.setAttribute('aria-expanded', String(state.postsExpanded));
 }
 
 function renderBenchmarks(d) {
@@ -384,7 +396,7 @@ function renderAll() {
   renderDrafts(d);
   renderNightly(d);
   const sync = state.lastSync ? localTimeFmt.format(state.lastSync) : '--:--:--';
-  $('footer-line').textContent = `Zero-server · data/x-ops.json（数据更新于 ${fmtDateTime(d.updatedAt)}）· last sync ${sync}`;
+  $('footer-line').textContent = `data/x-ops.json（数据更新于 ${fmtDateTime(d.updatedAt)}）· 上次同步 ${sync}`;
 }
 
 async function fetchData() {
@@ -410,6 +422,11 @@ async function fetchData() {
 
 function init() {
   $('refresh-btn').addEventListener('click', () => { fetchData(); fetchTrends(); });
+  $('posts-more')?.addEventListener('click', () => {
+    state.postsExpanded = !state.postsExpanded;
+    updatePostsMore($('posts-table').querySelectorAll('tbody tr').length);
+  });
+  initSectionNav();
   for (const btn of document.querySelectorAll('.seg-btn[data-sort]')) {
     btn.addEventListener('click', () => {
       state.sort = btn.dataset.sort;
@@ -439,7 +456,8 @@ function init() {
 
 const TRENDS_URL = './data/trends.json';
 const TREND_PLATFORMS = ['iOS', 'X', '小红书', 'YouTube'];
-const trendsState = { data: null, topic: 'all', platform: 'all', error: null };
+const trendsState = { data: null, topic: 'all', platform: 'all', error: null, expanded: new Set() };
+const TREND_PREVIEW = 4;
 
 const beijingDateTimeFmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: BEIJING_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
@@ -553,8 +571,8 @@ function renderTrends() {
     const ol = el('ol', 'trend-angles');
     for (const a of t.angles || []) ol.append(el('li', null, a));
     angles.append(ol);
-    const src = el('div', 'trend-block');
-    src.append(el('span', 'trend-block-title', '数据来源'));
+    const src = el('details', 'trend-block trend-sources-fold');
+    src.append(el('summary', 'trend-block-title', '数据来源与检索说明'));
     const srcBody = el('div', 'trend-sources');
     srcBody.append(el('div', 'src-used', `已覆盖：${(t.sourcesUsed || []).join('、') || '--'}`));
     if ((t.sourcesLimited || []).length) {
@@ -568,9 +586,23 @@ function renderTrends() {
     box.append(cols);
 
     const grid = el('div', 'trend-items');
-    for (const it of items) grid.append(trendItemCard(it));
+    const key = `${t.id}|${trendsState.platform}`;
+    const expanded = trendsState.expanded.has(key);
+    const visible = expanded ? items : items.slice(0, TREND_PREVIEW);
+    for (const it of visible) grid.append(trendItemCard(it));
     if (!items.length) grid.append(el('div', 'trend-empty', '该主题暂无条目'));
     box.append(grid);
+    if (items.length > TREND_PREVIEW) {
+      const more = el('button', 'more-btn trend-more', expanded ? '收起' : `展开其余 ${items.length - TREND_PREVIEW} 条热点`);
+      more.type = 'button';
+      more.setAttribute('aria-expanded', String(expanded));
+      more.addEventListener('click', () => {
+        if (expanded) trendsState.expanded.delete(key); else trendsState.expanded.add(key);
+        renderTrends();
+        if (expanded) box.scrollIntoView({ block: 'nearest' });
+      });
+      box.append(more);
+    }
     body.append(box);
   }
   if (!shown && !body.children.length) {
@@ -594,3 +626,35 @@ async function fetchTrends() {
 
 
 init();
+
+/* ---------- Section nav highlight ---------- */
+
+function initSectionNav() {
+  const links = [...document.querySelectorAll('.section-nav a')];
+  if (!links.length) return;
+  const targets = links
+    .map((a) => ({ a, sec: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((x) => x.sec);
+  const update = () => {
+    const topbarH = document.querySelector('.topbar')?.offsetHeight || 0;
+    const line = topbarH + window.innerHeight * 0.25;
+    let current = targets[0];
+    for (const t of targets) if (t.sec.getBoundingClientRect().top <= line) current = t;
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+    for (const t of targets) {
+      const on = t === current;
+      t.a.classList.toggle('is-active', on);
+      if (on) t.a.setAttribute('aria-current', 'location'); else t.a.removeAttribute('aria-current');
+    }
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', update);
+  update();
+}
