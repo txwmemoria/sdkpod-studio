@@ -1,34 +1,41 @@
 /* ==========================================================================
    SDK PODS · X OPS — @oom_dev X operations dashboard (studio.sdkpod.com)
-   Shares the base theme with legacy/assets/styles.css (dark, calm console).
+   Light theme: soft off-white background, white cards, charcoal text (astigmatism-friendly).
    ========================================================================== */
 
 :root {
-  --bg: #07090f;
-  --panel: #0b0f19;
-  --panel-elevated: #0d1220;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.14);
+  color-scheme: light;
 
-  --text-primary: #e8ecf4;
-  --text-secondary: #8b95a8;
-  --text-muted: #566074;
+  --bg: #F7F8FA;
+  --panel: #FFFFFF;
+  --panel-elevated: #F8FAFC;
+  --border: #E4E7EC;
+  --border-hover: #CBD2D9;
+  --hover-row: #F3F5F8;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 
-  --emerald: #34d399;
-  --emerald-soft: rgba(52, 211, 153, 0.12);
-  --emerald-border: rgba(52, 211, 153, 0.28);
+  --text-primary: #1F2937;
+  --text-secondary: #52606D;
+  --text-muted: #52606D;
 
-  --amber: #f59e0b;
-  --amber-bright: #fbbf24;
-  --amber-soft: rgba(245, 158, 11, 0.10);
-  --amber-border: rgba(245, 158, 11, 0.30);
+  --emerald: #047857;
+  --emerald-soft: #ECFDF5;
+  --emerald-border: #A7F3D0;
+  --emerald-line: #059669;
 
-  --cyan: #22d3ee;
-  --cyan-soft: rgba(34, 211, 238, 0.10);
-  --cyan-border: rgba(34, 211, 238, 0.28);
+  --amber: #B45309;
+  --amber-bright: #92400E;
+  --amber-soft: #FFFBEB;
+  --amber-border: #FCD9A0;
 
-  --rose: #fb7185;
-  --grey-soft: rgba(255, 255, 255, 0.05);
+  --cyan: #155E75;
+  --cyan-soft: #ECFEFF;
+  --cyan-border: #A5E3EF;
+
+  --rose: #BE123C;
+  --grey-soft: #E4E7EC;
+  --scrollbar-thumb: #CBD2D9;
+  --scrollbar-thumb-hover: #9AA5B1;
 
   --font-sans: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -52,10 +59,6 @@ html, body {
   padding: 0;
   min-height: 100%;
   background-color: var(--bg);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 48px 48px;
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -111,7 +114,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   background: var(--panel); border: 1px solid var(--border);
   color: var(--text-primary); font: inherit; font-size: var(--text-xs); cursor: pointer;
 }
-.refresh-btn:hover { border-color: var(--border-hover); }
+.refresh-btn:hover { border-color: var(--border-hover); background: var(--panel-elevated); }
 .refresh-icon { width: 13px; height: 13px; }
 .clock { color: var(--text-secondary); }
 
@@ -129,7 +132,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .signal-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   padding: 12px 18px;
-  background: rgba(245, 158, 11, 0.08);
+  background: var(--amber-soft);
   border: 1px solid var(--amber-border);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
@@ -145,6 +148,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .x-card {
   background: var(--panel);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 20px;
@@ -221,7 +225,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .x-table th, .x-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 .x-table th { color: var(--text-secondary); font-weight: 500; font-size: var(--text-xs); background: var(--panel-elevated); white-space: nowrap; }
 .x-table tbody tr:last-child td { border-bottom: 0; }
-.x-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+.x-table tbody tr:hover td { background: var(--hover-row); }
 .x-table .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .x-table .nowrap { white-space: nowrap; color: var(--text-secondary); font-family: var(--font-mono); font-size: var(--text-xs); }
 .x-table .post-text { min-width: 260px; max-width: 620px; white-space: pre-line; }
@@ -282,3 +286,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (prefers-reduced-motion: reduce) {
   .progress-fill { transition: none; }
 }
+
+/* ---------- Scrollbars (light) ---------- */
+html { scrollbar-color: var(--scrollbar-thumb) var(--bg); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+::selection { background: #D6EEF5; color: var(--text-primary); }

@@ -213,8 +213,8 @@ function drawChart(hist, target, milestones) {
   for (let i = 0; i <= ticks; i++) {
     const v = Math.round(yMin + ((yMax - yMin) * i) / ticks);
     const y = Y(v);
-    svg.append(svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: 'rgba(255,255,255,0.06)' }));
-    const t = svgEl('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', fill: '#566074', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
+    svg.append(svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#E4E7EC' }));
+    const t = svgEl('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', fill: '#52606D', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
     t.textContent = String(v);
     svg.append(t);
   }
@@ -223,8 +223,8 @@ function drawChart(hist, target, milestones) {
     if (!showGoalLine && nextGoal && m.followers >= nextGoal.followers) continue;
     if (m.followers < yMin || m.followers > yMax) continue;
     const y = Y(m.followers);
-    svg.append(svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#566074', 'stroke-dasharray': '2 5' }));
-    const t = svgEl('text', { x: W - R, y: y - 5, 'text-anchor': 'end', fill: '#8b95a8', 'font-size': 11 });
+    svg.append(svgEl('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#9AA5B1', 'stroke-dasharray': '2 5' }));
+    const t = svgEl('text', { x: W - R, y: y - 5, 'text-anchor': 'end', fill: '#52606D', 'font-size': 11 });
     t.textContent = m.label || String(m.followers);
     svg.append(t);
   }
@@ -234,25 +234,25 @@ function drawChart(hist, target, milestones) {
   for (let day = Math.ceil(xMin); day <= xMax; day += step) {
     const dt = new Date(day * dayMs);
     const label = `${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
-    const t = svgEl('text', { x: X(day), y: H - 10, 'text-anchor': 'middle', fill: '#566074', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
+    const t = svgEl('text', { x: X(day), y: H - 10, 'text-anchor': 'middle', fill: '#52606D', 'font-size': 11, 'font-family': 'JetBrains Mono, monospace' });
     t.textContent = label;
     svg.append(t);
   }
 
   if (target.length) {
     const pts = target.map((p) => `${X(toDay(p.date))},${Y(p.followers)}`).join(' ');
-    svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#22d3ee', 'stroke-width': 2, 'stroke-dasharray': '6 5' }));
+    svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#0E7490', 'stroke-width': 2, 'stroke-dasharray': '6 5' }));
   }
 
   const pts = hist.map((p) => `${X(toDay(p.date))},${Y(p.followers)}`).join(' ');
-  svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#34d399', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  svg.append(svgEl('polyline', { points: pts, fill: 'none', stroke: '#059669', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
   for (const p of hist) {
-    const c = svgEl('circle', { cx: X(toDay(p.date)), cy: Y(p.followers), r: 4.5, fill: '#07090f', stroke: '#34d399', 'stroke-width': 2.5 });
+    const c = svgEl('circle', { cx: X(toDay(p.date)), cy: Y(p.followers), r: 4.5, fill: '#FFFFFF', stroke: '#059669', 'stroke-width': 2.5 });
     const title = svgEl('title');
     title.textContent = `${p.date}：${p.followers} 粉`;
     c.append(title);
     svg.append(c);
-    const t = svgEl('text', { x: X(toDay(p.date)), y: Y(p.followers) - 10, 'text-anchor': 'middle', fill: '#e8ecf4', 'font-size': 12, 'font-family': 'JetBrains Mono, monospace' });
+    const t = svgEl('text', { x: X(toDay(p.date)), y: Y(p.followers) - 10, 'text-anchor': 'middle', fill: '#1F2937', 'font-size': 12, 'font-family': 'JetBrains Mono, monospace' });
     t.textContent = String(p.followers);
     svg.append(t);
   }
