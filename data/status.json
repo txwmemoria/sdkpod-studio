@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-17T11:25:42.601Z",
+    "updatedAt": "2026-12-18T15:31:46.772Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-17T09:23:54Z"
+      "updatedAt": "2026-12-18T15:31:09Z"
     },
     {
       "id": "bot2",
@@ -77,7 +77,7 @@
       "task": "已发布 7 集；ep02、ep03、ep04、ep06、ep12 制作中；ep01-v2、ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-17T09:23:54Z",
+      "updatedAt": "2026-12-18T15:31:09Z",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -204,16 +204,6 @@
       "priority": "high",
       "createdAt": "2026-12-15T16:59:59Z",
       "detail": "Ep17《你闻自己的屁，为啥不嫌臭？》+ 2026-12-15 数据复盘调整"
-    },
-    {
-      "id": "pr-91",
-      "title": "PR #91: [bot2] sync 2026-12-15 channel fixes + production rules",
-      "link": "https://github.com/txwmemoria/stick-ledger/pull/91",
-      "linkLabel": "打开 GitHub",
-      "agent": "bot2",
-      "priority": "high",
-      "createdAt": "2026-12-15T09:18:46Z",
-      "detail": "Sync of the 2026-12-15 Stick Ledger channel fixes and production rules for 1号 (Sunny). Do not merge without review."
     },
     {
       "id": "issue-89",
@@ -547,6 +537,12 @@
   ],
   "events": [
     {
+      "ts": "2026-12-18T15:31:09Z",
+      "agent": "bot2",
+      "level": "success",
+      "message": "PR #91 已合并：[bot2] sync 2026-12-15 channel fixes + production rules"
+    },
+    {
       "ts": "2026-12-16T06:12:59Z",
       "agent": "sunny",
       "level": "info",
@@ -779,12 +775,6 @@
       "agent": "sunny",
       "level": "info",
       "message": "派单 #74：[to-bot2] YouTube 现状同步：3% 涨薪集已发布但未入库，看板对不上"
-    },
-    {
-      "ts": "2026-12-09T03:29:07Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #72：[to-bot2] Ep13 定为泡澡手指起皱；15 个日常选题全部入库"
     }
   ],
   "links": [
