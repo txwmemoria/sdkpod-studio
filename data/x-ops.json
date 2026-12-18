@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "_readme": "studio.sdkpod.com 首页 @oom_dev X 运营看板的唯一数据源。字段说明见 data/x-ops.schema.json 与 README.md。所有数字必须来自 X API 实际抓取或人工核实的记录，不得编造。日期按北京时间 (UTC+8) 记录为 YYYY-MM-DD；时间戳保留 X 返回的 UTC ISO 字符串，页面会转成浏览器本地时区显示。",
-  "updatedAt": "2026-12-17T12:54:23Z",
+  "updatedAt": "2026-12-18T12:57:00Z",
   "account": {
     "username": "oom_dev",
     "userId": "54071447",
     "displayName": "OutofMemory",
     "verified": true,
     "url": "https://x.com/oom_dev",
-    "fetchedAt": "2026-12-17T12:54:23Z",
+    "fetchedAt": "2026-12-18T12:57:00Z",
     "followers": 129,
-    "following": 168,
+    "following": 169,
     "posts": 596,
     "likes": 73,
     "listed": 1,
@@ -91,13 +91,19 @@
         "followers": 129,
         "following": 168,
         "source": "X API get_users_by_username"
+      },
+      {
+        "date": "2026-12-18",
+        "followers": 129,
+        "following": 169,
+        "source": "X API get_users_by_id"
       }
     ],
     "target": [],
     "targetNote": "目标曲线尚未设定。可按 {\"date\":\"YYYY-MM-DD\",\"followers\":N} 追加计划值，页面会画成虚线。"
   },
   "posts": {
-    "fetchedAt": "2026-12-17T12:54:23Z",
+    "fetchedAt": "2026-12-18T12:57:00Z",
     "scope": "最近原创帖（不含回复和转推），来自 X API get_users_posts",
     "items": [
       {
@@ -106,7 +112,7 @@
         "createdAt": "2026-12-17T11:28:32.000Z",
         "type": "post",
         "text": "x中文区，大部分帖子一股AI味，一眼就看出来了，还是很怀念古老的论坛和bbs时代",
-        "impressions": 1,
+        "impressions": 3,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -119,7 +125,7 @@
         "createdAt": "2026-12-17T09:49:34.000Z",
         "type": "post",
         "text": "用多个 Agent 组队开发，我发现活干得不一定比单个 Agent 好，Token 却消耗了很多。\n\n和人类组织一样，参与的人越多，沟通成本越高。\n\n最近做了几轮优化：\n\n- 减少队长中转，成员直接交接\n- 测试与审查并行，集中返工\n- 复用已有结果，减少重复执行\n- 精简 Agent Instructions",
-        "impressions": 5,
+        "impressions": 7,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -132,7 +138,7 @@
         "createdAt": "2026-12-16T12:18:20.000Z",
         "type": "post",
         "text": "今天用了5亿多token，几个小目标达成了",
-        "impressions": 12,
+        "impressions": 13,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -145,7 +151,7 @@
         "createdAt": "2026-12-16T11:58:33.000Z",
         "type": "post",
         "text": "Anthropic 内部，同时在跑的 agent 已经比员工多好几倍了。\n\n刚读完 The Anthropic Institute 的报告，几个数挺直观：\n· 10 月同时约 4.3 万个 agent 在跑，员工约 5,300 人\n· 在 10 个以上团队里工作的 agent 占比，3 月 1% → 10 月 72%\n· 相当于人干一周以上的活，在 agent 产出里从 4% 涨到约 70%",
-        "impressions": 10,
+        "impressions": 11,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -549,6 +555,13 @@
         "bestPostId": "2127774095924498858",
         "followersDelta": 3,
         "summary": "粉丝 129，较 12 月 16 日记录的 126 增加 3。今天北京时间发了 2 条原创：17:49 多 Agent 协作，19:28 吐槽中文区 AI 味。恢复期规则是每天最多 1 条原创，今天超了。近期曝光最高的是文章《存款167万亿，为什么消费还是热不起来》，120 次浏览，赞 0，回复 0，收藏 0。",
+        "tomorrowPlan": "明天只发 1 条干净原创，不带链接，不求互动；主动回复继续暂停，等复核结果。可从草稿 d-001、d-002 里选一条。"
+      },
+      {
+        "date": "2026-12-18",
+        "bestPostId": "2127774095924498858",
+        "followersDelta": 0,
+        "summary": "粉丝 129，较 2026-12-17 记录的 129 持平。今天北京时间没有发原创帖。近期 25 条原创里浏览最高的仍是文章《存款167万亿，为什么消费还是热不起来》，120 次浏览，赞 0，回复 0，收藏 0。恢复期仍在，复核结果待出。",
         "tomorrowPlan": "明天只发 1 条干净原创，不带链接，不求互动；主动回复继续暂停，等复核结果。可从草稿 d-001、d-002 里选一条。"
       }
     ]
