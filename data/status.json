@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "factory": {
     "name": "SDK PODS · AI FACTORY",
-    "updatedAt": "2026-12-18T15:31:46.772Z",
+    "updatedAt": "2026-12-19T03:40:15.701Z",
     "status": "ONLINE"
   },
   "stations": [
@@ -56,7 +56,7 @@
       "task": "待命（GitHub Actions 自动同步看板）",
       "stage": "待命",
       "progress": 0,
-      "updatedAt": "2026-12-18T15:31:09Z"
+      "updatedAt": "2026-12-18T18:00:11+00:00"
     },
     {
       "id": "bot2",
@@ -74,10 +74,10 @@
       "name": "Stick Ledger",
       "role": "YouTube 视频工厂主线",
       "status": "RUNNING",
-      "task": "已发布 7 集；ep02、ep03、ep04、ep06、ep12 制作中；ep01-v2、ep13 待验收",
+      "task": "已发布 7 集；ep02、ep03、ep04、ep05、ep06 制作中；ep01-v2、ep13 待验收",
       "stage": "人工验收",
       "progress": 88,
-      "updatedAt": "2026-12-18T15:31:09Z",
+      "updatedAt": "2026-12-18T18:00:11+00:00",
       "link": "https://www.youtube.com/@stickledger"
     },
     {
@@ -351,22 +351,17 @@
     {
       "id": "ep05",
       "title": "The 4% Rule Is a Lesson From the Past, Not a Promise",
-      "status": "published",
-      "statusLabel": "已发布",
-      "stage": "published",
+      "status": "in_progress",
+      "statusLabel": "待验收",
+      "stage": "review",
       "words": 734,
       "shots": 45,
       "credits": 4414,
       "usd": 0.3,
-      "notes": "YouTube 已发布 (2026-12-09) · 含 Short",
       "links": [
         {
-          "label": "YouTube",
-          "url": "https://www.youtube.com/watch?v=vgbWrSFkXhQ"
-        },
-        {
-          "label": "Short",
-          "url": "https://www.youtube.com/shorts/jKnzT8y-8KM"
+          "label": "Issue #76",
+          "url": "https://github.com/txwmemoria/stick-ledger/issues/76"
         },
         {
           "label": "Calculator",
@@ -492,12 +487,22 @@
     {
       "id": "ep12",
       "title": "The Fed Raised Rates to 4.25%. Who Wins and Who Pays?",
-      "status": "in_progress",
-      "statusLabel": "待验收",
-      "stage": "review",
+      "status": "published",
+      "statusLabel": "已发布",
+      "stage": "published",
       "words": 767,
       "shots": 43,
-      "links": []
+      "notes": "YouTube 已发布 (2026-12-18) · 含 Short",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=v7iZiMVCVg8"
+        },
+        {
+          "label": "Short",
+          "url": "https://www.youtube.com/shorts/pz-6t4pH-Cs"
+        }
+      ]
     },
     {
       "id": "ep13",
@@ -536,6 +541,18 @@
     }
   ],
   "events": [
+    {
+      "ts": "2026-12-18T18:00:11+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep12 已发布到 YouTube：The Fed Raised Rates to 4.25%. Who Wins and Who Pays?"
+    },
+    {
+      "ts": "2026-12-18T18:00:03+00:00",
+      "agent": "stick-ledger",
+      "level": "success",
+      "message": "ep12 Short 已发布：Fed Rate Hike: Who Wins and Who Pays? #shorts"
+    },
     {
       "ts": "2026-12-18T15:31:09Z",
       "agent": "bot2",
@@ -747,34 +764,22 @@
       "message": "ep05 Short 已发布：Same Returns, Other Order: Why One Retiree Ran Dry #Shorts"
     },
     {
-      "ts": "2026-12-09T06:45:45+00:00",
-      "agent": "stick-ledger",
-      "level": "success",
-      "message": "ep05 已发布到 YouTube：The 4% Rule Is a Lesson From the Past, Not a Promise"
-    },
-    {
-      "ts": "2026-12-09T06:45:45+00:00",
-      "agent": "stick-ledger",
-      "level": "warn",
-      "message": "ep05 已发布，旧 Issue 可关闭：#76"
-    },
-    {
       "ts": "2026-12-09T06:43:25Z",
       "agent": "bot2",
       "level": "success",
       "message": "PR #77 已合并：[bot2] ep07 车贷集：数据核验 + 英文脚本草稿 + 计算器规格（#76）"
     },
     {
+      "ts": "2026-12-09T05:52:43Z",
+      "agent": "sunny",
+      "level": "info",
+      "message": "派单 #76：[to-bot2] ep05 改公开 + 接下来 3 集按顺序开工（ep07 车贷 / ep08 信用卡最低还款 / ep09 退税）"
+    },
+    {
       "ts": "2026-12-09T04:09:48Z",
       "agent": "bot2",
       "level": "success",
       "message": "PR #75 已合并：[bot2] ep06 3% 涨薪集入库并登记看板 (#74)"
-    },
-    {
-      "ts": "2026-12-09T03:45:35Z",
-      "agent": "sunny",
-      "level": "info",
-      "message": "派单 #74：[to-bot2] YouTube 现状同步：3% 涨薪集已发布但未入库，看板对不上"
     }
   ],
   "links": [
