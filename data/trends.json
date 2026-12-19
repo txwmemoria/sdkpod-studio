@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:26:23+08:00",
+  "updatedAt": "2026-12-19T20:22:01+08:00",
   "windowDays": 30,
   "scheduleLabel": "每周二、四、六 20:00（北京时间）自动更新",
   "engine": "last30days",
@@ -17,43 +17,29 @@
         "X",
         "Hacker News",
         "dev.to",
-        "掘金",
-        "GitHub",
-        "YouTube"
+        "GitHub"
       ],
       "sourcesLimited": [
-        "Reddit：本次未纳入检索（抓取不可达，未启用）",
-        "V2EX、Techmeme：本次检索无相关结果",
-        "YouTube：返回的 6 条视频均为 30 天窗口外的旧教程（2023–2026 年早期），未收录",
-        "GitHub：仅 5 条低相关 PR（黑五折扣/独立开发者目录），未收录",
-        "X：内置 X 搜索按「indie/独立开发 + iOS/App Store」取近 30 天 124 条（最新 + 分段热门），未覆盖小红书"
+        "YouTube：last30days 引擎侧未配置 yt-dlp（skipped-unconfigured），且 TubeAlfred YouTube 连接器返回 402 额度不足（insufficient_credits），本次未收录 YouTube 视频",
+        "Reddit：本次未纳入检索（未启用）",
+        "V2EX、掘金、Techmeme：本次检索无相关结果",
+        "GitHub：仅返回 5 条低相关 PR（黑五折扣与独立开发者目录），未收录",
+        "X：内置公共 X 搜索覆盖近 30 天（2026-11-19 至 2026-12-19）共 167 条（最新 + 5 分段热门），未直接覆盖小红书"
       ],
-      "summary": "本月 iOS 独立开发讨论集中在三件事：App 审核双标与平台风险（动态生成小组件过审、开源 App 被欧盟区下架、假冒 Meta 广告管理器 App 过审还成了 Apple 广告位），AI 对 App Store 的冲击（Anthropic 上线 Claude artifacts 应用商店 Explore、传闻 Apple 考虑做 AI Agent 商店），以及冷启动获客（首批 100 个用户从哪来、ASO 与免费的下载/收入估算工具）。",
+      "summary": "近 30 天 Apple / iOS 独立开发讨论集中在三大痛点：一是 App Store 审核双标与欧盟合规风险（大厂动态 Widget 过审争议、假冒 Meta Ads 应用过审并买下苹果搜索广告位、开源应用 FSNotes 上架 9 年后因欧盟 DSA 合规被下架）；二是独立开发者的真实冷启动与避坑经验（iPad 布局适配、前 100 名用户获取、开源竞品收入快捷指令）；三是外部 Web Checkout 降佣变现与 AI Skill（如 Stringers）打包 iOS 开发资产提效。",
       "angles": [
-        "X @oom_dev：用「同样的功能，独立开发者能过审吗？」切入，拆 App Review 2.5.2 / 4.7.2 条款，配自己上架遇到的真实审核反馈，引导大家晒被拒原因",
-        "小红书/YouTube：「AI 时代还值得做 iOS App 吗？」——结合 Claude Explore 与 Apple Agent 商店传闻，讲独立 App 的护城河（离线、硬件能力、单一场景做深），用葡萄酒识别 App 做例子",
-        "Apple 独立 App：给自家 App 做一次「首批 100 用户」复盘清单——ASO 关键词、App Store Connect 自定义产品页 A/B、X build in public，做成系列帖"
+        "X（@oom_dev）高共鸣讨论帖：对比「大厂动态 Widget / 假冒广告应用过审 vs 独立开发者常因 iPad 布局或隐私清单被拒」，整理一份结合自家 iOS App 上架经验的《App Store 审核防拒自查清单》。",
+        "独立 App 变现与合规复盘：借欧盟 DSA 下架案与 Web Checkout 外链指南，排查自家 Apple App 的地区合规与降佣方案，把调研过程写成实战贴或长文。",
+        "开发提效借势选题：实测 App Store 竞品下载/收入查询快捷指令与 iOS UI/动效 AI Skill，结合自家 Stick Ledger、Lunkercast 迭代演示 AI 辅助开发闭环。"
       ],
       "items": [
-        {
-          "title": "Genuinely curious how this passed App Review.",
-          "url": "https://x.com/pmusolino/status/2132894950266466591",
-          "source": "X",
-          "date": "2026-12-16",
-          "metric": "308 赞 · 32 回复 · 74 收藏 · 5.7 万曝光",
-          "summaryZh": "iOS 开发者质疑一款动态生成小组件的 App 如何通过审核（2.5.2/2.5.16/4.7.2），并发问「独立开发者能得到同样待遇吗」，审核双标话题热度高。",
-          "platforms": [
-            "iOS",
-            "X"
-          ]
-        },
         {
           "title": "Apple removed my open-source app from EU App Stores after 9 years",
           "url": "https://github.com/glushchenko/fsnotes/discussions/2056",
           "source": "Hacker News",
           "date": "2026-11-23",
           "metric": "643 分 · 184 评论",
-          "summaryZh": "FSNotes 作者称运营 9 年的开源 App 被 Apple 从欧盟 App Store 下架，评论推测与 DSA 商户信息要求有关，独立开发者需关注合规资料。",
+          "summaryZh": "开源笔记 App FSNotes 上架 9 年后因欧盟 DSA 商家身份合规要求被移出欧盟区 App Store，引发独立开发者对合规成本与平台单边风险的广泛讨论。",
           "platforms": [
             "iOS",
             "X"
@@ -65,7 +51,19 @@
           "source": "Hacker News",
           "date": "2026-12-01",
           "metric": "438 分 · 191 评论",
-          "summaryZh": "假冒 Meta 广告管理器的钓鱼 App 通过审核，其中两款还成了 Apple 搜索广告首位，引发对审核与 Apple Ads 质量的大讨论。",
+          "summaryZh": "假冒 Meta Ads Manager 应用不仅通过 App Review，还买下 Apple Search Ads 置顶广告位，再次点燃社区对苹果审核标准与搜索广告乱象的吐槽。",
+          "platforms": [
+            "iOS",
+            "X"
+          ]
+        },
+        {
+          "title": "@pmusolino：动态生成 iOS 小组件如何通过 2.5.2 / 2.5.16 / 4.7.2 审核？独立开发者能过吗？",
+          "url": "https://x.com/pmusolino/status/2132894950266466591",
+          "source": "X",
+          "date": "2026-12-15",
+          "metric": "312 赞 · 34 评论 · 5 转发",
+          "summaryZh": "质疑某产品动态生成 iOS Widget 是否触碰苹果审核红线，评论区大量独立开发者吐槽大厂与独立个人在审核尺度上的不对等。",
           "platforms": [
             "iOS",
             "X"
@@ -77,58 +75,57 @@
           "source": "Hacker News",
           "date": "2026-12-09",
           "metric": "161 分 · 127 评论",
-          "summaryZh": "Anthropic 推出 Claude artifacts 应用商店 Explore，HN 讨论「做 App 门槛极低后谁还会用别人的 Claude 应用」，对独立 App 定位有启发。",
+          "summaryZh": "Anthropic 推出 Claude Artifacts 应用商店 Explore，叠加外媒曝出苹果也在探索 AI Agent 应用分发形态，引发对传统 App Store 分发格局的讨论。",
           "platforms": [
             "iOS",
             "X"
           ]
         },
         {
-          "title": "Apple could build an App Store for AI agents",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
-          "source": "Hacker News",
-          "date": "2026-12-07",
-          "metric": "16 分 · 5 评论",
-          "summaryZh": "The Verge 报道 Apple 讨论过做 AI Agent 应用商店（单一信源、未证实），X 上独立开发者开始讨论「哪些 App 不会被 Agent 取代」。",
-          "platforms": [
-            "iOS",
-            "X"
-          ]
-        },
-        {
-          "title": "Indie iOS devs: drop your app below, needs to be fremium.",
-          "url": "https://x.com/suroorwijdan/status/2131380435192270993",
-          "source": "X",
-          "date": "2026-12-11",
-          "metric": "85 赞 · 194 回复 · 1.8 万曝光",
-          "summaryZh": "「晒出你的免费增值 App，我下载并留真实评价」的互推帖，194 条回复，说明冷启动阶段独立开发者对评价与曝光极度渴求。",
-          "platforms": [
-            "iOS",
-            "X"
-          ]
-        },
-        {
-          "title": "there’s an iOS shortcut that shows estimated downloads and revenue for apps directly in the App Store for free",
+          "title": "@heyadeel：免费 iOS 快捷指令在 App Store 直接查看竞品预估下载量与营收",
           "url": "https://x.com/heyadeel/status/2126995007169323519",
           "source": "X",
           "date": "2026-11-29",
-          "metric": "73 赞 · 81 收藏 · 6,670 曝光",
-          "summaryZh": "分享一个免费 iOS 快捷指令，可在 App Store 页面直接看竞品估算下载量与收入，收藏率高，适合做选品/竞品调研工具类内容。",
+          "metric": "73 赞 · 21 评论 · 4 转发",
+          "summaryZh": "分享一款在 App Store 页面直接查看应用预估下载与营收的免费快捷指令，适合独立开发者快速做竞品调研和细分赛道验证。",
           "platforms": [
             "iOS",
             "X"
           ]
         },
         {
-          "title": "Counterpoint to those saying the App Store will die.",
-          "url": "https://x.com/shaabantwt/status/2132767648580841537",
+          "title": "@fhwofjow51260：独立开发 App 全套资源打包成 AI Skill「Stringers」",
+          "url": "https://x.com/fhwofjow51260/status/2129555138792898801",
           "source": "X",
-          "date": "2026-12-15",
-          "metric": "11 赞 · 2,158 曝光",
-          "summaryZh": "反驳「App Store 将死」：99% 开发者只贡献约 8% 收入且多数按 15% 抽成，AI 助手分流对独立开发者的实际冲击可能有限。",
+          "date": "2026-12-06",
+          "metric": "63 赞 · 12 转发 · 5 评论",
+          "summaryZh": "面向 Claude Code、Codex、Cursor 的 iOS 独立开发 Skill，内含 300+ UI 风格、100 种 60fps 动效与 166 个真实 App 案例，覆盖选品到上架推广。",
           "platforms": [
             "iOS",
             "X"
+          ]
+        },
+        {
+          "title": "@ShanRiderToDev：中国独立 iOS 开发者过审头号教训——务必测试并适配 iPad 布局",
+          "url": "https://x.com/ShanRiderToDev/status/2131535908973445309",
+          "source": "X",
+          "date": "2026-12-11",
+          "metric": "45 赞 · 48 评论",
+          "summaryZh": "国内独立开发者复盘两款 iOS App 过审经验：苹果审核员常在 iPad 上运行 iPhone 应用，忽略 iPad 布局适配是最常见的秒拒雷区。",
+          "platforms": [
+            "iOS",
+            "X"
+          ]
+        },
+        {
+          "title": "Selling iOS App Unlocks Through Your Own Web Checkout: External Purchase Links, Storefront Rules and License Entitlements",
+          "url": "https://dev.to/permitcore/selling-ios-app-unlocks-through-your-own-web-checkout-external-purchase-links-storefront-rules-1b1a",
+          "source": "dev.to",
+          "date": "2026-12-09",
+          "metric": "dev.to 实操长文",
+          "summaryZh": "系统拆解 iOS 应用通过自有 Web Checkout 售卖功能解锁的外部购买链接规范、不同地区商店政策与本地授权同步设计。",
+          "platforms": [
+            "iOS"
           ]
         }
       ]
@@ -146,96 +143,51 @@
       ],
       "sourcesUsed": [
         "X",
-        "YouTube",
         "Hacker News",
+        "Techmeme",
         "V2EX",
-        "掘金",
         "dev.to",
-        "GitHub",
-        "Techmeme"
+        "掘金",
+        "GitHub"
       ],
       "sourcesLimited": [
-        "Reddit：本次未纳入检索（抓取不可达，未启用）",
-        "小红书：引擎无小红书数据源，未直接覆盖（以 X 中文区与掘金/V2EX 近似代替）",
-        "GitHub：36 条多为低互动 issue/PR，未收录",
-        "X：内置 X 搜索按「Claude Code / AI coding / vibe coding / AI编程」取近 30 天 129 条（最新 + 分段热门）"
+        "YouTube：last30days 引擎侧未配置 yt-dlp（skipped-unconfigured），且 TubeAlfred YouTube 连接器返回 402 额度不足（insufficient_credits），本次未收录 YouTube 视频",
+        "Reddit：本次未纳入检索（未启用）",
+        "小红书：引擎无小红书直连源，以 X 中文区、V2EX 与掘金讨论侧面反映",
+        "GitHub：35 条命中多为低互动 issue/PR，未直接收录",
+        "X：内置公共 X 搜索覆盖近 30 天（2026-11-19 至 2026-12-19）共 150 条（最新 + 5 分段热门）"
       ],
-      "summary": "AI 编程本月的热点从「单个 Agent 写代码」转向「多 Agent 编排与工程化」：Orca、T3 Code 等统一调度 Claude Code/Codex 的工具涨星最猛，BMAD vs GSD 等方法论视频播放破 14 万；内容流水线方向，「用 Claude 全自动剪辑视频」类教程连续出现 10 万+ 播放；另有 Token 节省、沙箱隔离等提效/安全插件在中文 X 被大量收藏。",
+      "summary": "近 30 天 AI 编程与内容流水线明显走向「多 Agent 并行编排 + 移动端遥控 + 自动出片」：GitHub 涨星榜被多 Coding Agent 调度器（Orca）与手机端 Agent 工具（dsh-Go）霸榜，Perplexity 也正式发布 Perplexity for Engineering 入局工程 Agent；内容侧，把 Coding Agent 改造成全自动剪辑/宣发团队（如 OpenMontage 及「Git 仓库一键生成 60 秒产品宣传片」工作流）成为中文 X 与开发社区最热议的方向。",
       "angles": [
-        "X @oom_dev：做「我每天怎么同时调度多个编程 Agent」实录——对比 Orca/T3 Code 这类编排工具与自己的 agy + Gemini CLI 分工，配真实项目截图",
-        "YouTube/小红书：复刻「Claude 全自动剪辑」流程，做中文版：口播素材 → 字幕/剪辑 → 封面，一条视频展示完整流水线和耗时对比",
-        "Apple 独立 App：用多 Agent 并行开发一个 iOS 小功能（如钓鱼游戏的新关卡），记录从需求到上架的全过程，做成 X 长文 + 小红书图文"
+        "YouTube + X 联动实操：用「Git 仓库 → Playwright 录屏 → FFmpeg + AI 合成 60 秒宣传片」或 OpenMontage 跑一条自家产品（Lumishot / Stick Ledger / Lunkercast）的自动宣发视频，展示全自动内容流水线。",
+        "X（@oom_dev）个人特色帖：借 Orca 多 Agent 调度与「AI 软件工厂」热词，晒出 studio.sdkpod.com 实时看板与自己从 GPT-3 时代一路演进至今的全 AI 开发协作流。",
+        "小红书 / 微信贴图号「河马放映厅」轻图文：把「给 AI 编程工具补设计审美的开源清单 / Stitch Skills」或「AI 自动剪视频流程拆解」做成 4–6 页卡片图文，降低阅读门槛。"
       ],
       "items": [
         {
-          "title": "本周 GitHub 上涨星最猛的 AI 仓库，前十都在这了",
+          "title": "@HeLi8866：本周 GitHub 涨星最猛 AI 仓库榜——Orca (+19,479★) 与 dsh-Go (+12,530★)",
           "url": "https://x.com/HeLi8866/status/2132825960663925102",
           "source": "X",
           "date": "2026-12-15",
-          "metric": "1,194 赞 · 156 转发 · 2,061 收藏 · 13.3 万曝光",
-          "summaryZh": "盘点一周涨星最快的 AI 仓库，榜首 Orca 可统一调度 Claude Code、Grok、Codex 等编程 Agent 并支持手机远程指挥，收藏量极高。",
+          "metric": "1,208 赞 · 157 转发 · 97 评论",
+          "summaryZh": "统一调度 Claude Code / Grok / Codex 并行开发的 Orca 与支持手机远程遥控编程任务的 dsh-Go 领跑 GitHub 飙升榜，多 Agent 编排成绝对主流。",
           "platforms": [
             "X",
-            "小红书"
-          ]
-        },
-        {
-          "title": "BMAD vs. GSD: Which Is Better for Agentic Coding?",
-          "url": "https://www.youtube.com/watch?v=-Mip_TAht3M",
-          "source": "YouTube",
-          "date": "2026-12-14",
-          "metric": "14.8 万次观看 · 1,421 赞 · 103 评论",
-          "summaryZh": "IBM Technology 对比两种 Agent 开发方法论：大任务时计划崩坏、上下文丢失，需要结构化角色与工作流来约束编程 Agent。",
-          "platforms": [
-            "YouTube",
-            "X"
-          ]
-        },
-        {
-          "title": "How to Fully Automate Your Video Editing with Claude (Full Course)",
-          "url": "https://www.youtube.com/watch?v=damQlMUf3Y8",
-          "source": "YouTube",
-          "date": "2026-11-19",
-          "metric": "14.8 万次观看 · 3,255 赞 · 173 评论",
-          "summaryZh": "完整课程：用 Claude 把视频剪辑全流程自动化，是本月 AI 内容流水线方向互动最高的视频。",
-          "platforms": [
             "YouTube",
             "小红书"
           ]
         },
         {
-          "title": "The #1 Claude Video Editing Workflow Just Dropped",
-          "url": "https://www.youtube.com/watch?v=EYzW3slyG24",
-          "source": "YouTube",
-          "date": "2026-12-07",
-          "metric": "11.9 万次观看 · 1,963 赞 · 77 评论",
-          "summaryZh": "又一条 Claude 剪辑工作流视频破 10 万播放，说明「AI 自动剪辑」仍是 YouTube 上的强需求选题。",
-          "platforms": [
-            "YouTube",
-            "小红书"
-          ]
-        },
-        {
-          "title": "a former engineer at Cursor & Amazon just dropped something wild",
-          "url": "https://x.com/rammcodes/status/2126417347091312802",
+          "title": "@ggboy16888：开源项目 OpenMontage——把 AI 编程助手改造成全自动视频制作团队",
+          "url": "https://x.com/ggboy16888/status/2132804111242236040",
           "source": "X",
-          "date": "2026-11-28",
-          "metric": "469 赞 · 43 转发 · 590 收藏 · 2.2 万曝光",
-          "summaryZh": "介绍名为「100x Engineer」的 AI Skill，让编程 Agent 按真实工程流程拆任务、执行与验证，收藏率很高。",
-          "platforms": [
-            "X"
-          ]
-        },
-        {
-          "title": "GitHub 上的大神居然把 Gemini 网页版改造成了类似 Claude Code、Codex 的 AI 编程助手",
-          "url": "https://x.com/yxl44/status/2129465392317751662",
-          "source": "X",
-          "date": "2026-12-06",
-          "metric": "367 赞 · 29 转发 · 484 收藏 · 2.6 万曝光",
-          "summaryZh": "开源 Chrome 扩展把 Gemini 网页版变成编程助手，复用免费额度/订阅免 API 费用，中文区「省钱用 AI 编程」类内容收藏率高。",
+          "date": "2026-12-15",
+          "metric": "941 赞 · 149 转发 · 49 评论",
+          "summaryZh": "将 Claude Code / Cursor / Codex 接入脚本、素材、配音、字幕与剪辑全流程，并支持拆解爆款视频结构做复刻，在中文 X 圈引发高传播。",
           "platforms": [
             "X",
-            "小红书"
+            "小红书",
+            "YouTube"
           ]
         },
         {
@@ -244,32 +196,84 @@
           "source": "Hacker News",
           "date": "2026-11-21",
           "metric": "176 分 · 53 评论",
-          "summaryZh": "在 DOS 上运行的 AI 编程 Agent，HN 讨论把 Agent 放进老旧系统做调试运维的实际价值。",
+          "summaryZh": "开发者把 AI 编程 Agent 塞进 DOS 终端环境登上 HN 热门，引发社区对极简命令行 Agent 交互体验与轻量运行时的讨论。",
           "platforms": [
-            "X"
+            "X",
+            "YouTube"
           ]
         },
         {
-          "title": "Orca 很好，但它太重了，我做了轻量开源的原生 App「Cove」，无 WebView 套壳，支持原生 iOS 和 Android",
-          "url": "https://www.v2ex.com/t/1263766",
-          "source": "V2EX",
-          "date": "2026-12-11",
-          "metric": "V2EX 帖（无公开互动数据）",
-          "summaryZh": "开发者用 Git Worktree 思路做了原生、轻量的多 Agent 管理 App，支持 iOS/Android，是「手机上指挥编程 Agent」的独立开发案例。",
+          "title": "@jaywcjlove：Adar——面向 AI 编程代理的免费开源跨平台 Git GUI 工作台",
+          "url": "https://x.com/jaywcjlove/status/2132819580217114799",
+          "source": "X",
+          "date": "2026-12-15",
+          "metric": "110 赞 · 17 转发 · 17 评论",
+          "summaryZh": "把 Git 可视化管理与 Claude Code / Codex 等 AI Coding Agent 整合在同一桌面工作台，呼应多 Agent 时代的桌面工具重构潮。",
           "platforms": [
             "iOS",
             "X"
           ]
         },
         {
-          "title": "Google launches a 30-day pilot letting AI Ultra subscribers use Gemini 4 models in OpenClaw, OpenCode, Pi, and other coding agents",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-          "source": "Techmeme",
-          "date": "2026-12-10",
-          "metric": "Techmeme 头条",
-          "summaryZh": "Google 试点让 AI Ultra 订阅用户在第三方编程 Agent 中使用 Gemini 4，订阅额度跨工具使用成为新趋势。",
+          "title": "@HeLi8866：Addy Osmani 开源 5 步自主开发 AI Agent 工作流",
+          "url": "https://x.com/HeLi8866/status/2127279653698335128",
+          "source": "X",
+          "date": "2026-11-30",
+          "metric": "70 赞 · 16 评论 · 4 转发",
+          "summaryZh": "拆解从「Agent 反问需求 → 制定规格 → 拆解任务 → 自动测试交付」的完整 5 步流程，强调把前期规格写清才能让 Agent 顺畅交付。",
           "platforms": [
-            "X"
+            "X",
+            "YouTube",
+            "小红书"
+          ]
+        },
+        {
+          "title": "Perplexity launches Perplexity for Engineering",
+          "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+          "source": "Techmeme",
+          "date": "2026-12-17",
+          "metric": "Techmeme 头条",
+          "summaryZh": "Perplexity 推出跨本地、远程与云端环境的工程 Coding Agent；同期 Google 亦面向 AI Ultra 开启 Gemini 4 第三方 Coding Agent 30 天试点。",
+          "platforms": [
+            "X",
+            "YouTube"
+          ]
+        },
+        {
+          "title": "From Git Repo to 60-Second Product Film: My Automated Video Workflow with GPT-6.3 Astra, Playwright, and FFmpeg",
+          "url": "https://dev.to/killer_scofield_d2f41df11/from-git-repo-to-60-second-product-film-my-automated-video-workflow-with-gpt-63-astra-44oe",
+          "source": "dev.to",
+          "date": "2026-12-13",
+          "metric": "2 反应 · 实操教程",
+          "summaryZh": "展示从 Git 仓库直接出发，用 Playwright 自动录屏配合 FFmpeg 与 AI 自动剪出 60 秒产品宣传片的流水线，极适合独立开发者新品宣发。",
+          "platforms": [
+            "X",
+            "YouTube",
+            "小红书"
+          ]
+        },
+        {
+          "title": "AI 软件工厂长什么样？拆解 Open Factory Spec 和一座 Go 工厂",
+          "url": "https://juejin.cn/post/7718234148388782080",
+          "source": "掘金",
+          "date": "2026-12-13",
+          "metric": "180 阅读 · 1 收藏",
+          "summaryZh": "中文工程向文章拆解 Open Factory Spec 与 Go 版 AI 软件工厂实现，探讨多 Agent 流水线的标准化与可观测性。",
+          "platforms": [
+            "X",
+            "小红书"
+          ]
+        },
+        {
+          "title": "自建低倍率 AI 中转站 Loomex + 自研桌面 Coding Agent",
+          "url": "https://www.v2ex.com/t/1265915",
+          "source": "V2EX",
+          "date": "2026-12-19",
+          "metric": "12 回复",
+          "summaryZh": "国内开发者继续围绕低成本模型中转与自研桌面 Coding Agent 展开讨论，反映高频使用下对成本与客户端流畅度的持续关注。",
+          "platforms": [
+            "X",
+            "小红书"
           ]
         }
       ]
@@ -286,103 +290,118 @@
       ],
       "sourcesUsed": [
         "X",
-        "YouTube",
         "dev.to",
         "Hacker News",
         "GitHub"
       ],
       "sourcesLimited": [
-        "Reddit：本次未纳入检索（抓取不可达，未启用）",
-        "小红书：引擎无小红书数据源，未直接覆盖（X 中文区有部分小红书/视频号起号讨论）",
+        "YouTube：last30days 引擎侧未配置 yt-dlp（skipped-unconfigured），且 TubeAlfred YouTube 连接器返回 402 额度不足（insufficient_credits），本次未收录 YouTube 视频",
+        "Reddit：本次未纳入检索（未启用）",
+        "小红书：引擎无小红书直连源，通过 X 中文区关于小红书/抖音/视频号起号的高互动实操帖补充覆盖",
         "V2EX、掘金、Techmeme：本次检索无相关结果",
-        "Hacker News、GitHub：结果多为「creator」字面误匹配，仅留作参考未收录",
-        "YouTube：主检索仅 1 条视频落在 30 天窗口内",
-        "X：内置 X 搜索按「creator/创作者/小红书 + 增长/变现/涨粉/起号/收益」取近 30 天 127 条，混入较多互关/推广帖，已人工剔除"
+        "Hacker News、GitHub：检索结果多为 creator 字面误匹配（如软件作者/招聘贴），未收录",
+        "X：内置公共 X 搜索共获取 211 条（主查询 164 条 + 小红书/YouTube/X 补充检索 47 条），已剔除互关刷屏与低质广告帖"
       ],
-      "summary": "创作者增长本月两条主线：一是平台变现收紧——YouTube 集中对「无脸/重复内容」频道取消变现，X 中文区热议创作者收益门槛（500 认证粉、90 天 50 万认证曝光）与风控；二是「AI 做号」成为热门叙事，AI 自媒体实战者清单、全 AI 运营账号接广告等帖子收藏与讨论都很高，但互关刷量被普遍认为无效。",
+      "summary": "近 30 天创作者增长与变现讨论聚焦三条主线：一是 X 创作者收益的真实提现闭环（Wise → 支付宝实操教程在中文区刷屏，同时伴随审核被拒与收益分化焦虑）；二是小红书/抖音通过「固定模板拆解 GitHub 爆款开源项目」快速起号至万粉的方法论走红；三是海外创作者持续对比 X 与 YouTube 的收益结构——X 适合低成本快启动与热点互动，YouTube 靠观看时长与留存带来更高长期变现上限。",
       "angles": [
-        "X @oom_dev：发「X 创作者收益三道门槛实测」——以自己账号为样本，公开每周认证曝光进度与有效的原创主帖类型（只讲方法，不晒收益金额）",
-        "YouTube：针对「无脸频道被取消变现」做反向选题——真人 + 真实开发过程的独立开发 Vlog，强调原创与可验证",
-        "小红书（起步阶段）：做「独立开发者用 AI 搭内容流水线」系列图文，一篇讲一个工具/一步，和抖音健康分、视频号新人扶持等平台规则对比，吸引同样起号的开发者"
+        "小红书 & 微信贴图号「河马放映厅」起号测试：直接套用「固定模板讲 GitHub 爆款开源项目」打法，每次从雷达高星项目挑 1 个做成轻图文卡片，低成本验证冷启动涨粉效率。",
+        "X（@oom_dev）创作者实操帖：借「Wise 收款 + X 创作者收益冷启动」热议，拆解独立开发者「X 做热点图文互动、YouTube 做高留存实操长片、小红书/贴图号做轻素材复用」的一鱼三吃策略。",
+        "YouTube 长视频聚焦：围绕「总观看时长与完播留存决定收益上限」的共识，用 6–10 分钟真实开发/工具搭建实录打长尾，避免被平台门槛变动牵着鼻子走。"
       ],
       "items": [
         {
-          "title": "YouTube Is Demonetizing These 15 Faceless Niches (DON'T Start One)",
-          "url": "https://www.youtube.com/watch?v=SJtwj_OwU-A",
-          "source": "YouTube",
-          "date": "2026-12-05",
-          "metric": "25.7 万次观看 · 5,375 赞 · 596 评论",
-          "summaryZh": "盘点被 YouTube 以「重复/通用内容」取消变现的 15 类无脸频道，含 AI 动画、AI 故事频道案例，提醒新频道避开纯 AI 批量内容。",
+          "title": "@chen20010418：无港卡用 Wise 开通 X 创作者收益收款保姆级教程",
+          "url": "https://x.com/chen20010418/status/2131109830048039044",
+          "source": "X",
+          "date": "2026-12-10",
+          "metric": "804 赞 · 93 转发 · 58 评论",
+          "summaryZh": "手把手拆解国内创作者注册 Wise 并绑定 Stripe 接收 X 创作者收益的步骤，解决无港卡收款痛点，成为本月 X 中文区高收藏实操贴。",
           "platforms": [
-            "YouTube",
-            "小红书"
+            "X"
           ]
         },
         {
-          "title": "想用 AI 做自媒体、靠内容变现的，关注一下这 11 位实战者",
+          "title": "@youtiao99：X 创作者收益 → Wise → 支付宝实测到账 7,837 元",
+          "url": "https://x.com/youtiao99/status/2127361426608259110",
+          "source": "X",
+          "date": "2026-11-30",
+          "metric": "742 赞 · 247 评论 · 65 转发",
+          "summaryZh": "晒出全程手机端提现到支付宝的真实到账记录，评论区集中讨论汇率损耗、跨境验证与银行/税务申报细节。",
+          "platforms": [
+            "X"
+          ]
+        },
+        {
+          "title": "@axichuhai：抖音、小红书「讲 GitHub 开源项目」模板化快速起号法",
+          "url": "https://x.com/axichuhai/status/2133138990626640374",
+          "source": "X",
+          "date": "2026-12-16",
+          "metric": "683 赞 · 119 转发 · 25 评论",
+          "summaryZh": "拆解用固定结构模板持续介绍近期爆火 GitHub 开源项目的起号套路，多个账号快速做到万粉以上，极适合开发者做轻量化内容矩阵。",
+          "platforms": [
+            "小红书",
+            "X",
+            "YouTube"
+          ]
+        },
+        {
+          "title": "@DDDDDDayu：想用 AI 做自媒体靠内容变现——11 位实战者增长案例盘点",
           "url": "https://x.com/DDDDDDayu/status/2125148866295242775",
           "source": "X",
           "date": "2026-11-24",
-          "metric": "509 赞 · 103 转发 · 682 收藏 · 4.3 万曝光",
-          "summaryZh": "整理 11 位用 AI 做内容并变现的中文创作者及其增长数据（如 294 天 X 从 0 到 10 万粉），是本月创作者话题收藏最高的帖子。",
+          "metric": "511 赞 · 102 转发 · 38 评论",
+          "summaryZh": "梳理包括 294 天在 X 从 0 做到 10 万粉并反哺百万月活 AI 产品的创作者样本，凸显「高频输出 + 产品/开源联动」的复利效应。",
           "platforms": [
             "X",
-            "小红书"
+            "小红书",
+            "YouTube"
           ]
         },
         {
-          "title": "懂 X 流量和变现，记住这句核心铁律",
-          "url": "https://x.com/Wangxiaoyulrwf/status/2125423173961429346",
+          "title": "@youtiao99：海外自媒体变现平台定位对比——新手优先做 X，长期布局 YouTube",
+          "url": "https://x.com/youtiao99/status/2130200706032324899",
           "source": "X",
-          "date": "2026-11-25",
-          "metric": "149 赞 · 13 转发 · 71 回复",
-          "summaryZh": "总结 X 起号算法要点：互关回复帮破圈涨粉，但创作者收益只认认证用户在首页刷到的原创主帖，水评模板易被降权。",
-          "platforms": [
-            "X"
-          ]
-        },
-        {
-          "title": "用AI起了一个AI赛道的账号  已经赚了快200U了",
-          "url": "https://x.com/mnmn94253156337/status/2124043542607823331",
-          "source": "X",
-          "date": "2026-11-21",
-          "metric": "137 赞 · 122 回复 · 9,900 曝光",
-          "summaryZh": "作者称 AI 赛道新号基本由 AI 运营，一个多月 1 万粉并接到推广单，引发大量关于「AI 代运营账号」可行性的讨论。",
-          "platforms": [
-            "X"
-          ]
-        },
-        {
-          "title": "开蓝标2天，56粉→538粉。",
-          "url": "https://x.com/ChengleShu/status/2133483974831825000",
-          "source": "X",
-          "date": "2026-12-17",
-          "metric": "8 赞 · 11 回复",
-          "summaryZh": "新人实测 X 变现三道门槛：500 认证粉、90 天 50 万认证曝光、回复曝光不计入，指出互关只能过第一关。",
-          "platforms": [
-            "X"
-          ]
-        },
-        {
-          "title": "众所周知，虽然同属于字节跳动，TikTok和抖音是独立运营的产品，两者有质的区别。",
-          "url": "https://x.com/two3pro/status/2124835365370429513",
-          "source": "X",
-          "date": "2026-11-23",
-          "metric": "54 赞 · 7 转发 · 45 回复",
-          "summaryZh": "对比抖音「健康分」机制与 TikTok 的推荐资格规则，提醒批量搬运/同质化内容的限流风险，对多平台分发有参考价值。",
+          "date": "2026-12-08",
+          "metric": "82 赞 · 15 评论 · 6 转发",
+          "summaryZh": "对比 X、YouTube、TikTok、Instagram、Medium 等平台的冷启动门槛与收益天花板，结论指向「用 X 测选题与拿快反馈，用 YouTube 攒长期资产」。",
           "platforms": [
             "X",
             "YouTube"
           ]
         },
         {
-          "title": "英文区起号真比中文区容易吗",
-          "url": "https://x.com/PianKeShiZhen/status/2132317387160703332",
+          "title": "@0xfs7：为什么 YouTube 变现可达 X 的数倍——观看时长与留存 vs 即时注意力",
+          "url": "https://x.com/0xfs7/status/2133955627026137332",
           "source": "X",
-          "date": "2026-12-14",
-          "metric": "51 赞 · 81 回复 · 4,891 曝光",
-          "summaryZh": "中文创作者讨论英文区是否更容易拿到创作者收益，81 条回复，反映中英双账号运营的普遍好奇。",
+          "date": "2026-12-18",
+          "metric": "26 赞 · 4 评论",
+          "summaryZh": "从广告分发机制对比两平台：YouTube 重仓总观看时长与长视频留存，X 更偏热点与互动密度，决定跨平台分发不能原样照搬。",
           "platforms": [
+            "X",
+            "YouTube"
+          ]
+        },
+        {
+          "title": "@claridan_：回应传闻 2 月 YouTube 变现观看时长门槛上调至 8,000 小时",
+          "url": "https://x.com/claridan_/status/2134236101841682594",
+          "source": "X",
+          "date": "2026-12-19",
+          "metric": "15 赞 · 7 评论 · 2 转发",
+          "summaryZh": "不露脸（faceless）长视频创作者视角：即便变现门槛传闻翻倍，只要长视频留存过关通常能自然跨线，真正要卷的是选题与完播率。",
+          "platforms": [
+            "YouTube",
+            "X"
+          ]
+        },
+        {
+          "title": "How to track daily follower growth on YouTube, Bluesky, Telegram and Twitch (no server needed)",
+          "url": "https://dev.to/duong_vu_849ad2e23c665cff/how-to-track-daily-follower-growth-on-youtube-bluesky-telegram-and-twitch-no-server-needed-1dap",
+          "source": "dev.to",
+          "date": "2026-12-08",
+          "metric": "dev.to 自动化实操",
+          "summaryZh": "演示如何零服务器每日自动抓取多平台粉丝增长数据，思路可直接迁移到独立开发者的个人数据看板与复盘流程。",
+          "platforms": [
+            "YouTube",
             "X"
           ]
         }
